@@ -12,7 +12,7 @@
 # This file is distributed under the same license as Advanced Custom Fields.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-19T18:04:49+00:00\n"
+"PO-Revision-Date: 2026-12-09T18:41:37+00:00\n"
 "Report-Msgid-Bugs-To: http://support.advancedcustomfields.com\n"
 "Language: ru_RU\n"
 "MIME-Version: 1.0\n"
@@ -94,15 +94,15 @@ msgstr "%1$d групп полей, %2$d пользовательских тип
 msgid "%1$d Post Types, %2$d Blocks"
 msgstr "%1$d типов записей, %2$d блоков"
 
-#: src/AI/Abilities/Taxonomy.php:645
+#: src/AI/Abilities/Taxonomy.php:695
 msgid "A taxonomy with this key already exists"
 msgstr "Таксономия с этим ключом уже существует"
 
-#: src/Site_Health/Site_Health.php:960
+#: src/Settings_Page/Settings_Page.php:677 src/Site_Health/Site_Health.php:960
 msgid "Abilities API"
 msgstr "API возможностей"
 
-#: src/AI/Abilities/Taxonomy.php:697
+#: src/AI/Abilities/Taxonomy.php:747
 msgid "ACF custom taxonomy created successfully"
 msgstr "Пользовательская таксономия SCF успешно создана"
 
@@ -154,40 +154,12 @@ msgstr "Руководство по ИИ для типа записей"
 msgid "AI Guidance for Taxonomy"
 msgstr "Руководство по ИИ для таксономии"
 
-#: src/Site_Health/Site_Health.php:950
-msgid "AI Support"
-msgstr "Поддержка искусственного интеллекта"
-
 #: src/Site_Health/Site_Health.php:971
 msgid "AI-Ready Objects"
 msgstr "ИИ-подготовленные объекты"
 
-#: src/AI/AI.php:134
-msgid "Allow AI Access"
-msgstr "Разрешить доступ ИИ"
-
-#: src/AI/AI.php:154
-msgid "Allow AI Access to Field Data"
-msgstr "Предоставить ИИ доступ к данным поля"
-
-#: src/AI/AI.php:140
-msgid "Allow AI Access to Post Content"
-msgstr "Предоставить ИИ доступ к содержимому записи"
-
-#: src/AI/AI.php:147
-msgid "Allow AI Access to Taxonomy Terms"
-msgstr "Предоставить ИИ доступ к терминам таксономии"
-
-#: src/AI/AI.php:135
-msgid ""
-"Allow AI systems to access and modify this content through the WordPress "
-"Abilities API."
-msgstr ""
-"Предоставить системам ИИ доступ к этому содержимому и возможность изменять "
-"его с помощью API WordPress Abilities."
-
 #. translators: %s The plural label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:235
+#: src/AI/Abilities/Taxonomy.php:267
 msgid "Get a list of %s terms that match the query parameters."
 msgstr "Получить %s (термины), соответствующие параметрам запроса."
 
@@ -214,7 +186,7 @@ msgstr ""
 "Предоставьте описание, которое поможет системам ИИ понимать предназначение и "
 "способы его эффективного использования."
 
-#: src/AI/Abilities/Taxonomy.php:79
+#: src/AI/Abilities/Taxonomy.php:85
 msgid ""
 "Register a new taxonomy definition in WordPress (e.g., \"Genre\", "
 "\"Color\"). This creates the taxonomy schema itself, not individual terms "
@@ -255,17 +227,17 @@ msgstr ""
 "несколько типов (например, Рецепт + Статья)."
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:385
+#: src/AI/Abilities/Taxonomy.php:415
 msgid "Update a %s Term"
 msgstr "Обновить термин %s"
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:387
+#: src/AI/Abilities/Taxonomy.php:417
 msgid "Update a %s term by its ID."
 msgstr "Обновите термин %s по его ID."
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:346
+#: src/AI/Abilities/Taxonomy.php:376
 msgid "View a %s Term"
 msgstr "Просмотреть термин %s"
 
@@ -277,36 +249,6 @@ msgstr ""
 "Если включить, то данные ACF полей будут автоматически добавляться в "
 "заголовок страницы в виде структурированных данных JSON LD для улучшения SEO "
 "и семантической разметки."
-
-#: src/AI/AI.php:141
-msgid ""
-"When enabled, AI models can access and interact with the content of posts in "
-"this post type using supported integrations. This feature uses the WordPress "
-"Abilities API."
-msgstr ""
-"Если включить, то модели ИИ смогут получать доступ к содержимому записей "
-"данного типа и взаимодействовать с ним с помощью поддерживаемых интеграций. "
-"Данная функция использует WordPress Abilities API."
-
-#: src/AI/AI.php:155
-msgid ""
-"When enabled, AI models can access and interact with the fields in this "
-"group using supported integrations. This feature uses the WordPress "
-"Abilities API."
-msgstr ""
-"Если включить, то модели ИИ смогут получать доступ к полям в этой группе и "
-"взаимодействовать с ними с помощью поддерживаемых интеграций. Данная функция "
-"использует WordPress Abilities API."
-
-#: src/AI/AI.php:148
-msgid ""
-"When enabled, AI models can access and interact with the terms in this "
-"taxonomy using supported integrations. This feature uses the WordPress "
-"Abilities API."
-msgstr ""
-"Если включить, то модели ИИ смогут получать доступ к терминам данной "
-"таксономии и взаимодействовать с ними с помощью поддерживаемых интеграций. "
-"Данная функция использует WordPress Abilities API."
 
 #: src/AI/AI.php:103
 msgid "ACF AI"
@@ -321,31 +263,31 @@ msgid "Common Types"
 msgstr "Обычные типы"
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:317
+#: src/AI/Abilities/Taxonomy.php:347
 msgid "Create %s Term"
 msgstr "Создать термин %s"
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:319
+#: src/AI/Abilities/Taxonomy.php:349
 msgid "Create a new \"%s\" term."
 msgstr "Создать новый термин «%s»."
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:415
+#: src/AI/Abilities/Taxonomy.php:445
 msgid "Delete a %s Term"
 msgstr "Удалить термин %s"
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:417
+#: src/AI/Abilities/Taxonomy.php:447
 msgid "Delete a %s term by its ID."
 msgstr "Удалить термин %s по его ID."
 
-#: src/AI/Abilities/Taxonomy.php:690
+#: src/AI/Abilities/Taxonomy.php:740
 msgid "Failed to create the custom taxonomy"
 msgstr "Не удалось создать пользовательскую таксономию"
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:348
+#: src/AI/Abilities/Taxonomy.php:378
 msgid "Get a %s term by its ID."
 msgstr "Получить термин %s по его ID."
 
@@ -353,28 +295,24 @@ msgstr "Получить термин %s по его ID."
 msgid "Notes"
 msgstr "Примечания"
 
-#: src/AI/Abilities/PostType.php:631
+#: src/AI/Abilities/PostType.php:657
 msgid "A post type with this key already exists"
 msgstr "Тип записи с этим ключом уже существует"
 
-#: src/AI/Abilities/Abilities.php:129
+#: src/AI/Abilities/Abilities.php:131
 msgid ""
 "Abilities for discovering WordPress content types, taxonomies, and structure."
 msgstr ""
 "Возможности для нахождения типов записей, таксономий и структур WordPress."
 
-#: src/AI/Abilities/PostType.php:752
+#: src/AI/Abilities/PostType.php:778
 msgid "ACF custom post type created successfully"
 msgstr "Пользовательский тип записей SCF успешно создан"
 
 #. translators: %s The plural label for the custom post type.
-#: src/AI/Abilities/PostType.php:248
+#: src/AI/Abilities/PostType.php:277
 msgid "Get a list of %s that match the query parameters."
 msgstr "Получить %s, соответствующие параметрам запроса."
-
-#: src/AI/Abilities/FieldGroup.php:43
-msgid "Get all ACF field groups that allow AI access."
-msgstr "Получить все группы полей SCF, к которым имеет доступ ИИ."
 
 #: src/AI/Abilities/PostType.php:43
 msgid "Get all ACF registered custom post types"
@@ -390,11 +328,23 @@ msgstr "Список групп полей SCF"
 
 #. translators: %s The plural label for the custom post type.
 #. translators: %s The plural label for the custom taxonomy.
-#: src/AI/Abilities/PostType.php:246 src/AI/Abilities/Taxonomy.php:233
+#: src/AI/Abilities/PostType.php:275 src/AI/Abilities/Taxonomy.php:265
 msgid "Query %s"
 msgstr "Запрос: %s"
 
-#: src/AI/Abilities/PostType.php:79
+#: src/AI/Abilities/FieldGroup.php:86
+msgid ""
+"Register a new ACF field group schema with field definitions. This creates "
+"the field structure that will appear on content, not the field values "
+"themselves. Field values are set when creating or updating posts, terms, or "
+"other content."
+msgstr ""
+"Зарегистрируйте новую схему группы полей SCF с определениями полей. При этом "
+"создается структура полей, которая будет отображаться в контенте, а не сами "
+"значения полей. Значения полей задаются при создании или обновлении записей, "
+"терминов или другого контента."
+
+#: src/AI/Abilities/PostType.php:85
 msgid ""
 "Register a new post type definition in WordPress (e.g., \"Book\", "
 "\"Event\"). This creates the post type schema itself, not individual posts. "
@@ -409,84 +359,68 @@ msgstr ""
 msgid "Register ACF Field Group"
 msgstr "Зарегистрировать группу полей SCF"
 
-#: src/AI/Abilities/PostType.php:78
+#: src/AI/Abilities/PostType.php:84
 msgid "Register Custom Post Type"
 msgstr "Зарегистрировать пользовательский тип записей"
 
-#: src/AI/Abilities/FieldGroup.php:86
-msgid ""
-"Register a new ACF field group schema with field definitions. This creates "
-"the field structure that will appear on content, not the field values "
-"themselves. Field values are set when creating or updating posts, terms, or "
-"other content."
-msgstr ""
-"Зарегистрируйте новую схему группы полей SCF с определениями полей. При этом "
-"создается структура полей, которая будет отображаться в контенте, а не сами "
-"значения полей. Значения полей задаются при создании или обновлении записей, "
-"терминов или другого контента."
-
-#: src/AI/Abilities/Taxonomy.php:78
+#: src/AI/Abilities/Taxonomy.php:84
 msgid "Register Custom Taxonomy"
 msgstr "Зарегистрировать пользовательскую таксономию"
 
 #. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:383
+#: src/AI/Abilities/PostType.php:412
 msgid "Update a %s"
 msgstr "Обновить %s"
 
 #. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:385
+#: src/AI/Abilities/PostType.php:414
 msgid "Update a %s by its ID."
 msgstr "Обновить %s по его ID."
 
 #. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:344
+#: src/AI/Abilities/PostType.php:373
 msgid "View a %s"
 msgstr "Просмотреть %s"
 
-#: src/AI/Abilities/Abilities.php:128
+#: src/AI/Abilities/Abilities.php:130
 msgid "WordPress Content Discovery"
 msgstr "Поиск содержимого в WordPress"
 
 #. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:315
+#: src/AI/Abilities/PostType.php:344
 msgid "Create %s"
 msgstr "Создать %s"
 
 #. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:317
+#: src/AI/Abilities/PostType.php:346
 msgid "Create a new \"%s\" post item."
 msgstr "Создать новую запись «%s»."
 
 #. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:413
+#: src/AI/Abilities/PostType.php:442
 msgid "Delete a %s"
 msgstr "Удалить %s"
 
-#. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:415
-msgid "Delete a %s by its ID."
-msgstr "Удалить %s по его ID."
-
 #: includes/acf-field-functions.php:990 src/AI/GEO/GEO.php:78
+#: src/Settings_Page/Settings_Page.php:526
 msgid "Experimental"
 msgstr "Экспериментальный"
 
-#: src/AI/Abilities/PostType.php:745
+#: src/AI/Abilities/PostType.php:771
 msgid "Failed to create the custom post type"
 msgstr "Не удалось создать пользовательский тип записей"
 
-#: src/AI/Abilities/FieldGroup.php:416
+#: src/AI/Abilities/FieldGroup.php:430
 msgid "Failed to create the field group"
 msgstr "Не удалось создать группу полей"
 
 #. translators: %s: Field group title
-#: src/AI/Abilities/FieldGroup.php:427
+#: src/AI/Abilities/FieldGroup.php:441
 msgid "Field group \"%s\" created successfully."
 msgstr "Группа полей «%s» успешно создана."
 
 #. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:346
+#: src/AI/Abilities/PostType.php:375
 msgid "Get a %s by its ID."
 msgstr "Получить %s по его ID."
 
@@ -502,11 +436,11 @@ msgstr "Отображать название"
 msgid "Remove file"
 msgstr "Удалить файл"
 
-#: includes/fields/class-acf-field-image.php:143
+#: includes/fields/class-acf-field-image.php:152
 msgid "Edit image"
 msgstr "Изменить изображение"
 
-#: includes/fields/class-acf-field-image.php:145
+#: includes/fields/class-acf-field-image.php:154
 msgid "Remove image"
 msgstr "Удалить изображение"
 
@@ -514,7 +448,7 @@ msgstr "Удалить изображение"
 msgid "Edit file"
 msgstr "Изменить файл"
 
-#: includes/fields/class-acf-field-image.php:139
+#: includes/fields/class-acf-field-image.php:148
 msgid "Selected image. Press tab to access image options."
 msgstr ""
 "Выбранное изображение. Нажмите Tab, чтобы перейти к опциям изображения."
@@ -594,7 +528,7 @@ msgstr ""
 "Использовать текущую дату в качестве значения по умолчанию для этого поля."
 
 #. translators: %1$s - Plugin name, %2$s URL to documentation
-#: includes/admin/admin.php:315
+#: includes/admin/admin.php:322
 msgid ""
 "%1$s We have detected that this website is configured to use v3 of the "
 "Select2 jQuery library, which has been deprecated in favor of v4 and will be "
@@ -618,8 +552,8 @@ msgstr "Настройки Create"
 msgid "Save Options"
 msgstr "Сохранить параметры"
 
-#: includes/admin/views/global/navigation.php:189
 #: includes/admin/views/global/navigation.php:193
+#: includes/admin/views/global/navigation.php:197
 msgid "Edit ACF Field Groups"
 msgstr "Редактировать группы полей SCF"
 
@@ -639,7 +573,7 @@ msgstr ""
 "Сохранять созданные параметры обратно в настройку «Варианты» в определении "
 "поля."
 
-#: includes/admin/views/global/navigation.php:110
+#: includes/admin/views/global/navigation.php:113
 msgid "Get 4 months free on any WP Engine plan"
 msgstr "Получите 4 месяца бесплатно на любой тарифный план WP Engine"
 
@@ -663,13 +597,13 @@ msgstr ""
 "Количество групп полей с правилами размещения как для блоков, так и для "
 "других типов."
 
-#: includes/validation.php:154
+#: includes/validation.php:154 src/Settings_Page/Settings_Page.php:520
 msgid "Learn more"
 msgstr "Подробнее"
 
 #. translators: This text is prepended by a link to ACF's website, and appended
 #. by a link to WP Engine's website.
-#: includes/admin/admin.php:361
+#: includes/admin/admin.php:368
 msgid "are developed and maintained by"
 msgstr "разработано и обслуживается"
 
@@ -732,15 +666,15 @@ msgstr ""
 msgid "wordpress.org"
 msgstr "wordpress.org"
 
-#: includes/fields/class-acf-field.php:420
+#: includes/fields/class-acf-field.php:419
 msgid "Allow Access to Value in Editor UI"
 msgstr "Разрешить доступ к значению в пользовательском интерфейсе редактора"
 
-#: includes/fields/class-acf-field.php:402
+#: includes/fields/class-acf-field.php:401
 msgid "Learn more."
 msgstr "Узнать больше."
 
-#: includes/api/api-template.php:1091
+#: includes/api/api-template.php:1099
 msgid ""
 "The requested ACF field type does not support output in bindings or the ACF "
 "Shortcode."
@@ -749,7 +683,7 @@ msgstr ""
 
 #. translators: %s A "Learn More" link to documentation explaining the setting
 #. further.
-#: includes/fields/class-acf-field.php:401
+#: includes/fields/class-acf-field.php:400
 msgid ""
 "Allow content editors to access and display the field value in the editor UI "
 "using Block Bindings or the ACF Shortcode. %s"
@@ -757,7 +691,7 @@ msgstr ""
 "Откройте доступ редакторам содержимого к отображению значения поля в "
 "интерфейсе редактора с помощью привязки к блоку или шорткода ACF. %s"
 
-#: includes/api/api-template.php:1099 src/Blocks/Bindings.php:85
+#: includes/api/api-template.php:1107 src/Blocks/Bindings.php:85
 msgid ""
 "The requested ACF field is not allowed to be output in bindings or the ACF "
 "Shortcode."
@@ -773,7 +707,7 @@ msgstr ""
 "Запрашиваемый тип поля SCF не поддерживает вывод в связке блока или шорткоде "
 "SCF."
 
-#: includes/api/api-template.php:1068
+#: includes/api/api-template.php:1076
 msgid "[The ACF shortcode cannot display fields from non-public posts]"
 msgstr "[Шорткод ACF не может отображать поля из непубличных записей]"
 
@@ -781,656 +715,656 @@ msgstr "[Шорткод ACF не может отображать поля из �
 msgid "[The ACF shortcode is disabled on this site]"
 msgstr "[Шорткод ACF отключен на этом сайте]"
 
-#: includes/fields/class-acf-field-icon_picker.php:484
+#: includes/fields/class-acf-field-icon_picker.php:486
 msgid "Forums Icon"
 msgstr "Иконка Форумы"
 
-#: includes/fields/class-acf-field-icon_picker.php:492
+#: includes/fields/class-acf-field-icon_picker.php:494
 msgid "Businessman Icon"
 msgstr "Иконка Бизнесмен"
 
-#: includes/fields/class-acf-field-icon_picker.php:762
+#: includes/fields/class-acf-field-icon_picker.php:764
 msgid "Yes (alt) Icon"
 msgstr "Иконка Да (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:763
+#: includes/fields/class-acf-field-icon_picker.php:765
 msgid "YouTube Icon"
 msgstr "Иконка YouTube"
 
-#: includes/fields/class-acf-field-icon_picker.php:671
+#: includes/fields/class-acf-field-icon_picker.php:673
 msgid "Pets Icon"
 msgstr "Иконка Питомцы"
 
-#: includes/fields/class-acf-field-icon_picker.php:673
+#: includes/fields/class-acf-field-icon_picker.php:675
 msgid "Pinterest Icon"
 msgstr "Иконка Pinterest"
 
-#: includes/fields/class-acf-field-icon_picker.php:678
+#: includes/fields/class-acf-field-icon_picker.php:680
 msgid "Plus (alt) Icon"
 msgstr "Иконка Плюс (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:679
+#: includes/fields/class-acf-field-icon_picker.php:681
 msgid "Plus (alt2) Icon"
 msgstr "Иконка Плюс (alt2)"
 
-#: includes/fields/class-acf-field-icon_picker.php:680
+#: includes/fields/class-acf-field-icon_picker.php:682
 msgid "Podio Icon"
 msgstr "Иконка Радио"
 
-#: includes/fields/class-acf-field-icon_picker.php:684
+#: includes/fields/class-acf-field-icon_picker.php:686
 msgid "Printer Icon"
 msgstr "Иконка Принтер"
 
-#: includes/fields/class-acf-field-icon_picker.php:685
+#: includes/fields/class-acf-field-icon_picker.php:687
 msgid "Privacy Icon"
 msgstr "Иконка Приватность"
 
-#: includes/fields/class-acf-field-icon_picker.php:690
+#: includes/fields/class-acf-field-icon_picker.php:692
 msgid "Remove Icon"
 msgstr "Иконка Удалить"
 
-#: includes/fields/class-acf-field-icon_picker.php:691
+#: includes/fields/class-acf-field-icon_picker.php:693
 msgid "REST API Icon"
 msgstr "Иконка REST API"
 
-#: includes/fields/class-acf-field-icon_picker.php:692
+#: includes/fields/class-acf-field-icon_picker.php:694
 msgid "RSS Icon"
 msgstr "Иконка RSS"
 
-#: includes/fields/class-acf-field-icon_picker.php:693
+#: includes/fields/class-acf-field-icon_picker.php:695
 msgid "Saved Icon"
 msgstr "Иконка Сохранено"
 
-#: includes/fields/class-acf-field-icon_picker.php:698
+#: includes/fields/class-acf-field-icon_picker.php:700
 msgid "Share (alt) Icon"
 msgstr "Иконка Поделиться (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:699
+#: includes/fields/class-acf-field-icon_picker.php:701
 msgid "Share (alt2) Icon"
 msgstr "Иконка Поделиться (alt2)"
 
-#: includes/fields/class-acf-field-icon_picker.php:701
+#: includes/fields/class-acf-field-icon_picker.php:703
 msgid "Shield (alt) Icon"
 msgstr "Иконка Щит (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:708
+#: includes/fields/class-acf-field-icon_picker.php:710
 msgid "Spotify Icon"
 msgstr "Иконка Spotify"
 
-#: includes/fields/class-acf-field-icon_picker.php:714
+#: includes/fields/class-acf-field-icon_picker.php:716
 msgid "Superhero Icon"
 msgstr "Иконка Супергерой"
 
-#: includes/fields/class-acf-field-icon_picker.php:715
+#: includes/fields/class-acf-field-icon_picker.php:717
 msgid "Superhero (alt) Icon"
 msgstr "Иконка Супергерой (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:727
+#: includes/fields/class-acf-field-icon_picker.php:729
 msgid "Text Page Icon"
 msgstr "Иконка Текстовая страница"
 
-#: includes/fields/class-acf-field-icon_picker.php:731
+#: includes/fields/class-acf-field-icon_picker.php:733
 msgid "Tickets (alt) Icon"
 msgstr "Иконка Билеты (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:757
+#: includes/fields/class-acf-field-icon_picker.php:759
 msgid "WhatsApp Icon"
 msgstr "Иконка WhatsApp"
 
-#: includes/fields/class-acf-field-icon_picker.php:759
+#: includes/fields/class-acf-field-icon_picker.php:761
 msgid "WordPress (alt) Icon"
 msgstr "Иконка WordPress (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:760
+#: includes/fields/class-acf-field-icon_picker.php:762
 msgid "Xing Icon"
 msgstr "Иконка Xing"
 
-#: includes/fields/class-acf-field-icon_picker.php:735
+#: includes/fields/class-acf-field-icon_picker.php:737
 msgid "Twitch Icon"
 msgstr "Иконка Twitch"
 
-#: includes/fields/class-acf-field-icon_picker.php:737
+#: includes/fields/class-acf-field-icon_picker.php:739
 msgid "Twitter (alt) Icon"
 msgstr "Иконка Twitter (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:740
+#: includes/fields/class-acf-field-icon_picker.php:742
 msgid "Universal Access (alt) Icon"
 msgstr "Иконка Универсальный доступ (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:743
+#: includes/fields/class-acf-field-icon_picker.php:745
 msgid "Update (alt) Icon"
 msgstr "Иконка Обновить (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:746
+#: includes/fields/class-acf-field-icon_picker.php:748
 msgid "Video (alt) Icon"
 msgstr "Иконка Видео (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:747
+#: includes/fields/class-acf-field-icon_picker.php:749
 msgid "Video (alt2) Icon"
 msgstr "Иконка Видео (alt2)"
 
-#: includes/fields/class-acf-field-icon_picker.php:748
+#: includes/fields/class-acf-field-icon_picker.php:750
 msgid "Video (alt3) Icon"
 msgstr "Иконка Видео (alt3)"
 
-#: includes/fields/class-acf-field-icon_picker.php:751
+#: includes/fields/class-acf-field-icon_picker.php:753
 msgid "Add Page Icon"
 msgstr "Иконка Добавить страницу"
 
-#: includes/fields/class-acf-field-icon_picker.php:753
+#: includes/fields/class-acf-field-icon_picker.php:755
 msgid "Learn More Icon"
 msgstr "Иконка Узнать больше"
 
-#: includes/fields/class-acf-field-icon_picker.php:754
+#: includes/fields/class-acf-field-icon_picker.php:756
 msgid "View Site Icon"
 msgstr "Иконка Показать сайт"
 
-#: includes/fields/class-acf-field-icon_picker.php:702
+#: includes/fields/class-acf-field-icon_picker.php:704
 msgid "Shortcode Icon"
 msgstr "Иконка Шорткод"
 
-#: includes/fields/class-acf-field-icon_picker.php:721
+#: includes/fields/class-acf-field-icon_picker.php:723
 msgid "Table Row Delete Icon"
 msgstr "Иконка Удалить строку таблицы"
 
-#: includes/fields/class-acf-field-icon_picker.php:720
+#: includes/fields/class-acf-field-icon_picker.php:722
 msgid "Table Row Before Icon"
 msgstr "Иконка Перед строкой таблицы"
 
-#: includes/fields/class-acf-field-icon_picker.php:719
+#: includes/fields/class-acf-field-icon_picker.php:721
 msgid "Table Row After Icon"
 msgstr "Иконка После строки таблицы"
 
-#: includes/fields/class-acf-field-icon_picker.php:718
+#: includes/fields/class-acf-field-icon_picker.php:720
 msgid "Table Col Delete Icon"
 msgstr "Иконка Удалить колонку таблицы"
 
-#: includes/fields/class-acf-field-icon_picker.php:717
+#: includes/fields/class-acf-field-icon_picker.php:719
 msgid "Table Col Before Icon"
 msgstr "Иконка Перед колонкой таблицы"
 
-#: includes/fields/class-acf-field-icon_picker.php:716
+#: includes/fields/class-acf-field-icon_picker.php:718
 msgid "Table Col After Icon"
 msgstr "Иконка После колонки таблицы"
 
-#: includes/fields/class-acf-field-icon_picker.php:676
+#: includes/fields/class-acf-field-icon_picker.php:678
 msgid "Plugins Checked Icon"
 msgstr "Значок: Плагины проверены"
 
-#: includes/fields/class-acf-field-icon_picker.php:732
+#: includes/fields/class-acf-field-icon_picker.php:734
 msgid "Tide Icon"
 msgstr "Иконка Tide"
 
-#: includes/fields/class-acf-field-icon_picker.php:688
+#: includes/fields/class-acf-field-icon_picker.php:690
 msgid "Reddit Icon"
 msgstr "Значок Reddit"
 
-#: includes/fields/class-acf-field-icon_picker.php:755
+#: includes/fields/class-acf-field-icon_picker.php:757
 msgid "Widgets Menus Icon"
 msgstr "Иконка Виджеты меню"
 
-#: includes/fields/class-acf-field-icon_picker.php:756
+#: includes/fields/class-acf-field-icon_picker.php:758
 msgid "Write Blog Icon"
 msgstr "Иконка Написать блога"
 
-#: includes/fields/class-acf-field-icon_picker.php:578
+#: includes/fields/class-acf-field-icon_picker.php:580
 msgid "Email (alt2) Icon"
 msgstr "Иконка Email (alt2)"
 
-#: includes/fields/class-acf-field-icon_picker.php:579
+#: includes/fields/class-acf-field-icon_picker.php:581
 msgid "Embed Audio Icon"
 msgstr "Иконка Встроенное аудио"
 
-#: includes/fields/class-acf-field-icon_picker.php:581
+#: includes/fields/class-acf-field-icon_picker.php:583
 msgid "Embed Photo Icon"
 msgstr "Иконка Встроенное фото"
 
-#: includes/fields/class-acf-field-icon_picker.php:582
+#: includes/fields/class-acf-field-icon_picker.php:584
 msgid "Embed Post Icon"
 msgstr "Иконка Встроенная запись"
 
-#: includes/fields/class-acf-field-icon_picker.php:583
+#: includes/fields/class-acf-field-icon_picker.php:585
 msgid "Embed Video Icon"
 msgstr "Иконка Встроенное видео"
 
-#: includes/fields/class-acf-field-icon_picker.php:584
+#: includes/fields/class-acf-field-icon_picker.php:586
 msgid "Excerpt View Icon"
 msgstr "Иконка Отрывок"
 
-#: includes/fields/class-acf-field-icon_picker.php:585
+#: includes/fields/class-acf-field-icon_picker.php:587
 msgid "Exit Icon"
 msgstr "Иконка Выйти"
 
-#: includes/fields/class-acf-field-icon_picker.php:592
+#: includes/fields/class-acf-field-icon_picker.php:594
 msgid "Food Icon"
 msgstr "Иконка Еда"
 
-#: includes/fields/class-acf-field-icon_picker.php:593
+#: includes/fields/class-acf-field-icon_picker.php:595
 msgid "Aside Icon"
 msgstr "Иконка Сайдбар"
 
-#: includes/fields/class-acf-field-icon_picker.php:594
-#: includes/fields/class-acf-field-icon_picker.php:643
+#: includes/fields/class-acf-field-icon_picker.php:596
+#: includes/fields/class-acf-field-icon_picker.php:645
 msgid "Audio Icon"
 msgstr "Иконка Аудио"
 
-#: includes/fields/class-acf-field-icon_picker.php:595
+#: includes/fields/class-acf-field-icon_picker.php:597
 msgid "Chat Icon"
 msgstr "Иконка Чат"
 
-#: includes/fields/class-acf-field-icon_picker.php:596
+#: includes/fields/class-acf-field-icon_picker.php:598
 msgid "Gallery Icon"
 msgstr "Иконка Галерея"
 
-#: includes/fields/class-acf-field-icon_picker.php:597
+#: includes/fields/class-acf-field-icon_picker.php:599
 msgid "Image Icon"
 msgstr "Иконка Изображение"
 
-#: includes/fields/class-acf-field-icon_picker.php:599
+#: includes/fields/class-acf-field-icon_picker.php:601
 msgid "Status Icon"
 msgstr "Иконка Статус"
 
-#: includes/fields/class-acf-field-icon_picker.php:602
+#: includes/fields/class-acf-field-icon_picker.php:604
 msgid "Fullscreen (alt) Icon"
 msgstr "Иконка Полноэкранный режим (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:603
+#: includes/fields/class-acf-field-icon_picker.php:605
 msgid "Fullscreen Exit (alt) Icon"
 msgstr "Иконка Выйти из полноэкранного режима"
 
-#: includes/fields/class-acf-field-icon_picker.php:604
+#: includes/fields/class-acf-field-icon_picker.php:606
 msgid "Games Icon"
 msgstr "Иконка Игры"
 
-#: includes/fields/class-acf-field-icon_picker.php:605
+#: includes/fields/class-acf-field-icon_picker.php:607
 msgid "Google Icon"
 msgstr "Иконка Google"
 
-#: includes/fields/class-acf-field-icon_picker.php:613
+#: includes/fields/class-acf-field-icon_picker.php:615
 msgid "HTML Icon"
 msgstr "Иконка HTML"
 
-#: includes/fields/class-acf-field-icon_picker.php:615
+#: includes/fields/class-acf-field-icon_picker.php:617
 msgid "ID (alt) Icon"
 msgstr "Иконка ID (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:616
+#: includes/fields/class-acf-field-icon_picker.php:618
 msgid "Crop Icon"
 msgstr "Иконка Обрезать"
 
-#: includes/fields/class-acf-field-icon_picker.php:618
+#: includes/fields/class-acf-field-icon_picker.php:620
 msgid "Flip Horizontal Icon"
 msgstr "Иконка Отразить по горизонтали"
 
-#: includes/fields/class-acf-field-icon_picker.php:619
+#: includes/fields/class-acf-field-icon_picker.php:621
 msgid "Flip Vertical Icon"
 msgstr "Иконка Отразить по вертикали"
 
-#: includes/fields/class-acf-field-icon_picker.php:620
+#: includes/fields/class-acf-field-icon_picker.php:622
 msgid "Rotate Icon"
 msgstr "Иконка Повернуть"
 
-#: includes/fields/class-acf-field-icon_picker.php:621
+#: includes/fields/class-acf-field-icon_picker.php:623
 msgid "Rotate Left Icon"
 msgstr "Иконка Повернуть влево"
 
-#: includes/fields/class-acf-field-icon_picker.php:622
+#: includes/fields/class-acf-field-icon_picker.php:624
 msgid "Rotate Right Icon"
 msgstr "Иконка Повернуть вправо"
 
-#: includes/fields/class-acf-field-icon_picker.php:623
+#: includes/fields/class-acf-field-icon_picker.php:625
 msgid "Images (alt) Icon"
 msgstr "Иконка Изображения (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:624
+#: includes/fields/class-acf-field-icon_picker.php:626
 msgid "Images (alt2) Icon"
 msgstr "Иконка Изображения (alt2)"
 
-#: includes/fields/class-acf-field-icon_picker.php:628
+#: includes/fields/class-acf-field-icon_picker.php:630
 msgid "Insert Icon"
 msgstr "Иконка Вставить"
 
-#: includes/fields/class-acf-field-icon_picker.php:629
+#: includes/fields/class-acf-field-icon_picker.php:631
 msgid "Insert After Icon"
 msgstr "Иконка Вставить после"
 
-#: includes/fields/class-acf-field-icon_picker.php:630
+#: includes/fields/class-acf-field-icon_picker.php:632
 msgid "Insert Before Icon"
 msgstr "Иконка Вставить перед"
 
-#: includes/fields/class-acf-field-icon_picker.php:631
+#: includes/fields/class-acf-field-icon_picker.php:633
 msgid "Instagram Icon"
 msgstr "Иконка Instagram"
 
-#: includes/fields/class-acf-field-icon_picker.php:636
+#: includes/fields/class-acf-field-icon_picker.php:638
 msgid "LinkedIn Icon"
 msgstr "Иконка LinkedIn"
 
-#: includes/fields/class-acf-field-icon_picker.php:639
+#: includes/fields/class-acf-field-icon_picker.php:641
 msgid "Location (alt) Icon"
 msgstr "Иконка Местоположение (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:645
+#: includes/fields/class-acf-field-icon_picker.php:647
 msgid "Default Icon"
 msgstr "Иконка По умолчанию"
 
-#: includes/fields/class-acf-field-icon_picker.php:646
+#: includes/fields/class-acf-field-icon_picker.php:648
 msgid "Document Icon"
 msgstr "Иконка Документ"
 
-#: includes/fields/class-acf-field-icon_picker.php:653
+#: includes/fields/class-acf-field-icon_picker.php:655
 msgid "Menu (alt) Icon"
 msgstr "Иконка Меню (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:654
+#: includes/fields/class-acf-field-icon_picker.php:656
 msgid "Menu (alt2) Icon"
 msgstr "Иконка Меню (alt2)"
 
-#: includes/fields/class-acf-field-icon_picker.php:655
+#: includes/fields/class-acf-field-icon_picker.php:657
 msgid "Menu (alt3) Icon"
 msgstr "Иконка Меню (alt3)"
 
-#: includes/fields/class-acf-field-icon_picker.php:660
+#: includes/fields/class-acf-field-icon_picker.php:662
 msgid "Money (alt) Icon"
 msgstr "Иконка Деньги (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:665
+#: includes/fields/class-acf-field-icon_picker.php:667
 msgid "No (alt) Icon"
 msgstr "Иконка Нет (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:666
+#: includes/fields/class-acf-field-icon_picker.php:668
 msgid "Open Folder Icon"
 msgstr "Иконка Открыть папку"
 
-#: includes/fields/class-acf-field-icon_picker.php:667
+#: includes/fields/class-acf-field-icon_picker.php:669
 msgid "Palm Tree Icon"
 msgstr "Иконка Пальмовое дерево"
 
-#: includes/fields/class-acf-field-icon_picker.php:669
+#: includes/fields/class-acf-field-icon_picker.php:671
 msgid "PDF Icon"
 msgstr "Иконка PDF"
 
-#: includes/fields/class-acf-field-icon_picker.php:609
+#: includes/fields/class-acf-field-icon_picker.php:611
 msgid "Heading Icon"
 msgstr "Значок заголовка"
 
-#: includes/fields/class-acf-field-icon_picker.php:612
+#: includes/fields/class-acf-field-icon_picker.php:614
 msgid "Hourglass Icon"
 msgstr "Значок: песочные часы"
 
-#: includes/fields/class-acf-field-icon_picker.php:627
+#: includes/fields/class-acf-field-icon_picker.php:629
 msgid "Info Outline Icon"
 msgstr "Значок: Инфо (обведен)"
 
-#: includes/fields/class-acf-field-icon_picker.php:647
+#: includes/fields/class-acf-field-icon_picker.php:649
 msgid "Interactive Icon"
 msgstr "Значок: Интерактивный"
 
-#: includes/fields/class-acf-field-icon_picker.php:648
+#: includes/fields/class-acf-field-icon_picker.php:650
 msgid "Spreadsheet Icon"
 msgstr "Значок: Электронная таблица"
 
-#: includes/fields/class-acf-field-icon_picker.php:558
+#: includes/fields/class-acf-field-icon_picker.php:560
 msgid "Ordered List Icon"
 msgstr "Значок: Сортированный список"
 
-#: includes/fields/class-acf-field-icon_picker.php:559
+#: includes/fields/class-acf-field-icon_picker.php:561
 msgid "Ordered List RTL Icon"
 msgstr "Значок: Упорядоченный список RTL"
 
-#: includes/fields/class-acf-field-icon_picker.php:566
+#: includes/fields/class-acf-field-icon_picker.php:568
 msgid "RTL Icon"
 msgstr "Значок: RTL"
 
-#: includes/fields/class-acf-field-icon_picker.php:571
+#: includes/fields/class-acf-field-icon_picker.php:573
 msgid "Unordered List Icon"
 msgstr "Значок: Неупорядоченный список"
 
-#: includes/fields/class-acf-field-icon_picker.php:575
+#: includes/fields/class-acf-field-icon_picker.php:577
 msgid "Ellipsis Icon"
 msgstr "Значок: Многоточие"
 
-#: includes/fields/class-acf-field-icon_picker.php:580
+#: includes/fields/class-acf-field-icon_picker.php:582
 msgid "Embed Generic Icon"
 msgstr "Значок: Встроеное общее содержимое"
 
-#: includes/fields/class-acf-field-icon_picker.php:557
+#: includes/fields/class-acf-field-icon_picker.php:559
 msgid "LTR Icon"
 msgstr "Значок: LTR"
 
-#: includes/fields/class-acf-field-icon_picker.php:446
+#: includes/fields/class-acf-field-icon_picker.php:448
 msgid "Airplane Icon"
 msgstr "Иконка Самолет"
 
-#: includes/fields/class-acf-field-icon_picker.php:489
+#: includes/fields/class-acf-field-icon_picker.php:491
 msgid "Topics Icon"
 msgstr "Иконка Темы"
 
-#: includes/fields/class-acf-field-icon_picker.php:495
+#: includes/fields/class-acf-field-icon_picker.php:497
 msgid "Button Icon"
 msgstr "Иконка Кнопка"
 
-#: includes/fields/class-acf-field-icon_picker.php:496
+#: includes/fields/class-acf-field-icon_picker.php:498
 msgid "Calculator Icon"
 msgstr "Иконка Калькулятор"
 
-#: includes/fields/class-acf-field-icon_picker.php:500
+#: includes/fields/class-acf-field-icon_picker.php:502
 msgid "Camera (alt) Icon"
 msgstr "Иконка Камера (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:501
+#: includes/fields/class-acf-field-icon_picker.php:503
 msgid "Car Icon"
 msgstr "Иконка Машина"
 
-#: includes/fields/class-acf-field-icon_picker.php:512
+#: includes/fields/class-acf-field-icon_picker.php:514
 msgid "Cloud Saved Icon"
 msgstr "Иконка Сохранено в облаке"
 
-#: includes/fields/class-acf-field-icon_picker.php:513
+#: includes/fields/class-acf-field-icon_picker.php:515
 msgid "Cloud Upload Icon"
 msgstr "Иконка Загрузить в облако"
 
-#: includes/fields/class-acf-field-icon_picker.php:514
+#: includes/fields/class-acf-field-icon_picker.php:516
 msgid "Code Standards Icon"
 msgstr "Иконка Стандарты кода"
 
-#: includes/fields/class-acf-field-icon_picker.php:515
+#: includes/fields/class-acf-field-icon_picker.php:517
 msgid "Coffee Icon"
 msgstr "Иконка Кофе"
 
-#: includes/fields/class-acf-field-icon_picker.php:516
+#: includes/fields/class-acf-field-icon_picker.php:518
 msgid "Color Picker Icon"
 msgstr "Иконка Подборщик цвета"
 
-#: includes/fields/class-acf-field-icon_picker.php:517
+#: includes/fields/class-acf-field-icon_picker.php:519
 msgid "Columns Icon"
 msgstr "Иконка Колонки"
 
-#: includes/fields/class-acf-field-icon_picker.php:518
+#: includes/fields/class-acf-field-icon_picker.php:520
 msgid "Back Icon"
 msgstr "Иконка Назад"
 
-#: includes/fields/class-acf-field-icon_picker.php:519
+#: includes/fields/class-acf-field-icon_picker.php:521
 msgid "Forward Icon"
 msgstr "Иконка Вперед"
 
-#: includes/fields/class-acf-field-icon_picker.php:520
+#: includes/fields/class-acf-field-icon_picker.php:522
 msgid "Pause Icon"
 msgstr "Иконка Пауза"
 
-#: includes/fields/class-acf-field-icon_picker.php:521
+#: includes/fields/class-acf-field-icon_picker.php:523
 msgid "Play Icon"
 msgstr "Иконка Воспроизвести"
 
-#: includes/fields/class-acf-field-icon_picker.php:522
+#: includes/fields/class-acf-field-icon_picker.php:524
 msgid "Repeat Icon"
 msgstr "Иконка Повторить"
 
-#: includes/fields/class-acf-field-icon_picker.php:525
+#: includes/fields/class-acf-field-icon_picker.php:527
 msgid "Volume Off Icon"
 msgstr "Иконка Выключить звук"
 
-#: includes/fields/class-acf-field-icon_picker.php:526
+#: includes/fields/class-acf-field-icon_picker.php:528
 msgid "Volume On Icon"
 msgstr "Иконка Включить звук"
 
-#: includes/fields/class-acf-field-icon_picker.php:529
+#: includes/fields/class-acf-field-icon_picker.php:531
 msgid "Database Icon"
 msgstr "Иконка База данных"
 
-#: includes/fields/class-acf-field-icon_picker.php:530
+#: includes/fields/class-acf-field-icon_picker.php:532
 msgid "Database Add Icon"
 msgstr "Иконка Добавить базу данных"
 
-#: includes/fields/class-acf-field-icon_picker.php:531
+#: includes/fields/class-acf-field-icon_picker.php:533
 msgid "Database Export Icon"
 msgstr "Иконка Экспорт базы данных"
 
-#: includes/fields/class-acf-field-icon_picker.php:532
+#: includes/fields/class-acf-field-icon_picker.php:534
 msgid "Database Import Icon"
 msgstr "Иконка Импорт базы данных"
 
-#: includes/fields/class-acf-field-icon_picker.php:533
+#: includes/fields/class-acf-field-icon_picker.php:535
 msgid "Database Remove Icon"
 msgstr "Иконка Удалить базу данных"
 
-#: includes/fields/class-acf-field-icon_picker.php:534
+#: includes/fields/class-acf-field-icon_picker.php:536
 msgid "Database View Icon"
 msgstr "Иконка Отобразить базу данных"
 
-#: includes/fields/class-acf-field-icon_picker.php:538
+#: includes/fields/class-acf-field-icon_picker.php:540
 msgid "Drumstick Icon"
 msgstr "Иконка Барабанная палочка"
 
-#: includes/fields/class-acf-field-icon_picker.php:474
+#: includes/fields/class-acf-field-icon_picker.php:476
 msgid "Bank Icon"
 msgstr "Иконка Банк"
 
-#: includes/fields/class-acf-field-icon_picker.php:475
+#: includes/fields/class-acf-field-icon_picker.php:477
 msgid "Beer Icon"
 msgstr "Иконка Пиво"
 
-#: includes/fields/class-acf-field-icon_picker.php:476
+#: includes/fields/class-acf-field-icon_picker.php:478
 msgid "Bell Icon"
 msgstr "Иконка Колокол"
 
-#: includes/fields/class-acf-field-icon_picker.php:456
+#: includes/fields/class-acf-field-icon_picker.php:458
 msgid "Amazon Icon"
 msgstr "Иконка Amazon"
 
-#: includes/fields/class-acf-field-icon_picker.php:541
+#: includes/fields/class-acf-field-icon_picker.php:543
 msgid "Edit Page Icon"
 msgstr "Иконка Редактировать страницу"
 
-#: includes/fields/class-acf-field-icon_picker.php:487
+#: includes/fields/class-acf-field-icon_picker.php:489
 msgid "PM Icon"
 msgstr "Иконка PM"
 
-#: includes/fields/class-acf-field-icon_picker.php:485
+#: includes/fields/class-acf-field-icon_picker.php:487
 msgid "Friends Icon"
 msgstr "Иконка Друзья"
 
-#: includes/fields/class-acf-field-icon_picker.php:483
+#: includes/fields/class-acf-field-icon_picker.php:485
 msgid "Community Icon"
 msgstr "Иконка Сообщество"
 
-#: includes/fields/class-acf-field-icon_picker.php:482
+#: includes/fields/class-acf-field-icon_picker.php:484
 msgid "BuddyPress Icon"
 msgstr "Иконка BuddyPress"
 
-#: includes/fields/class-acf-field-icon_picker.php:481
+#: includes/fields/class-acf-field-icon_picker.php:483
 msgid "bbPress Icon"
 msgstr "Иконка bbPress"
 
-#: includes/fields/class-acf-field-icon_picker.php:480
+#: includes/fields/class-acf-field-icon_picker.php:482
 msgid "Activity Icon"
 msgstr "Иконка Активность"
 
-#: includes/fields/class-acf-field-icon_picker.php:479
+#: includes/fields/class-acf-field-icon_picker.php:481
 msgid "Book (alt) Icon"
 msgstr "Иконка Книга (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:523
+#: includes/fields/class-acf-field-icon_picker.php:525
 msgid "Skip Back Icon"
 msgstr "Значок: Перемотать назад"
 
-#: includes/fields/class-acf-field-icon_picker.php:524
+#: includes/fields/class-acf-field-icon_picker.php:526
 msgid "Skip Forward Icon"
 msgstr "Значок: Перемотать вперёд"
 
-#: includes/fields/class-acf-field-icon_picker.php:527
+#: includes/fields/class-acf-field-icon_picker.php:529
 msgid "Cover Image Icon"
 msgstr "Значок: Изображение-обложка"
 
-#: includes/fields/class-acf-field-icon_picker.php:540
+#: includes/fields/class-acf-field-icon_picker.php:542
 msgid "Edit Large Icon"
 msgstr "Значок: Редактировать (большой)"
 
-#: includes/fields/class-acf-field-icon_picker.php:549
+#: includes/fields/class-acf-field-icon_picker.php:551
 msgid "Custom Character Icon"
 msgstr "Значок: Спецсимвол"
 
-#: includes/fields/class-acf-field-icon_picker.php:469
+#: includes/fields/class-acf-field-icon_picker.php:471
 msgid "Arrow Up (alt) Icon"
 msgstr "Значок: Стрелка вверх (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:470
+#: includes/fields/class-acf-field-icon_picker.php:472
 msgid "Arrow Up (alt2) Icon"
 msgstr "Значок: Стрелка вверх (alt2)"
 
-#: includes/fields/class-acf-field-icon_picker.php:477
+#: includes/fields/class-acf-field-icon_picker.php:479
 msgid "Block Default Icon"
 msgstr "Значок: Блок по умолчанию"
 
-#: includes/fields/class-acf-field-icon_picker.php:488
+#: includes/fields/class-acf-field-icon_picker.php:490
 msgid "Replies Icon"
 msgstr "Значок: Ответы"
 
-#: includes/fields/class-acf-field-icon_picker.php:490
+#: includes/fields/class-acf-field-icon_picker.php:492
 msgid "Tracking Icon"
 msgstr "Значок: Отслеживание"
 
-#: includes/fields/class-acf-field-icon_picker.php:493
+#: includes/fields/class-acf-field-icon_picker.php:495
 msgid "Businessperson Icon"
 msgstr "Значок: Бизнесмен"
 
-#: includes/fields/class-acf-field-icon_picker.php:455
+#: includes/fields/class-acf-field-icon_picker.php:457
 msgid "Align Wide Icon"
 msgstr "Значок: Выравнивание по ширине"
 
-#: includes/fields/class-acf-field-icon_picker.php:460
+#: includes/fields/class-acf-field-icon_picker.php:462
 msgid "Arrow Down (alt) Icon"
 msgstr "Значок: Стрелка вниз (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:461
+#: includes/fields/class-acf-field-icon_picker.php:463
 msgid "Arrow Down (alt2) Icon"
 msgstr "Значок: Стрелка вниз (alt2)"
 
-#: includes/fields/class-acf-field-icon_picker.php:463
+#: includes/fields/class-acf-field-icon_picker.php:465
 msgid "Arrow Left (alt) Icon"
 msgstr "Значок: Стрелка влево (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:464
+#: includes/fields/class-acf-field-icon_picker.php:466
 msgid "Arrow Left (alt2) Icon"
 msgstr "Значок: Стрелка влево (alt2)"
 
-#: includes/fields/class-acf-field-icon_picker.php:466
+#: includes/fields/class-acf-field-icon_picker.php:468
 msgid "Arrow Right (alt) Icon"
 msgstr "Значок: Стрелка вправо (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:467
+#: includes/fields/class-acf-field-icon_picker.php:469
 msgid "Arrow Right (alt2) Icon"
 msgstr "Значок: Стрелка вправо (alt2)"
 
-#: includes/fields/class-acf-field-icon_picker.php:449
+#: includes/fields/class-acf-field-icon_picker.php:451
 msgid "Align Full Width Icon"
 msgstr "Значок: Выравнивание по всей ширине"
 
-#: includes/fields/class-acf-field-icon_picker.php:452
+#: includes/fields/class-acf-field-icon_picker.php:454
 msgid "Align Pull Left Icon"
 msgstr "Значок: Выравнивание по левому краю"
 
-#: includes/fields/class-acf-field-icon_picker.php:453
+#: includes/fields/class-acf-field-icon_picker.php:455
 msgid "Align Pull Right Icon"
 msgstr "Значок: Выравнивание по правому краю"
 
@@ -1438,15 +1372,15 @@ msgstr "Значок: Выравнивание по правому краю"
 msgid "Upgrade to ACF PRO to create options pages in just a few clicks"
 msgstr "Обновитесь до ACF PRO чтобы создавать страницы настроек в пару кликов"
 
-#: includes/fields/class-acf-field-icon_picker.php:441
+#: includes/fields/class-acf-field-icon_picker.php:443
 msgid "Site (alt) Icon"
 msgstr "Иконка Сайт (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:442
+#: includes/fields/class-acf-field-icon_picker.php:444
 msgid "Site (alt2) Icon"
 msgstr "Иконка Сайт (alt2)"
 
-#: includes/fields/class-acf-field-icon_picker.php:443
+#: includes/fields/class-acf-field-icon_picker.php:445
 msgid "Site (alt3) Icon"
 msgstr "Иконка Сайт (alt3)"
 
@@ -1456,7 +1390,8 @@ msgstr "Иконка Сайт (alt3)"
 #: includes/ajax/class-acf-ajax-upgrade.php:33
 #: includes/ajax/class-acf-ajax-upgrade.php:40
 #: includes/ajax/class-acf-ajax-user-setting.php:47
-#: src/AI/GEO/FieldSettings.php:82
+#: src/AI/GEO/FieldSettings.php:82 src/Settings_Page/Settings_Page.php:342
+#: src/Settings_Page/Settings_Page.php:386
 msgid "Sorry, you do not have permission to do that."
 msgstr "Извините, у вас нет разрешения чтобы делать это."
 
@@ -1503,7 +1438,7 @@ msgstr "Бесплатный"
 msgid "Plugin Type"
 msgstr "Тип плагина"
 
-#: includes/fields/class-acf-field-icon_picker.php:321
+#: includes/fields/class-acf-field-icon_picker.php:323
 msgid ""
 "The available icons matching your search query have been updated in the icon "
 "picker below."
@@ -1511,85 +1446,85 @@ msgstr ""
 "Доступные иконки, соответствующие вашему поисковому запросу, были обновлены "
 "в подборщике иконки ниже."
 
-#: includes/fields/class-acf-field-icon_picker.php:357
+#: includes/fields/class-acf-field-icon_picker.php:359
 msgid "Icon picker requires an icon type."
 msgstr "Подборщик иконки требует тип иконки."
 
-#: includes/fields/class-acf-field-icon_picker.php:362
+#: includes/fields/class-acf-field-icon_picker.php:364
 msgid "Icon picker requires a value."
 msgstr "Подборщик иконки требует значение."
 
-#: includes/fields/class-acf-field-icon_picker.php:649
-#: includes/fields/class-acf-field-icon_picker.php:726
+#: includes/fields/class-acf-field-icon_picker.php:651
+#: includes/fields/class-acf-field-icon_picker.php:728
 msgid "Text Icon"
 msgstr "Иконка Текст"
 
-#: includes/fields/class-acf-field-icon_picker.php:730
+#: includes/fields/class-acf-field-icon_picker.php:732
 msgid "Tickets Icon"
 msgstr "Иконка Билеты"
 
-#: includes/fields/class-acf-field-icon_picker.php:733
+#: includes/fields/class-acf-field-icon_picker.php:735
 msgid "Translation Icon"
 msgstr "Иконка Перевод"
 
-#: includes/fields/class-acf-field-icon_picker.php:734
+#: includes/fields/class-acf-field-icon_picker.php:736
 msgid "Trash Icon"
 msgstr "Иконка Мусорка"
 
-#: includes/fields/class-acf-field-icon_picker.php:736
+#: includes/fields/class-acf-field-icon_picker.php:738
 msgid "Twitter Icon"
 msgstr "Иконка Twitter"
 
-#: includes/fields/class-acf-field-icon_picker.php:738
+#: includes/fields/class-acf-field-icon_picker.php:740
 msgid "Undo Icon"
 msgstr "Иконка Отменить"
 
-#: includes/fields/class-acf-field-icon_picker.php:739
+#: includes/fields/class-acf-field-icon_picker.php:741
 msgid "Universal Access Icon"
 msgstr "Иконка Универсальный доступ"
 
-#: includes/fields/class-acf-field-icon_picker.php:741
+#: includes/fields/class-acf-field-icon_picker.php:743
 msgid "Unlock Icon"
 msgstr "Иконка Разблокировать"
 
-#: includes/fields/class-acf-field-icon_picker.php:742
+#: includes/fields/class-acf-field-icon_picker.php:744
 msgid "Update Icon"
 msgstr "Иконка Обновить"
 
-#: includes/fields/class-acf-field-icon_picker.php:744
+#: includes/fields/class-acf-field-icon_picker.php:746
 msgid "Upload Icon"
 msgstr "Иконка Загрузить"
 
-#: includes/fields/class-acf-field-icon_picker.php:745
+#: includes/fields/class-acf-field-icon_picker.php:747
 msgid "Vault Icon"
 msgstr "Иконка Хранилище"
 
-#: includes/fields/class-acf-field-icon_picker.php:749
+#: includes/fields/class-acf-field-icon_picker.php:751
 msgid "Visibility Icon"
 msgstr "Иконка Видимость"
 
-#: includes/fields/class-acf-field-icon_picker.php:750
+#: includes/fields/class-acf-field-icon_picker.php:752
 msgid "Warning Icon"
 msgstr "Иконка Предупреждение"
 
-#: includes/fields/class-acf-field-icon_picker.php:758
+#: includes/fields/class-acf-field-icon_picker.php:760
 msgid "WordPress Icon"
 msgstr "Иконка WordPress"
 
-#: includes/fields/class-acf-field-icon_picker.php:761
+#: includes/fields/class-acf-field-icon_picker.php:763
 msgid "Yes Icon"
 msgstr "Иконка Да"
 
-#: includes/fields/class-acf-field-icon_picker.php:783
+#: includes/fields/class-acf-field-icon_picker.php:785
 msgid "The type of icon to save."
 msgstr "Тип иконки для сохранения."
 
-#: includes/fields/class-acf-field-icon_picker.php:789
+#: includes/fields/class-acf-field-icon_picker.php:791
 msgid "The value of icon to save."
 msgstr "Значение иконки для сохранения."
 
 #. translators: %s - field/param name
-#: includes/fields/class-acf-field-icon_picker.php:829
+#: includes/fields/class-acf-field-icon_picker.php:831
 msgid "%s requires a valid attachment ID when type is set to media_library."
 msgstr "%s требует валидный ID вложения когда установлен тип media_library."
 
@@ -1605,300 +1540,300 @@ msgstr "Медиафайлы"
 msgid "Icon Picker"
 msgstr "Подборщик иконки"
 
-#: includes/fields/class-acf-field-icon_picker.php:301
+#: includes/fields/class-acf-field-icon_picker.php:303
 msgid "String"
 msgstr "Строка"
 
-#: includes/fields/class-acf-field-icon_picker.php:302
+#: includes/fields/class-acf-field-icon_picker.php:304
 msgid "Array"
 msgstr "Массив"
 
-#: includes/fields/class-acf-field-icon_picker.php:614
+#: includes/fields/class-acf-field-icon_picker.php:616
 msgid "ID Icon"
 msgstr "Иконка ID"
 
-#: includes/fields/class-acf-field-icon_picker.php:664
+#: includes/fields/class-acf-field-icon_picker.php:666
 msgid "No Icon"
 msgstr "Иконка Нет"
 
-#: includes/fields/class-acf-field-icon_picker.php:723
+#: includes/fields/class-acf-field-icon_picker.php:725
 msgid "Tag Icon"
 msgstr "Иконка Метка"
 
-#: includes/fields/class-acf-field-icon_picker.php:661
+#: includes/fields/class-acf-field-icon_picker.php:663
 msgid "Move Icon"
 msgstr "Иконка Переместить"
 
-#: includes/fields/class-acf-field-icon_picker.php:640
+#: includes/fields/class-acf-field-icon_picker.php:642
 msgid "Lock Icon"
 msgstr "Иконка Закрыть"
 
-#: includes/fields/class-acf-field-icon_picker.php:626
+#: includes/fields/class-acf-field-icon_picker.php:628
 msgid "Info Icon"
 msgstr "Иконка Инфо"
 
-#: includes/fields/class-acf-field-icon_picker.php:591
+#: includes/fields/class-acf-field-icon_picker.php:593
 msgid "Flag Icon"
 msgstr "Иконка Флаг"
 
-#: includes/fields/class-acf-field-icon_picker.php:511
+#: includes/fields/class-acf-field-icon_picker.php:513
 msgid "Cloud Icon"
 msgstr "Иконка Облако"
 
-#: includes/fields/class-acf-field-icon_picker.php:564
-#: includes/fields/class-acf-field-icon_picker.php:598
+#: includes/fields/class-acf-field-icon_picker.php:566
+#: includes/fields/class-acf-field-icon_picker.php:600
 msgid "Quote Icon"
 msgstr "Иконка Цитата"
 
-#: includes/fields/class-acf-field-icon_picker.php:569
+#: includes/fields/class-acf-field-icon_picker.php:571
 msgid "Table Icon"
 msgstr "Иконка Таблица"
 
-#: includes/fields/class-acf-field-icon_picker.php:574
-#: includes/fields/class-acf-field-icon_picker.php:600
-#: includes/fields/class-acf-field-icon_picker.php:650
+#: includes/fields/class-acf-field-icon_picker.php:576
+#: includes/fields/class-acf-field-icon_picker.php:602
+#: includes/fields/class-acf-field-icon_picker.php:652
 msgid "Video Icon"
 msgstr "Иконка Видео"
 
-#: includes/fields/class-acf-field-icon_picker.php:576
+#: includes/fields/class-acf-field-icon_picker.php:578
 msgid "Email Icon"
 msgstr "Иконка Email"
 
-#: includes/fields/class-acf-field-icon_picker.php:601
+#: includes/fields/class-acf-field-icon_picker.php:603
 msgid "Forms Icon"
 msgstr "Иконка Формы"
 
-#: includes/fields/class-acf-field-icon_picker.php:610
+#: includes/fields/class-acf-field-icon_picker.php:612
 msgid "Heart Icon"
 msgstr "Иконка Сердце"
 
-#: includes/fields/class-acf-field-icon_picker.php:658
+#: includes/fields/class-acf-field-icon_picker.php:660
 msgid "Minus Icon"
 msgstr "Иконка Минус"
 
-#: includes/fields/class-acf-field-icon_picker.php:659
+#: includes/fields/class-acf-field-icon_picker.php:661
 msgid "Money Icon"
 msgstr "Иконка Деньги"
 
-#: includes/fields/class-acf-field-icon_picker.php:677
+#: includes/fields/class-acf-field-icon_picker.php:679
 msgid "Plus Icon"
 msgstr "Иконка Плюс"
 
-#: includes/fields/class-acf-field-icon_picker.php:689
+#: includes/fields/class-acf-field-icon_picker.php:691
 msgid "Redo Icon"
 msgstr "Иконка Повторить"
 
-#: includes/fields/class-acf-field-icon_picker.php:706
+#: includes/fields/class-acf-field-icon_picker.php:708
 msgid "Sort Icon"
 msgstr "Иконка Сортировать"
 
-#: includes/fields/class-acf-field-icon_picker.php:431
+#: includes/fields/class-acf-field-icon_picker.php:433
 msgid "Home Icon"
 msgstr "Иконка Дом"
 
-#: includes/fields/class-acf-field-icon_picker.php:436
+#: includes/fields/class-acf-field-icon_picker.php:438
 msgid "Page Icon"
 msgstr "Иконка Страница"
 
-#: includes/fields/class-acf-field-icon_picker.php:438
+#: includes/fields/class-acf-field-icon_picker.php:440
 msgid "Post Icon"
 msgstr "Иконка Запись"
 
-#: includes/fields/class-acf-field-icon_picker.php:440
+#: includes/fields/class-acf-field-icon_picker.php:442
 msgid "Site Icon"
 msgstr "Иконка Сайт"
 
-#: includes/fields/class-acf-field-icon_picker.php:478
+#: includes/fields/class-acf-field-icon_picker.php:480
 msgid "Book Icon"
 msgstr "Иконка Книга"
 
-#: includes/fields/class-acf-field-icon_picker.php:503
+#: includes/fields/class-acf-field-icon_picker.php:505
 msgid "Cart Icon"
 msgstr "Иконка Корзина"
 
-#: includes/fields/class-acf-field-icon_picker.php:539
+#: includes/fields/class-acf-field-icon_picker.php:541
 msgid "Edit Icon"
 msgstr "Иконка Редактировать"
 
-#: includes/fields/class-acf-field-icon_picker.php:545
+#: includes/fields/class-acf-field-icon_picker.php:547
 msgid "Bold Icon"
 msgstr "Иконка Жирный"
 
-#: includes/fields/class-acf-field-icon_picker.php:547
-#: includes/fields/class-acf-field-icon_picker.php:644
+#: includes/fields/class-acf-field-icon_picker.php:549
+#: includes/fields/class-acf-field-icon_picker.php:646
 msgid "Code Icon"
 msgstr "Иконка Код"
 
-#: includes/fields/class-acf-field-icon_picker.php:551
+#: includes/fields/class-acf-field-icon_picker.php:553
 msgid "Help Icon"
 msgstr "Иконка Помощь"
 
-#: includes/fields/class-acf-field-icon_picker.php:703
+#: includes/fields/class-acf-field-icon_picker.php:705
 msgid "Slides Icon"
 msgstr "Иконка Слайды"
 
-#: includes/fields/class-acf-field-icon_picker.php:722
+#: includes/fields/class-acf-field-icon_picker.php:724
 msgid "Tablet Icon"
 msgstr "Иконка Планшет"
 
-#: includes/fields/class-acf-field-icon_picker.php:472
+#: includes/fields/class-acf-field-icon_picker.php:474
 msgid "Awards Icon"
 msgstr "Иконка Награды"
 
-#: includes/fields/class-acf-field-icon_picker.php:473
+#: includes/fields/class-acf-field-icon_picker.php:475
 msgid "Backup Icon"
 msgstr "Иконка Резервная копия"
 
-#: includes/fields/class-acf-field-icon_picker.php:499
+#: includes/fields/class-acf-field-icon_picker.php:501
 msgid "Camera Icon"
 msgstr "Иконка Камера"
 
-#: includes/fields/class-acf-field-icon_picker.php:502
+#: includes/fields/class-acf-field-icon_picker.php:504
 msgid "Carrot Icon"
 msgstr "Иконка Морковка"
 
-#: includes/fields/class-acf-field-icon_picker.php:550
+#: includes/fields/class-acf-field-icon_picker.php:552
 msgid "Expand Icon"
 msgstr "Иконка Развернуть"
 
-#: includes/fields/class-acf-field-icon_picker.php:554
+#: includes/fields/class-acf-field-icon_picker.php:556
 msgid "Italic Icon"
 msgstr "Иконка Курсив"
 
-#: includes/fields/class-acf-field-icon_picker.php:246
+#: includes/fields/class-acf-field-icon_picker.php:248
 msgid "The URL to the icon you'd like to use, or svg as Data URI"
 msgstr ""
 "URLиконки, которую вы хотите использовать или svg в качестве URI данных"
 
 #. translators: %s - field name
-#: includes/fields/class-acf-field-icon_picker.php:813
+#: includes/fields/class-acf-field-icon_picker.php:815
 msgid "%s is a required property of acf."
 msgstr "%s является обязательным свойством acf."
 
-#: includes/fields/class-acf-field-icon_picker.php:704
+#: includes/fields/class-acf-field-icon_picker.php:706
 msgid "Smartphone Icon"
 msgstr "Иконка Смартфон"
 
-#: includes/fields/class-acf-field-icon_picker.php:700
+#: includes/fields/class-acf-field-icon_picker.php:702
 msgid "Shield Icon"
 msgstr "Иконка Щит"
 
-#: includes/fields/class-acf-field-icon_picker.php:697
+#: includes/fields/class-acf-field-icon_picker.php:699
 msgid "Share Icon"
 msgstr "Иконка Поделиться"
 
-#: includes/fields/class-acf-field-icon_picker.php:696
+#: includes/fields/class-acf-field-icon_picker.php:698
 msgid "Search Icon"
 msgstr "Иконка Поиск"
 
-#: includes/fields/class-acf-field-icon_picker.php:694
+#: includes/fields/class-acf-field-icon_picker.php:696
 msgid "Schedule Icon"
 msgstr "Иконка Расписание"
 
-#: includes/fields/class-acf-field-icon_picker.php:686
+#: includes/fields/class-acf-field-icon_picker.php:688
 msgid "Products Icon"
 msgstr "Иконка Товары"
 
-#: includes/fields/class-acf-field-icon_picker.php:682
+#: includes/fields/class-acf-field-icon_picker.php:684
 msgid "Post Status Icon"
 msgstr "Иконка Статус записи"
 
-#: includes/fields/class-acf-field-icon_picker.php:681
+#: includes/fields/class-acf-field-icon_picker.php:683
 msgid "Portfolio Icon"
 msgstr "Иконка Портфолио"
 
-#: includes/fields/class-acf-field-icon_picker.php:675
+#: includes/fields/class-acf-field-icon_picker.php:677
 msgid "Playlist Video Icon"
 msgstr "Иконка Видео плейлист"
 
-#: includes/fields/class-acf-field-icon_picker.php:674
+#: includes/fields/class-acf-field-icon_picker.php:676
 msgid "Playlist Audio Icon"
 msgstr "Иконка Аудио плейлист"
 
-#: includes/fields/class-acf-field-icon_picker.php:672
+#: includes/fields/class-acf-field-icon_picker.php:674
 msgid "Phone Icon"
 msgstr "Иконка Телефон"
 
-#: includes/fields/class-acf-field-icon_picker.php:657
+#: includes/fields/class-acf-field-icon_picker.php:659
 msgid "Migrate Icon"
 msgstr "Иконка Перенос"
 
-#: includes/fields/class-acf-field-icon_picker.php:656
+#: includes/fields/class-acf-field-icon_picker.php:658
 msgid "Microphone Icon"
 msgstr "Иконка Микрофон"
 
-#: includes/fields/class-acf-field-icon_picker.php:651
+#: includes/fields/class-acf-field-icon_picker.php:653
 msgid "Megaphone Icon"
 msgstr "Иконка Мегафон"
 
-#: includes/fields/class-acf-field-icon_picker.php:641
+#: includes/fields/class-acf-field-icon_picker.php:643
 msgid "Marker Icon"
 msgstr "Иконка Маркер"
 
-#: includes/fields/class-acf-field-icon_picker.php:638
+#: includes/fields/class-acf-field-icon_picker.php:640
 msgid "Location Icon"
 msgstr "Иконка Местоположение"
 
-#: includes/fields/class-acf-field-icon_picker.php:635
+#: includes/fields/class-acf-field-icon_picker.php:637
 msgid "Lightbulb Icon"
 msgstr "Иконка Лампочка"
 
-#: includes/fields/class-acf-field-icon_picker.php:632
+#: includes/fields/class-acf-field-icon_picker.php:634
 msgid "Laptop Icon"
 msgstr "Иконка Ноутбук"
 
-#: includes/fields/class-acf-field-icon_picker.php:608
+#: includes/fields/class-acf-field-icon_picker.php:610
 msgid "Hammer Icon"
 msgstr "Иконка Молот"
 
-#: includes/fields/class-acf-field-icon_picker.php:486
-#: includes/fields/class-acf-field-icon_picker.php:607
+#: includes/fields/class-acf-field-icon_picker.php:488
+#: includes/fields/class-acf-field-icon_picker.php:609
 msgid "Groups Icon"
 msgstr "Иконка Группы"
 
-#: includes/fields/class-acf-field-icon_picker.php:590
-#: includes/fields/class-acf-field-icon_picker.php:617
+#: includes/fields/class-acf-field-icon_picker.php:592
+#: includes/fields/class-acf-field-icon_picker.php:619
 msgid "Filter Icon"
 msgstr "Иконка Фильтр"
 
-#: includes/fields/class-acf-field-icon_picker.php:589
+#: includes/fields/class-acf-field-icon_picker.php:591
 msgid "Feedback Icon"
 msgstr "Иконка Обратная связь"
 
-#: includes/fields/class-acf-field-icon_picker.php:588
+#: includes/fields/class-acf-field-icon_picker.php:590
 msgid "Facebook (alt) Icon"
 msgstr "Иконка Facebook (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:587
+#: includes/fields/class-acf-field-icon_picker.php:589
 msgid "Facebook Icon"
 msgstr "Иконка Facebook"
 
-#: includes/fields/class-acf-field-icon_picker.php:577
+#: includes/fields/class-acf-field-icon_picker.php:579
 msgid "Email (alt) Icon"
 msgstr "Иконка Email (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:563
+#: includes/fields/class-acf-field-icon_picker.php:565
 msgid "Paste Word Icon"
 msgstr "Иконка Вставить слово"
 
-#: includes/fields/class-acf-field-icon_picker.php:562
+#: includes/fields/class-acf-field-icon_picker.php:564
 msgid "Paste Text Icon"
 msgstr "Иконка Вставить текст"
 
-#: includes/fields/class-acf-field-icon_picker.php:561
+#: includes/fields/class-acf-field-icon_picker.php:563
 msgid "Paragraph Icon"
 msgstr "Иконка Параграф"
 
 #. translators: %s - link to documentation
-#: includes/fields/class-acf-field-icon_picker.php:289
+#: includes/fields/class-acf-field-icon_picker.php:291
 msgid "Specify the return format for the icon. %s"
 msgstr "Укажите формат возвращаемого значения для иконки. %s"
 
-#: includes/fields/class-acf-field-icon_picker.php:274
+#: includes/fields/class-acf-field-icon_picker.php:276
 msgid "Select where content editors can choose the icon from."
 msgstr "Укажите откуда редакторы содержимого могут выбирать иконку."
 
-#: includes/fields/class-acf-field-icon_picker.php:229
+#: includes/fields/class-acf-field-icon_picker.php:231
 msgid "Browse Media Library"
 msgstr "Открыть библиотеку файлов"
 
@@ -1934,7 +1869,7 @@ msgstr "Зарегистрированные страницы настроек (
 msgid "Registered Options Pages (UI)"
 msgstr "Зарегистрированные страницы настроек (UI)"
 
-#: src/Site_Health/Site_Health.php:818
+#: src/Settings_Page/Settings_Page.php:651 src/Site_Health/Site_Health.php:818
 msgid "REST API Format"
 msgstr "Формат REST API"
 
@@ -1946,52 +1881,52 @@ msgstr "Зарегистрированные таксономии (JSON)"
 msgid "Registered Taxonomies (UI)"
 msgstr "Зарегистрированные таксономии (UI)"
 
-#: includes/fields/class-acf-field-icon_picker.php:447
+#: includes/fields/class-acf-field-icon_picker.php:449
 msgid "Album Icon"
 msgstr "Иконка Альбом"
 
-#: includes/fields/class-acf-field-icon_picker.php:445
+#: includes/fields/class-acf-field-icon_picker.php:447
 msgid "Users Icon"
 msgstr "Иконка Пользователи"
 
-#: includes/fields/class-acf-field-icon_picker.php:444
+#: includes/fields/class-acf-field-icon_picker.php:446
 msgid "Tools Icon"
 msgstr "Иконка Инструменты"
 
-#: includes/fields/class-acf-field-icon_picker.php:439
+#: includes/fields/class-acf-field-icon_picker.php:441
 msgid "Settings Icon"
 msgstr "Иконка Настройки"
 
-#: includes/fields/class-acf-field-icon_picker.php:437
+#: includes/fields/class-acf-field-icon_picker.php:439
 msgid "Plugins Icon"
 msgstr "Иконка Плагины"
 
-#: includes/fields/class-acf-field-icon_picker.php:435
+#: includes/fields/class-acf-field-icon_picker.php:437
 msgid "Network Icon"
 msgstr "Иконка Сеть"
 
-#: includes/fields/class-acf-field-icon_picker.php:434
+#: includes/fields/class-acf-field-icon_picker.php:436
 msgid "Multisite Icon"
 msgstr "Иконка Мультисайт"
 
-#: includes/fields/class-acf-field-icon_picker.php:433
+#: includes/fields/class-acf-field-icon_picker.php:435
 msgid "Media Icon"
 msgstr "Иконка Медиа"
 
-#: includes/fields/class-acf-field-icon_picker.php:432
+#: includes/fields/class-acf-field-icon_picker.php:434
 msgid "Links Icon"
 msgstr "Иконка Ссылки"
 
-#: includes/fields/class-acf-field-icon_picker.php:428
-#: includes/fields/class-acf-field-icon_picker.php:752
+#: includes/fields/class-acf-field-icon_picker.php:430
+#: includes/fields/class-acf-field-icon_picker.php:754
 msgid "Comments Icon"
 msgstr "Иконка Комментарии"
 
-#: includes/fields/class-acf-field-icon_picker.php:427
+#: includes/fields/class-acf-field-icon_picker.php:429
 msgid "Collapse Icon"
 msgstr "Иконка Свернуть"
 
-#: includes/fields/class-acf-field-icon_picker.php:426
+#: includes/fields/class-acf-field-icon_picker.php:428
 msgid "Appearance Icon"
 msgstr "Иконка Внешний вид"
 
@@ -2071,23 +2006,23 @@ msgstr ""
 "Интерактивный интерфейс для подбора иконки. Выбирайте среди Dashicons, из "
 "библиотеки файлов или используйте автономный ввод URL."
 
-#: includes/fields/class-acf-field-icon_picker.php:724
+#: includes/fields/class-acf-field-icon_picker.php:726
 msgid "Tagcloud Icon"
 msgstr "Иконка Облако меток"
 
-#: includes/fields/class-acf-field-icon_picker.php:713
+#: includes/fields/class-acf-field-icon_picker.php:715
 msgid "Store Icon"
 msgstr "Иконка Магазин"
 
-#: includes/fields/class-acf-field-icon_picker.php:711
+#: includes/fields/class-acf-field-icon_picker.php:713
 msgid "Star Half Icon"
 msgstr "Иконка Звезда половина"
 
-#: includes/fields/class-acf-field-icon_picker.php:710
+#: includes/fields/class-acf-field-icon_picker.php:712
 msgid "Star Filled Icon"
 msgstr "Иконка Звезда заполненная"
 
-#: includes/fields/class-acf-field-icon_picker.php:709
+#: includes/fields/class-acf-field-icon_picker.php:711
 msgid "Star Empty Icon"
 msgstr "Иконка Звезда пустая"
 
@@ -2256,11 +2191,11 @@ msgstr "Кол-во сторонних полей по типу поля"
 msgid "Options Pages UI Enabled"
 msgstr "Интерфейс страниц настроек включен"
 
-#: src/Site_Health/Site_Health.php:819
+#: src/Settings_Page/Settings_Page.php:660 src/Site_Health/Site_Health.php:819
 msgid "Standard"
 msgstr "Стадартный"
 
-#: src/Site_Health/Site_Health.php:819
+#: src/Settings_Page/Settings_Page.php:655 src/Site_Health/Site_Health.php:819
 msgid "Light"
 msgstr "Светлый"
 
@@ -2280,259 +2215,259 @@ msgstr "Окно типа поля включено"
 msgid "Field Settings Tabs Enabled"
 msgstr "Вкладки настроек поля включены"
 
-#: includes/fields/class-acf-field-icon_picker.php:220
+#: includes/fields/class-acf-field-icon_picker.php:222
 msgid "The currently selected image preview"
 msgstr "Предпросмотр выбранного изображения"
 
-#: includes/fields/class-acf-field-icon_picker.php:320
+#: includes/fields/class-acf-field-icon_picker.php:322
 msgid "No results found for that search term"
 msgstr "Не найдено результатов по этому поисковому запросу"
 
-#: includes/fields/class-acf-field-icon_picker.php:705
+#: includes/fields/class-acf-field-icon_picker.php:707
 msgid "Smiley Icon"
 msgstr "Значок: Смайлик"
 
-#: includes/fields/class-acf-field-icon_picker.php:707
+#: includes/fields/class-acf-field-icon_picker.php:709
 msgid "Sos Icon"
 msgstr "Значок: SOS"
 
-#: includes/fields/class-acf-field-icon_picker.php:712
+#: includes/fields/class-acf-field-icon_picker.php:714
 msgid "Sticky Icon"
 msgstr "Значок: Закрепленный"
 
-#: includes/fields/class-acf-field-icon_picker.php:725
+#: includes/fields/class-acf-field-icon_picker.php:727
 msgid "Testimonial Icon"
 msgstr "Значок: Отзыв"
 
-#: includes/fields/class-acf-field-icon_picker.php:728
+#: includes/fields/class-acf-field-icon_picker.php:730
 msgid "Thumbs Down Icon"
 msgstr "Значок: Палец вниз"
 
-#: includes/fields/class-acf-field-icon_picker.php:729
+#: includes/fields/class-acf-field-icon_picker.php:731
 msgid "Thumbs Up Icon"
 msgstr "Значок: Палец вверх"
 
-#: includes/fields/class-acf-field-icon_picker.php:663
+#: includes/fields/class-acf-field-icon_picker.php:665
 msgid "Networking Icon"
 msgstr "Значок: Сеть"
 
-#: includes/fields/class-acf-field-icon_picker.php:668
+#: includes/fields/class-acf-field-icon_picker.php:670
 msgid "Paperclip Icon"
 msgstr "Значок: Скрепка"
 
-#: includes/fields/class-acf-field-icon_picker.php:670
+#: includes/fields/class-acf-field-icon_picker.php:672
 msgid "Performance Icon"
 msgstr "Значок: Производительность"
 
-#: includes/fields/class-acf-field-icon_picker.php:683
+#: includes/fields/class-acf-field-icon_picker.php:685
 msgid "Pressthis Icon"
 msgstr "Значок: Опубликовать"
 
-#: includes/fields/class-acf-field-icon_picker.php:687
+#: includes/fields/class-acf-field-icon_picker.php:689
 msgid "Randomize Icon"
 msgstr "Значок: Перемешать"
 
-#: includes/fields/class-acf-field-icon_picker.php:695
+#: includes/fields/class-acf-field-icon_picker.php:697
 msgid "Screen Options Icon"
 msgstr "Значок: Настройки экрана"
 
-#: includes/fields/class-acf-field-icon_picker.php:633
+#: includes/fields/class-acf-field-icon_picker.php:635
 msgid "Layout Icon"
 msgstr "Значок: Макет"
 
-#: includes/fields/class-acf-field-icon_picker.php:634
+#: includes/fields/class-acf-field-icon_picker.php:636
 msgid "Left Right Icon"
 msgstr "Значок: Слева направо"
 
-#: includes/fields/class-acf-field-icon_picker.php:637
+#: includes/fields/class-acf-field-icon_picker.php:639
 msgid "List View Icon"
 msgstr "Значок: Просмотр списка"
 
-#: includes/fields/class-acf-field-icon_picker.php:662
+#: includes/fields/class-acf-field-icon_picker.php:664
 msgid "Nametag Icon"
 msgstr "Значок: Бейдж"
 
-#: includes/fields/class-acf-field-icon_picker.php:572
+#: includes/fields/class-acf-field-icon_picker.php:574
 msgid "Underline Icon"
 msgstr "Значок: Подчеркнутый"
 
-#: includes/fields/class-acf-field-icon_picker.php:573
+#: includes/fields/class-acf-field-icon_picker.php:575
 msgid "Unlink Icon"
 msgstr "Значок: Отвязать ссылку"
 
-#: includes/fields/class-acf-field-icon_picker.php:586
+#: includes/fields/class-acf-field-icon_picker.php:588
 msgid "External Icon"
 msgstr "Значок: Внешний"
 
-#: includes/fields/class-acf-field-icon_picker.php:606
+#: includes/fields/class-acf-field-icon_picker.php:608
 msgid "Grid View Icon"
 msgstr "Значок: Просмотр сеткой"
 
-#: includes/fields/class-acf-field-icon_picker.php:611
+#: includes/fields/class-acf-field-icon_picker.php:613
 msgid "Hidden Icon"
 msgstr "Значок: Скрытый"
 
-#: includes/fields/class-acf-field-icon_picker.php:625
+#: includes/fields/class-acf-field-icon_picker.php:627
 msgid "Index Card Icon"
 msgstr "Значок: Картотека"
 
-#: includes/fields/class-acf-field-icon_picker.php:556
+#: includes/fields/class-acf-field-icon_picker.php:558
 msgid "Kitchen Sink Icon"
 msgstr "Значок: Кухонная раковина"
 
-#: includes/fields/class-acf-field-icon_picker.php:560
+#: includes/fields/class-acf-field-icon_picker.php:562
 msgid "Outdent Icon"
 msgstr "Значок: Отступ слева"
 
-#: includes/fields/class-acf-field-icon_picker.php:565
+#: includes/fields/class-acf-field-icon_picker.php:567
 msgid "Remove Formatting Icon"
 msgstr "Значок: Удалить форматирование"
 
-#: includes/fields/class-acf-field-icon_picker.php:567
+#: includes/fields/class-acf-field-icon_picker.php:569
 msgid "Spellcheck Icon"
 msgstr "Значок: Проверка правописания"
 
-#: includes/fields/class-acf-field-icon_picker.php:568
+#: includes/fields/class-acf-field-icon_picker.php:570
 msgid "Strikethrough Icon"
 msgstr "Значок: Зачеркнуто"
 
-#: includes/fields/class-acf-field-icon_picker.php:570
+#: includes/fields/class-acf-field-icon_picker.php:572
 msgid "Text Color Icon"
 msgstr "Значок: Цвет текста"
 
-#: includes/fields/class-acf-field-icon_picker.php:537
+#: includes/fields/class-acf-field-icon_picker.php:539
 msgid "Download Icon"
 msgstr "Значок: Скачать"
 
-#: includes/fields/class-acf-field-icon_picker.php:546
+#: includes/fields/class-acf-field-icon_picker.php:548
 msgid "Break Icon"
 msgstr "Значок: Разбить"
 
-#: includes/fields/class-acf-field-icon_picker.php:548
+#: includes/fields/class-acf-field-icon_picker.php:550
 msgid "Contract Icon"
 msgstr "Значок: Сжать"
 
-#: includes/fields/class-acf-field-icon_picker.php:552
+#: includes/fields/class-acf-field-icon_picker.php:554
 msgid "Indent Icon"
 msgstr "Значок: Отступ справа"
 
-#: includes/fields/class-acf-field-icon_picker.php:553
+#: includes/fields/class-acf-field-icon_picker.php:555
 msgid "Insert More Icon"
 msgstr "Значок: Вставить больше"
 
-#: includes/fields/class-acf-field-icon_picker.php:555
+#: includes/fields/class-acf-field-icon_picker.php:557
 msgid "Justify Icon"
 msgstr "Значок: Выравнивание"
 
-#: includes/fields/class-acf-field-icon_picker.php:508
+#: includes/fields/class-acf-field-icon_picker.php:510
 msgid "Chart Pie Icon"
 msgstr "Значок: Круговая диаграмма"
 
-#: includes/fields/class-acf-field-icon_picker.php:509
+#: includes/fields/class-acf-field-icon_picker.php:511
 msgid "Clipboard Icon"
 msgstr "Значок: буфер обмена"
 
-#: includes/fields/class-acf-field-icon_picker.php:510
+#: includes/fields/class-acf-field-icon_picker.php:512
 msgid "Clock Icon"
 msgstr "Значок: Часы"
 
-#: includes/fields/class-acf-field-icon_picker.php:528
+#: includes/fields/class-acf-field-icon_picker.php:530
 msgid "Dashboard Icon"
 msgstr "Значок: консоль"
 
-#: includes/fields/class-acf-field-icon_picker.php:535
+#: includes/fields/class-acf-field-icon_picker.php:537
 msgid "Desktop Icon"
 msgstr "Значок: рабочий стол"
 
-#: includes/fields/class-acf-field-icon_picker.php:536
+#: includes/fields/class-acf-field-icon_picker.php:538
 msgid "Dismiss Icon"
 msgstr "Значок: отклонить"
 
-#: includes/fields/class-acf-field-icon_picker.php:497
+#: includes/fields/class-acf-field-icon_picker.php:499
 msgid "Calendar Icon"
 msgstr "Значок: календарь"
 
-#: includes/fields/class-acf-field-icon_picker.php:498
+#: includes/fields/class-acf-field-icon_picker.php:500
 msgid "Calendar (alt) Icon"
 msgstr "Значок: Календарь (alt)"
 
-#: includes/fields/class-acf-field-icon_picker.php:504
+#: includes/fields/class-acf-field-icon_picker.php:506
 msgid "Category Icon"
 msgstr "Значок: рубрика"
 
-#: includes/fields/class-acf-field-icon_picker.php:505
+#: includes/fields/class-acf-field-icon_picker.php:507
 msgid "Chart Area Icon"
 msgstr "Значок: Диаграмма площади"
 
-#: includes/fields/class-acf-field-icon_picker.php:506
+#: includes/fields/class-acf-field-icon_picker.php:508
 msgid "Chart Bar Icon"
 msgstr "Значок: Гистограмма"
 
-#: includes/fields/class-acf-field-icon_picker.php:507
+#: includes/fields/class-acf-field-icon_picker.php:509
 msgid "Chart Line Icon"
 msgstr "Значок: Линейный график"
 
-#: includes/fields/class-acf-field-icon_picker.php:459
+#: includes/fields/class-acf-field-icon_picker.php:461
 msgid "Arrow Down Icon"
 msgstr "Значок: стрелка вниз"
 
-#: includes/fields/class-acf-field-icon_picker.php:462
+#: includes/fields/class-acf-field-icon_picker.php:464
 msgid "Arrow Left Icon"
 msgstr "Значок: Стрелка влево"
 
-#: includes/fields/class-acf-field-icon_picker.php:465
+#: includes/fields/class-acf-field-icon_picker.php:467
 msgid "Arrow Right Icon"
 msgstr "Значок: Стрелка вправо"
 
-#: includes/fields/class-acf-field-icon_picker.php:468
+#: includes/fields/class-acf-field-icon_picker.php:470
 msgid "Arrow Up Icon"
 msgstr "Значок: стрелка вверх"
 
-#: includes/fields/class-acf-field-icon_picker.php:471
+#: includes/fields/class-acf-field-icon_picker.php:473
 msgid "Art Icon"
 msgstr "Значок: арт объект"
 
-#: includes/fields/class-acf-field-icon_picker.php:491
+#: includes/fields/class-acf-field-icon_picker.php:493
 msgid "Building Icon"
 msgstr "Значок: Здание"
 
-#: includes/fields/class-acf-field-icon_picker.php:494
+#: includes/fields/class-acf-field-icon_picker.php:496
 msgid "Businesswoman Icon"
 msgstr "Значок: Бизнесвумен"
 
-#: includes/fields/class-acf-field-icon_picker.php:448
-#: includes/fields/class-acf-field-icon_picker.php:542
+#: includes/fields/class-acf-field-icon_picker.php:450
+#: includes/fields/class-acf-field-icon_picker.php:544
 msgid "Align Center Icon"
 msgstr "Значок: Выравнивание по центру"
 
-#: includes/fields/class-acf-field-icon_picker.php:450
-#: includes/fields/class-acf-field-icon_picker.php:543
+#: includes/fields/class-acf-field-icon_picker.php:452
+#: includes/fields/class-acf-field-icon_picker.php:545
 msgid "Align Left Icon"
 msgstr "Значок: Выравнивание по левому краю"
 
-#: includes/fields/class-acf-field-icon_picker.php:451
+#: includes/fields/class-acf-field-icon_picker.php:453
 msgid "Align None Icon"
 msgstr "Значок: Без выравнивания"
 
-#: includes/fields/class-acf-field-icon_picker.php:454
-#: includes/fields/class-acf-field-icon_picker.php:544
+#: includes/fields/class-acf-field-icon_picker.php:456
+#: includes/fields/class-acf-field-icon_picker.php:546
 msgid "Align Right Icon"
 msgstr "Значок: Выравнивание по правому краю"
 
-#: includes/fields/class-acf-field-icon_picker.php:457
+#: includes/fields/class-acf-field-icon_picker.php:459
 msgid "Analytics Icon"
 msgstr "Значок: Аналитика"
 
-#: includes/fields/class-acf-field-icon_picker.php:458
-#: includes/fields/class-acf-field-icon_picker.php:642
+#: includes/fields/class-acf-field-icon_picker.php:460
+#: includes/fields/class-acf-field-icon_picker.php:644
 msgid "Archive Icon"
 msgstr "Значок: Архив"
 
-#: includes/fields/class-acf-field-icon_picker.php:430
+#: includes/fields/class-acf-field-icon_picker.php:432
 msgid "Generic Icon"
 msgstr "Значок: общий"
 
-#: includes/fields/class-acf-field-icon_picker.php:429
+#: includes/fields/class-acf-field-icon_picker.php:431
 msgid "Customizer Icon"
 msgstr "Значок: персонализация"
 
@@ -2649,7 +2584,7 @@ msgstr "Управление лицензией"
 msgid "Renew License"
 msgstr "Продлить лицензию"
 
-#: includes/admin/views/global/navigation.php:239
+#: includes/admin/views/global/navigation.php:243
 msgid "Renew ACF PRO License"
 msgstr "Возобновить лицензию ACF PRO"
 
@@ -2680,7 +2615,7 @@ msgstr "Текст-заполнитель заголовка"
 msgid "In the editor used as the placeholder of the title."
 msgstr "Используется как текст-заполнитель заголовка в редакторе."
 
-#: includes/admin/views/global/navigation.php:107
+#: includes/admin/views/global/navigation.php:110
 msgid "4 Months Free"
 msgstr "4 месяца бесплатно"
 
@@ -2720,21 +2655,21 @@ msgstr "Добавить поля"
 msgid "This Field"
 msgstr "Это поле"
 
-#: includes/admin/admin.php:398
+#: includes/admin/admin.php:405
 msgid "ACF PRO"
 msgstr "ACF (PRO)"
 
-#: includes/admin/admin.php:396
+#: includes/admin/admin.php:403
 msgid "Feedback"
 msgstr "Обратная связь"
 
-#: includes/admin/admin.php:394
+#: includes/admin/admin.php:401
 msgid "Support"
 msgstr "Поддержка"
 
 #. translators: This text is prepended by a link to ACF's website, and appended
 #. by a link to WP Engine's website.
-#: includes/admin/admin.php:369
+#: includes/admin/admin.php:376
 msgid "is developed and maintained by"
 msgstr "разработан и поддерживается"
 
@@ -2801,7 +2736,7 @@ msgstr "Выбор нескольких пунктов"
 
 #: includes/admin/views/acf-field-group/pro-features.php:13
 #: includes/admin/views/options-page-preview.php:39
-#: includes/fields/class-acf-field-icon_picker.php:284
+#: includes/fields/class-acf-field-icon_picker.php:286
 msgid "Learn More"
 msgstr "Читать больше"
 
@@ -2810,7 +2745,7 @@ msgid "Lower case letters, underscores and dashes only, Max 32 characters."
 msgstr ""
 "Только буквы нижнего регистра, подчеркивания и дефисы. Максимум 32 символа."
 
-#: includes/admin/views/global/navigation.php:251
+#: includes/admin/views/global/navigation.php:255
 msgid "WP Engine logo"
 msgstr "Логотип WP Engine"
 
@@ -3315,12 +3250,12 @@ msgctxt "noun"
 msgid "Clone"
 msgstr "Клонировать"
 
-#: includes/admin/views/global/navigation.php:96 includes/fields.php:341
-#: src/Site_Health/Site_Health.php:406
+#: includes/admin/views/global/navigation.php:99 includes/fields.php:341
+#: src/Settings_Page/Settings_Page.php:525 src/Site_Health/Site_Health.php:406
 msgid "PRO"
 msgstr "PRO"
 
-#: includes/admin/admin.php:56 includes/admin/admin.php:398
+#: includes/admin/admin.php:56 includes/admin/admin.php:405
 #: src/Site_Health/Site_Health.php:368
 msgid "ACF"
 msgstr "ACF"
@@ -3853,7 +3788,7 @@ msgid "Post Link"
 msgstr "Ссылка записи"
 
 #: includes/admin/views/acf-post-type/advanced-settings.php:842
-#: includes/fields/class-acf-field-icon_picker.php:652
+#: includes/fields/class-acf-field-icon_picker.php:654
 msgid "Menu Icon"
 msgstr "Значок меню"
 
@@ -4022,6 +3957,7 @@ msgstr "Популярные элементы"
 #: includes/admin/tools/class-acf-admin-tool-import.php:90
 #: includes/admin/views/acf-taxonomy/basic-settings.php:91
 #: includes/post-types/class-acf-post-type.php:100
+#: src/Settings_Page/Settings_Page.php:513
 msgid "Post Types"
 msgstr "Типы записей"
 
@@ -4499,7 +4435,7 @@ msgstr[1] "%s типа записей деактивированы"
 msgstr[2] "%s типов записей деактивировано"
 
 #. translators: %s - URL to ACF tools page.
-#: includes/admin/admin.php:208
+#: includes/admin/admin.php:215
 msgid ""
 "Import Post Types and Taxonomies registered with Custom Post Type UI and "
 "manage them with ACF. <a href=\"%s\">Get Started</a>."
@@ -5374,7 +5310,7 @@ msgstr[0] "Импортировано %d запись из Custom Post Type UI -
 msgstr[1] "Импортировано %d записи из Custom Post Type UI -"
 msgstr[2] "Импортировано %d записей из Custom Post Type UI -"
 
-#: includes/admin/views/global/navigation.php:202
+#: includes/admin/views/global/navigation.php:206
 msgid "More"
 msgstr "Больше"
 
@@ -5400,7 +5336,7 @@ msgid "Close modal"
 msgstr "Закрыть модальное окно"
 
 #: includes/admin/admin-internal-post-type.php:291
-#: includes/admin/post-types/admin-field-group.php:573
+#: includes/admin/post-types/admin-field-group.php:575
 msgid "Close Modal"
 msgstr "Закрыть модальное окно"
 
@@ -5463,12 +5399,12 @@ msgstr "Разрешить другой выбор"
 msgid "Save Changes"
 msgstr "Сохранить изменения"
 
-#: includes/admin/views/global/navigation.php:190
 #: includes/admin/views/global/navigation.php:194
+#: includes/admin/views/global/navigation.php:198
 msgid "Advanced Custom Fields logo"
 msgstr "Логотип дополнительных настраиваемых полей"
 
-#: includes/admin/views/global/navigation.php:266
+#: includes/admin/views/global/navigation.php:270
 msgid "Updates"
 msgstr "Обновления"
 
@@ -5542,8 +5478,8 @@ msgstr "Используйте стилизованный флажок, испо
 
 #: includes/admin/admin-options-pages-preview.php:37
 #: includes/admin/views/acf-field-group/pro-features.php:68
-#: includes/admin/views/global/navigation.php:96
-#: includes/admin/views/global/navigation.php:268
+#: includes/admin/views/global/navigation.php:99
+#: includes/admin/views/global/navigation.php:272
 msgid "Options Pages"
 msgstr "Страницы настроек"
 
@@ -5559,7 +5495,7 @@ msgstr ""
 msgid "Delete Field Group"
 msgstr "Удалить группу полей"
 
-#: includes/admin/views/global/navigation.php:228
+#: includes/admin/views/global/navigation.php:232
 msgid "Unlock Extra Features with ACF PRO"
 msgstr "Разблокируйте дополнительные возможности с помощью ACF PRO"
 
@@ -5608,11 +5544,11 @@ msgid "Activate this item"
 msgstr "Активировать этот элемент"
 
 #. Author of the plugin
-#: acf.php includes/admin/views/global/navigation.php:250
+#: acf.php includes/admin/views/global/navigation.php:254
 msgid "WP Engine"
 msgstr "WP Engine"
 
-#: acf.php:581 includes/admin/admin-internal-post-type-list.php:264
+#: acf.php:586 includes/admin/admin-internal-post-type-list.php:264
 #: includes/admin/post-types/admin-field-group.php:304
 #: includes/admin/post-types/admin-post-type.php:283
 #: includes/admin/post-types/admin-taxonomy.php:285
@@ -5649,7 +5585,7 @@ msgstr[0] "%s группа полей деактивирована."
 msgstr[1] "%s группы полей деактивировано."
 msgstr[2] "%s групп полей деактивировано."
 
-#: acf.php:637
+#: acf.php:642
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields."
@@ -5658,7 +5594,7 @@ msgstr ""
 "должны быть активны одновременно. Мы автоматически деактивировали "
 "Продвинутые пользовательские поля."
 
-#: acf.php:639
+#: acf.php:644
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields PRO."
@@ -5687,7 +5623,9 @@ msgstr "%1$s должен иметь действительный ID запис�
 msgid "%1$s must have a valid user ID."
 msgstr "%1$s должен иметь действительный ID пользователя."
 
+#. translators: %s: field label
 #: includes/fields/class-acf-field-file.php:460
+#: includes/fields/class-acf-field-image.php:472
 msgid "%s requires a valid attachment ID."
 msgstr "%s требуется действительный ID вложения."
 
@@ -5761,19 +5699,19 @@ msgstr "Значение цвета"
 msgid "Class \"%s\" does not exist."
 msgstr "Класса \"%s\" не существует."
 
-#: includes/admin/admin.php:180
+#: includes/admin/admin.php:187
 msgid "Information"
 msgstr "Информация"
 
-#: includes/admin/admin.php:181
+#: includes/admin/admin.php:188
 msgid "Version %s"
 msgstr "Версия %s"
 
-#: includes/admin/admin.php:182
+#: includes/admin/admin.php:189
 msgid "View details"
 msgstr "Подробности"
 
-#: includes/admin/admin.php:183
+#: includes/admin/admin.php:190
 msgid "Visit website"
 msgstr "Перейти на сайт"
 
@@ -5820,6 +5758,7 @@ msgstr "Записи"
 #: includes/admin/views/acf-post-type/basic-settings.php:96
 #: includes/post-types/class-acf-taxonomy.php:99
 #: includes/post-types/class-acf-taxonomy.php:100
+#: src/Settings_Page/Settings_Page.php:514
 msgid "Taxonomies"
 msgstr "Таксономии"
 
@@ -5860,15 +5799,15 @@ msgstr "Ожидает сохранения"
 msgid "Sync changes"
 msgstr "Синхронизировать изменения"
 
-#: includes/admin/admin.php:157 includes/admin/admin.php:159
+#: includes/admin/admin.php:164 includes/admin/admin.php:166
 msgid "Help & Support"
 msgstr "Помощь и поддержка"
 
-#: includes/admin/admin.php:140 includes/admin/admin.php:142
+#: includes/admin/admin.php:147 includes/admin/admin.php:149
 msgid "Overview"
 msgstr "Обзор"
 
-#: includes/admin/admin.php:171
+#: includes/admin/admin.php:178
 msgid ""
 "<a href=\"%s\" target=\"_blank\">Help Desk</a>. The support professionals on "
 "our Help Desk will assist with your more in depth, technical challenges."
@@ -5876,7 +5815,7 @@ msgstr ""
 "<a href=\"%s\" target=\"_blank\">Служба поддержки</a>. Специалисты нашей "
 "службы поддержки помогут решить ваши технические проблемы."
 
-#: includes/admin/admin.php:167
+#: includes/admin/admin.php:174
 msgid ""
 "<a href=\"%s\" target=\"_blank\">Discussions</a>. We have an active and "
 "friendly community on our Community Forums who may be able to help you "
@@ -5886,7 +5825,7 @@ msgstr ""
 "дружелюбное сообщество на наших форумах сообщества, которое может помочь вам "
 "разобраться в практических приемах мира ACF."
 
-#: includes/admin/admin.php:163
+#: includes/admin/admin.php:170
 msgid ""
 "<a href=\"%s\" target=\"_blank\">Documentation</a>. Our extensive "
 "documentation contains references and guides for most situations you may "
@@ -5896,7 +5835,7 @@ msgstr ""
 "документация содержит ссылки и руководства для большинства ситуаций, с "
 "которыми вы можете столкнуться."
 
-#: includes/admin/admin.php:160
+#: includes/admin/admin.php:167
 msgid ""
 "We are fanatical about support, and want you to get the best out of your "
 "website with ACF. If you run into any difficulties, there are several places "
@@ -5906,7 +5845,7 @@ msgstr ""
 "своего веб-сайта с помощью ACF. Если вы столкнетесь с какими-либо "
 "трудностями, есть несколько мест, где вы можете найти помощь:"
 
-#: includes/admin/admin.php:148
+#: includes/admin/admin.php:155
 msgid ""
 "Please use the Help & Support tab to get in touch should you find yourself "
 "requiring assistance."
@@ -5914,7 +5853,7 @@ msgstr ""
 "Воспользуйтесь вкладкой «Справка и поддержка», чтобы связаться с нами, если "
 "вам потребуется помощь."
 
-#: includes/admin/admin.php:145
+#: includes/admin/admin.php:152
 msgid ""
 "Before creating your first Field Group, we recommend first reading our <a "
 "href=\"%s\" target=\"_blank\">Getting started</a> guide to familiarize "
@@ -5924,7 +5863,7 @@ msgstr ""
 "наше <a href=\"%s\" target=\"_blank\">руководство по началу работы</a>, "
 "чтобы ознакомиться с философией и передовыми практиками плагина."
 
-#: includes/admin/admin.php:143
+#: includes/admin/admin.php:150
 msgid ""
 "The Advanced Custom Fields plugin provides a visual form builder to "
 "customize WordPress edit screens with extra fields, and an intuitive API to "
@@ -5958,6 +5897,8 @@ msgstr "Загрузка diff"
 
 #: includes/ajax/class-acf-ajax-query-users.php:52
 #: includes/ajax/class-acf-ajax.php:166 src/AI/GEO/FieldSettings.php:72
+#: src/Settings_Page/Settings_Page.php:338
+#: src/Settings_Page/Settings_Page.php:382
 msgid "Invalid nonce."
 msgstr "Неверный одноразовый номер."
 
@@ -5973,7 +5914,7 @@ msgstr "<strong>Ошибка</strong>: %s"
 msgid "Supports"
 msgstr "Поддержка"
 
-#: includes/admin/admin.php:392
+#: includes/admin/admin.php:399
 #: includes/admin/views/browse-fields-modal.php:112
 msgid "Documentation"
 msgstr "Документация"
@@ -5987,6 +5928,8 @@ msgid "Type"
 msgstr "Тип"
 
 #: includes/admin/post-types/admin-field-group.php:180
+#: src/Settings_Page/Settings_Page.php:127
+#: src/Settings_Page/Settings_Page.php:515
 msgid "Settings"
 msgstr "Настройки"
 
@@ -6206,7 +6149,7 @@ msgid "Description"
 msgstr "Описание"
 
 #: includes/admin/admin-tools.php:121
-#: includes/admin/views/global/navigation.php:264
+#: includes/admin/views/global/navigation.php:268
 #: includes/admin/views/tools/tools.php:18
 msgid "Tools"
 msgstr "Инструменты"
@@ -6308,7 +6251,7 @@ msgstr "Нет"
 msgid "Select Color"
 msgstr "Выбрать цвет"
 
-#: includes/api/api-helpers.php:758
+#: includes/api/api-helpers.php:856
 msgid "Thumbnail"
 msgstr "Миниатюра"
 
@@ -6328,18 +6271,18 @@ msgstr "Да"
 msgid "Search"
 msgstr "Поиск"
 
-#: includes/api/api-helpers.php:759
+#: includes/api/api-helpers.php:857
 msgid "Medium"
 msgstr "Средний"
 
 #: includes/fields/class-acf-field-google-map.php:230
-#: includes/fields/class-acf-field-image.php:273
-#: includes/fields/class-acf-field-image.php:309
+#: includes/fields/class-acf-field-image.php:282
+#: includes/fields/class-acf-field-image.php:318
 #: includes/fields/class-acf-field-oembed.php:294
 msgid "Height"
 msgstr "Высота"
 
-#: includes/api/api-helpers.php:760
+#: includes/api/api-helpers.php:858
 msgid "Large"
 msgstr "Большой"
 
@@ -6357,7 +6300,7 @@ msgstr "Блок"
 #: includes/admin/views/acf-field-group/conditional-logic.php:191
 #: includes/admin/views/acf-field-group/location-group.php:14
 #: includes/admin/views/acf-field-group/locations.php:43
-#: includes/api/api-helpers.php:4203
+#: includes/api/api-helpers.php:4332
 msgid "or"
 msgstr "или"
 
@@ -6464,16 +6407,16 @@ msgstr "Синхронизация"
 msgid "Accordion"
 msgstr "Аккордеон"
 
-#: includes/fields/class-acf-field-image.php:179
+#: includes/fields/class-acf-field-image.php:188
 msgid "Add Image"
 msgstr "Добавить изображение"
 
-#: acf.php:542
+#: acf.php:547
 msgid "Add New Field"
 msgstr "Добавить новое поле"
 
 #: includes/fields/class-acf-field-file.php:234
-#: includes/fields/class-acf-field-image.php:223
+#: includes/fields/class-acf-field-image.php:232
 #: includes/locations/class-acf-location-attachment.php:83
 #: includes/locations/class-acf-location-comment.php:70
 #: includes/locations/class-acf-location-nav-menu.php:84
@@ -6503,7 +6446,7 @@ msgstr "Дублировать"
 msgid "Elements"
 msgstr "Элементы"
 
-#: acf.php:539 includes/admin/post-types/admin-field-group.php:179
+#: acf.php:544 includes/admin/post-types/admin-field-group.php:179
 #: includes/admin/post-types/admin-field-groups.php:98
 #: includes/admin/views/acf-field-group/fields.php:42
 msgid "Fields"
@@ -6528,7 +6471,7 @@ msgctxt "Date Time Picker JS hourText"
 msgid "Hour"
 msgstr "Час"
 
-#: includes/fields/class-acf-field-image.php:209
+#: includes/fields/class-acf-field-image.php:218
 msgid "Image ID"
 msgstr "ID изображения"
 
@@ -6537,7 +6480,7 @@ msgid "Instructions"
 msgstr "Инструкции"
 
 #: includes/fields/class-acf-field-file.php:228
-#: includes/fields/class-acf-field-image.php:217
+#: includes/fields/class-acf-field-image.php:226
 msgid "Library"
 msgstr "Библиотека"
 
@@ -6559,7 +6502,7 @@ msgctxt "Date Time Picker JS minuteText"
 msgid "Minute"
 msgstr "Минута"
 
-#: includes/admin/post-types/admin-field-group.php:610
+#: includes/admin/post-types/admin-field-group.php:612
 msgid "Move Field"
 msgstr "Переместить поле"
 
@@ -6596,7 +6539,7 @@ msgid "Range"
 msgstr "Диапазон"
 
 #: includes/assets.php:358 includes/fields/class-acf-field-file.php:161
-#: includes/fields/class-acf-field-image.php:145
+#: includes/fields/class-acf-field-image.php:154
 #: includes/fields/class-acf-field-link.php:133
 msgid "Remove"
 msgstr "Удалить"
@@ -6628,7 +6571,7 @@ msgstr "Выбрать изображение"
 msgid "Tab"
 msgstr "Вкладка"
 
-#: includes/fields/class-acf-field-icon_picker.php:273
+#: includes/fields/class-acf-field-icon_picker.php:275
 #: includes/fields/class-acf-field-wysiwyg.php:333
 msgid "Tabs"
 msgstr "Вкладки"
@@ -6676,8 +6619,8 @@ msgstr "Вертикально"
 msgid "Visual"
 msgstr "Визуально"
 
-#: includes/fields/class-acf-field-image.php:262
-#: includes/fields/class-acf-field-image.php:298
+#: includes/fields/class-acf-field-image.php:271
+#: includes/fields/class-acf-field-image.php:307
 #: includes/fields/class-acf-field-oembed.php:282
 msgid "Width"
 msgstr "Ширина"
@@ -6710,7 +6653,7 @@ msgstr "Активен"
 msgid "Add new choice"
 msgstr "Добавить новый выбор"
 
-#: acf.php:508
+#: acf.php:513
 msgid "Add New Field Group"
 msgstr "Добавить новую группу полей"
 
@@ -6764,8 +6707,8 @@ msgid "Clear location"
 msgstr "Очистить местоположение"
 
 #: includes/admin/post-types/admin-field-group.php:97
-#: includes/class-acf-internal-post-type.php:736
-#: includes/post-types/class-acf-field-group.php:357
+#: includes/class-acf-internal-post-type.php:745
+#: includes/post-types/class-acf-field-group.php:361
 msgid "copy"
 msgstr "копировать"
 
@@ -6794,7 +6737,7 @@ msgstr "Изменить"
 msgid "Edit field"
 msgstr "Изменить поле"
 
-#: acf.php:543
+#: acf.php:548
 msgid "Edit Field"
 msgstr "Изменить поле"
 
@@ -6809,8 +6752,8 @@ msgstr "Массив файлов"
 #: includes/fields/class-acf-field-file.php:153
 #: includes/fields/class-acf-field-file.php:269
 #: includes/fields/class-acf-field-file.php:281
-#: includes/fields/class-acf-field-image.php:285
-#: includes/fields/class-acf-field-image.php:321
+#: includes/fields/class-acf-field-image.php:294
+#: includes/fields/class-acf-field-image.php:330
 msgid "File size"
 msgstr "Размер файла"
 
@@ -6828,7 +6771,7 @@ msgid "Loading failed"
 msgstr "Загрузка не удалась"
 
 #: includes/fields/class-acf-field-file.php:277
-#: includes/fields/class-acf-field-image.php:294
+#: includes/fields/class-acf-field-image.php:303
 msgid "Maximum"
 msgstr "Максимум"
 
@@ -6852,7 +6795,7 @@ msgid "No %s"
 msgstr "Нет %s"
 
 #: includes/fields/class-acf-field-file.php:265
-#: includes/fields/class-acf-field-image.php:258
+#: includes/fields/class-acf-field-image.php:267
 msgid "Minimum"
 msgstr "Минимум"
 
@@ -6959,11 +6902,11 @@ msgstr "Добавить"
 msgid "Duplicate this item"
 msgstr "Дублировать элемент"
 
-#: acf.php:540
+#: acf.php:545
 msgid "Field"
 msgstr "Поле"
 
-#: includes/fields/class-acf-field-image.php:179
+#: includes/fields/class-acf-field-image.php:188
 msgid "No image selected"
 msgstr "Изображение не выбрано"
 
@@ -7029,41 +6972,42 @@ msgstr "Порядковый номер"
 msgid "Shown in field group list"
 msgstr "Отображается в списке групп полей"
 
-#: acf.php:505 includes/admin/post-types/admin-field-groups.php:61
+#: acf.php:510 includes/admin/post-types/admin-field-groups.php:61
 #: includes/admin/post-types/admin-post-types.php:118
 #: includes/admin/post-types/admin-taxonomies.php:117
+#: src/Settings_Page/Settings_Page.php:512
 msgid "Field Groups"
 msgstr "Группы полей"
 
-#: acf.php:506
+#: acf.php:511
 msgid "Field Group"
 msgstr "Группа полей"
 
-#: acf.php:509
+#: acf.php:514
 msgid "Edit Field Group"
 msgstr "Редактирование группы полей"
 
-#: acf.php:510
+#: acf.php:515
 msgid "New Field Group"
 msgstr "Новая группа полей"
 
-#: acf.php:511
+#: acf.php:516
 msgid "View Field Group"
 msgstr "Просмотреть группу полей"
 
-#: acf.php:544 includes/admin/views/acf-field-group/fields.php:124
+#: acf.php:549 includes/admin/views/acf-field-group/fields.php:124
 msgid "New Field"
 msgstr "Новое поле"
 
-#: acf.php:545
+#: acf.php:550
 msgid "View Field"
 msgstr "Просмотреть поле"
 
-#: acf.php:546
+#: acf.php:551
 msgid "Search Fields"
 msgstr "Поиск полей"
 
-#: acf.php:547
+#: acf.php:552
 msgid "No Fields found"
 msgstr "Поля не найдены"
 
@@ -7146,7 +7090,7 @@ msgstr "Показывать это поле, если"
 msgid "This is the name which will appear on the EDIT page"
 msgstr "Имя поля на странице редактирования"
 
-#: includes/fields/class-acf-field.php:373
+#: includes/fields/class-acf-field.php:372
 msgid "Required"
 msgstr "Обязательное"
 
@@ -7204,15 +7148,15 @@ msgstr "Чтения задач обновления..."
 msgid "Page Link"
 msgstr "Ссылка на страницу"
 
-#: includes/api/api-helpers.php:795
+#: includes/api/api-helpers.php:893
 msgid "Full Size"
 msgstr "Полный"
 
-#: includes/api/api-helpers.php:4175
+#: includes/api/api-helpers.php:4304
 msgid "File size must be at least %s."
 msgstr "Размер файла должен быть не менее чем %s."
 
-#: includes/assets.php:369
+#: includes/assets.php:369 src/Settings_Page/Settings_Page.php:532
 msgid "The changes you made will be lost if you navigate away from this page"
 msgstr "Внесенные вами изменения будут утеряны, если вы покинете эту страницу"
 
@@ -7306,7 +7250,7 @@ msgid "File name"
 msgstr "Имя файла"
 
 #: includes/fields/class-acf-field-file.php:235
-#: includes/fields/class-acf-field-image.php:224
+#: includes/fields/class-acf-field-image.php:233
 msgid "Uploaded to post"
 msgstr "Загружено в запись"
 
@@ -7316,7 +7260,7 @@ msgid "Restrict which files can be uploaded"
 msgstr "Ограничить файлы, которые могут быть загружены"
 
 #: includes/fields/class-acf-field-file.php:290
-#: includes/fields/class-acf-field-image.php:331
+#: includes/fields/class-acf-field-image.php:340
 msgid "Comma separated list. Leave blank for all types"
 msgstr ""
 "Для разделения типов файлов используйте запятые. Оставьте поле пустым для "
@@ -7338,12 +7282,12 @@ msgstr "Вложенные поля"
 msgid "Row"
 msgstr "Строка"
 
-#: includes/fields/class-acf-field-image.php:207
+#: includes/fields/class-acf-field-image.php:216
 msgid "Image Array"
 msgstr "Массив изображения"
 
-#: includes/fields/class-acf-field-image.php:259
-#: includes/fields/class-acf-field-image.php:295
+#: includes/fields/class-acf-field-image.php:268
+#: includes/fields/class-acf-field-image.php:304
 msgid "Restrict which images can be uploaded"
 msgstr "Ограничить изображения, которые могут быть загружены"
 
@@ -7370,14 +7314,6 @@ msgstr "Шаг изменения"
 msgid "Value must be a number"
 msgstr "Значение должно быть числом"
 
-#: includes/fields/class-acf-field-number.php:244
-msgid "Value must be equal to or higher than %d"
-msgstr "Значение должно быть равным или больше чем %d"
-
-#: includes/fields/class-acf-field-number.php:249
-msgid "Value must be equal to or lower than %d"
-msgstr "Значение должно быть равным или меньшим чем %d"
-
 #: includes/fields/class-acf-field-page_link.php:289
 #: includes/fields/class-acf-field-post_object.php:273
 #: includes/fields/class-acf-field-taxonomy.php:890
@@ -7396,7 +7332,7 @@ msgstr "Фильтрация по типу записей"
 msgid "Filter by Taxonomy"
 msgstr "Фильтрация по таксономии"
 
-#: includes/admin/views/global/navigation.php:212
+#: includes/admin/views/global/navigation.php:216
 msgid "Other"
 msgstr "Другое"
 
@@ -7505,7 +7441,7 @@ msgstr ""
 "<b>Выберите</b> блоки, которые необходимо <b>скрыть</b> на странице "
 "редактирования."
 
-#: acf.php:512
+#: acf.php:517
 msgid "Search Field Groups"
 msgstr "Найти группу полей"
 
@@ -7540,7 +7476,7 @@ msgstr "Сброс"
 
 #: includes/admin/views/acf-field-group/field.php:99
 #: includes/fields/class-acf-field-file.php:159
-#: includes/fields/class-acf-field-image.php:143
+#: includes/fields/class-acf-field-image.php:152
 #: includes/fields/class-acf-field-link.php:133
 msgid "Edit"
 msgstr "Изменить"
@@ -7598,7 +7534,7 @@ msgstr "Валидация пройдена успешно"
 msgid "All %s formats"
 msgstr "Все %s форматы"
 
-#: includes/api/api-helpers.php:1689 includes/api/api-term.php:149
+#: includes/api/api-helpers.php:1787 includes/api/api-term.php:149
 msgid "(no title)"
 msgstr "(без названия)"
 
@@ -7631,7 +7567,7 @@ msgstr "Выбор даты"
 msgid "Date Time Picker"
 msgstr "Выбор даты и времени"
 
-#: acf.php:507 acf.php:541
+#: acf.php:512 acf.php:546
 #: includes/admin/views/acf-post-type/advanced-settings.php:244
 #: includes/post-types/class-acf-post-type.php:102
 #: includes/post-types/class-acf-taxonomy.php:101
@@ -7715,7 +7651,7 @@ msgstr "Задает высоту текстовой области"
 msgid "Set the initial zoom level"
 msgstr "Укажите начальный масштаб"
 
-#: includes/api/api-helpers.php:4142
+#: includes/api/api-helpers.php:4271
 msgid "Image width must be at least %dpx."
 msgstr "Ширина изображения должна быть не менее %d px."
 
@@ -7723,15 +7659,15 @@ msgstr "Ширина изображения должна быть не мене�
 msgid "Customize the map height"
 msgstr "Настройка высоты карты"
 
-#: includes/api/api-helpers.php:4146
+#: includes/api/api-helpers.php:4275
 msgid "Image width must not exceed %dpx."
 msgstr "Ширина изображения не должна превышать %d px."
 
-#: includes/api/api-helpers.php:4158
+#: includes/api/api-helpers.php:4287
 msgid "Image height must be at least %dpx."
 msgstr "Высота изображения должна быть не менее %d px."
 
-#: includes/api/api-helpers.php:4162
+#: includes/api/api-helpers.php:4291
 msgid "Image height must not exceed %dpx."
 msgstr "Высота изображения не должна превышать %d px."
 
@@ -7739,7 +7675,7 @@ msgstr "Высота изображения не должна превышать
 msgid "Specify the style used to render the selected fields"
 msgstr "Укажите стиль, используемый для отрисовки выбранных полей"
 
-#: includes/api/api-helpers.php:4179
+#: includes/api/api-helpers.php:4308
 msgid "File size must not exceed %s."
 msgstr "Размер файла не должен превышать %s."
 
@@ -7775,7 +7711,7 @@ msgstr "Выбрать"
 msgid "Radio Buttons"
 msgstr "Кнопки-переключатели"
 
-#: includes/api/api-helpers.php:4206
+#: includes/api/api-helpers.php:4335
 msgid "File type must be %s."
 msgstr "Тип файла должен быть %s."
 
@@ -7854,7 +7790,7 @@ msgstr "Базовый"
 msgid "Specify the returned value on front end"
 msgstr "Укажите возвращаемое значение на фронтедне"
 
-#: includes/fields/class-acf-field-image.php:350
+#: includes/fields/class-acf-field-image.php:359
 msgid "Preview Size"
 msgstr "Размер предпросмотра"
 
@@ -7863,7 +7799,7 @@ msgid "Field group scheduled for."
 msgstr "Группа полей запланирована на."
 
 #: includes/fields/class-acf-field-file.php:229
-#: includes/fields/class-acf-field-image.php:218
+#: includes/fields/class-acf-field-image.php:227
 msgid "Limit the media library choice"
 msgstr "Ограничить выбор из библиотеки файлов"
 
@@ -7895,12 +7831,12 @@ msgstr "Родственные связи"
 msgid "Maximum values reached ( {max} values )"
 msgstr "Достигнуты макс. значения ( {max} values )"
 
-#: includes/admin/post-types/admin-field-group.php:566
+#: includes/admin/post-types/admin-field-group.php:568
 msgid "Move Complete."
 msgstr "Движение завершено."
 
-#: includes/admin/post-types/admin-field-group.php:603
-#: includes/admin/post-types/admin-field-group.php:607
+#: includes/admin/post-types/admin-field-group.php:605
+#: includes/admin/post-types/admin-field-group.php:609
 msgid "Please select the destination for this field"
 msgstr "Выберите местоположение для этого поля"
 
@@ -7950,7 +7886,7 @@ msgstr "Кнопка-переключатель"
 msgid "Single Value"
 msgstr "Одиночная значение"
 
-#: acf.php:513
+#: acf.php:518
 msgid "No Field Groups found"
 msgstr "Группы полей не найдены"
 
@@ -7958,11 +7894,11 @@ msgstr "Группы полей не найдены"
 msgid "Clone Field"
 msgstr "Клонировать поле"
 
-#: acf.php:514
+#: acf.php:519
 msgid "No Field Groups found in Trash"
 msgstr "Группы полей не найдены в корзине"
 
-#: acf.php:548
+#: acf.php:553
 msgid "No Fields found in Trash"
 msgstr "Поля не найдены в корзине"
 
@@ -8128,7 +8064,7 @@ msgstr "Null"
 
 #. translators: Confirmation message once a field has been moved to a different
 #. field group.
-#: includes/admin/post-types/admin-field-group.php:569
+#: includes/admin/post-types/admin-field-group.php:571
 msgid "The %1$s field can now be found in the %2$s field group"
 msgstr "Поле %1$s теперь можно найти в группе полей %2$s"
 
@@ -8199,7 +8135,7 @@ msgstr "Области для меню"
 msgid "Label"
 msgstr "Этикетка"
 
-#: includes/fields/class-acf-field-image.php:208
+#: includes/fields/class-acf-field-image.php:217
 msgid "Image URL"
 msgstr "URL изображения"
 
@@ -8214,7 +8150,7 @@ msgid "Allow Null"
 msgstr "Разрешить Null"
 
 #: includes/fields/class-acf-field-file.php:289
-#: includes/fields/class-acf-field-image.php:330
+#: includes/fields/class-acf-field-image.php:339
 msgid "Allowed File Types"
 msgstr "Разрешенные типы файлов"
 
@@ -8262,8 +8198,8 @@ msgstr "Многократное расширение"
 #: includes/fields/class-acf-field-color_picker.php:225
 #: includes/fields/class-acf-field-date_picker.php:211
 #: includes/fields/class-acf-field-date_time_picker.php:199
-#: includes/fields/class-acf-field-icon_picker.php:296
-#: includes/fields/class-acf-field-image.php:201
+#: includes/fields/class-acf-field-icon_picker.php:298
+#: includes/fields/class-acf-field-image.php:210
 #: includes/fields/class-acf-field-post_object.php:418
 #: includes/fields/class-acf-field-relationship.php:659
 #: includes/fields/class-acf-field-select.php:371
@@ -8293,7 +8229,7 @@ msgid "Value is not equal to"
 msgstr "Значение не равно"
 
 #. translators: counts for inactive field groups
-#: acf.php:587
+#: acf.php:592
 msgid "Inactive <span class=\"count\">(%s)</span>"
 msgid_plural "Inactive <span class=\"count\">(%s)</span>"
 msgstr[0] "Неактивен <span class=\"count\">(%s)</span>"
@@ -8363,7 +8299,7 @@ msgstr[1] "%s группы полей продублировано."
 msgstr[2] "%s групп полей продублировано."
 
 #. Plugin Name of the plugin
-#: acf.php acf.php:348
+#: acf.php acf.php:353
 msgid "Advanced Custom Fields"
 msgstr "Advanced Custom Fields"
 

@@ -241,15 +241,11 @@ if ( ! class_exists( 'acf_field_wysiwyg' ) ) :
 				$wrap['class'] .= ' delay';
 			}
 
-			// vars
-			$textarea = acf_get_textarea_input(
-				array(
-					'id'    => $id,
-					'class' => 'wp-editor-area',
-					'name'  => $field['name'],
-					'style' => $height ? "height:{$height}px;" : '',
-					'value' => '%s',
-				)
+			$textarea_attrs = array(
+				'id'    => $id,
+				'class' => 'wp-editor-area',
+				'name'  => $field['name'],
+				'style' => $height ? "height:{$height}px;" : '',
 			);
 
 			?>
@@ -276,7 +272,7 @@ if ( ! class_exists( 'acf_field_wysiwyg' ) ) :
 					<?php if ( $field['delay'] ) : ?>
 					<div class="acf-editor-toolbar"><?php esc_html_e( 'Click to initialize TinyMCE', 'acf' ); ?></div>
 				<?php endif; ?>
-					<?php printf( $textarea, $field['value'] ); //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by format_for_editor(). ?>
+					<textarea <?php echo acf_esc_attrs( $textarea_attrs ); ?>><?php echo $field['value']; //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by format_for_editor(). ?></textarea>
 			</div>
 		</div>
 			<?php
@@ -412,6 +408,9 @@ if ( ! class_exists( 'acf_field_wysiwyg' ) ) :
 			if ( $escape_html ) {
 				remove_filter( 'acf_the_content', 'acf_esc_html', 1 );
 			}
+
+			// Encode leftover `[acf` tags (e.g. escaped `[[acf ...]]`) so an outer shortcode pass can't execute them.
+			$value = acf_encode_acf_shortcodes_if_enabled( $value );
 
 			// Follow the_content function in /wp-includes/post-template.php
 			return str_replace( ']]>', ']]&gt;', $value );

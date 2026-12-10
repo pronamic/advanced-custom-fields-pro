@@ -228,6 +228,23 @@ if ( ! class_exists( 'acf_options_page' ) ) :
 			return isset( $this->pages[ $slug ] ) ? $this->pages[ $slug ] : null;
 		}
 
+		/**
+		 * Removes an options page from the registry.
+		 *
+		 * @since 6.8.12
+		 *
+		 * @param string $slug The menu slug of the options page.
+		 * @return boolean True if the page was registered and has been removed.
+		 */
+		public function remove_page( $slug ) {
+			if ( ! isset( $this->pages[ $slug ] ) ) {
+				return false;
+			}
+
+			unset( $this->pages[ $slug ] );
+			return true;
+		}
+
 
 		/**
 		 * This function will return all options page settings

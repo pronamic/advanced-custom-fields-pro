@@ -114,6 +114,10 @@ if ( ! class_exists( 'acf_field_link' ) ) :
 		<a class="link-node" href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ); ?>"><?php echo esc_html( $link['title'] ); ?></a>
 			<?php foreach ( $link as $k => $v ) : ?>
 				<?php
+				if ( ! $this->is_safe_input_key( $k ) ) {
+					continue;
+				}
+
 				acf_hidden_input(
 					array(
 						'class' => "input-$k",
@@ -242,11 +246,32 @@ if ( ! class_exists( 'acf_field_link' ) ) :
 
 			// Check if value is an empty array and convert to empty string.
 			if ( empty( $value ) || empty( $value['url'] ) ) {
-				$value = '';
+				return '';
 			}
 
-			// return
-			return $value;
+			// Drop keys that render_field() won't output as input names.
+			return array_filter( $value, array( $this, 'is_safe_input_key' ), ARRAY_FILTER_USE_KEY );
+		}
+
+		/**
+		 * Checks whether a link value key can be used in an input name.
+		 *
+		 * render_field() outputs each key as `{$field['name']}[{$key}]`. Brackets in a key would add nesting when
+		 * PHP or acf.serialize() parse the name, and the JavaScript prototype keys could pollute Object.prototype.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @param integer|string $key The link value key.
+		 * @return boolean
+		 */
+		private function is_safe_input_key( $key ): bool {
+			$key = (string) $key;
+
+			if ( strpbrk( $key, '[]' ) !== false ) {
+				return false;
+			}
+
+			return ! in_array( $key, array( '__proto__', 'constructor', 'prototype' ), true );
 		}
 
 		/**

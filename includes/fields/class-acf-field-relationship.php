@@ -173,8 +173,9 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 
 				if ( ! empty( $options['post_type'] ) ) {
 					// User is filtering - only allow post types within field config.
-					$requested_types   = acf_get_array( $options['post_type'] );
-					$args['post_type'] = array_intersect( $requested_types, $allowed_post_types );
+					// Deduplicate so repeated types don't trigger repeated queries.
+					$requested_types   = array_filter( acf_get_array( $options['post_type'] ), 'is_string' );
+					$args['post_type'] = array_values( array_unique( array_intersect( $requested_types, $allowed_post_types ) ) );
 
 					if ( empty( $args['post_type'] ) ) {
 						// Requested types not allowed, fall back to field config.
@@ -184,8 +185,12 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 					$args['post_type'] = $allowed_post_types;
 				}
 			} elseif ( ! empty( $options['post_type'] ) ) {
-				// No field restriction, allow user filter.
-				$args['post_type'] = acf_get_array( $options['post_type'] );
+				// No field restriction, allow user filter (string values only, deduplicated as above).
+				$args['post_type'] = array_values( array_unique( array_filter( acf_get_array( $options['post_type'] ), 'is_string' ) ) );
+
+				if ( empty( $args['post_type'] ) ) {
+					$args['post_type'] = acf_get_post_types();
+				}
 			} else {
 				$args['post_type'] = acf_get_post_types();
 			}

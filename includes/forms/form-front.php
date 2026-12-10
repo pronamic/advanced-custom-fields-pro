@@ -41,6 +41,10 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 		 * @since 5.0.0
 		 */
 		public function __construct() {
+			// Run before field validators (priority 5) and the honeypot/default-field
+			// registrar (priority 1) so AJAX acf_form requests are pruned or rejected
+			// before any per-field validator can fire.
+			add_action( 'acf/validate_save_post', array( $this, 'maybe_restrict_ajax_form_validation' ), 0 );
 			add_action( 'acf/validate_save_post', array( $this, 'validate_save_post' ), 1 );
 			add_filter( 'acf/pre_save_post', array( $this, 'pre_save_post' ), 5, 2 );
 		}
@@ -111,7 +115,7 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 					'post_content'          => false,
 					'form'                  => true,
 					'form_attributes'       => array(),
-					'return'                => add_query_arg( 'updated', 'true', acf_get_current_url() ),
+					'return'                => $this->get_default_return_url(),
 					'html_before_fields'    => '',
 					'html_after_fields'     => '',
 					'submit_value'          => __( 'Update', 'acf' ),
@@ -191,6 +195,12 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 		 * @return  $post_id (int)
 		 */
 		function get_form( $id = '' ) {
+
+			// Registered form ids are strings (or other scalars). An array/object
+			// `_acf_form` value is attacker-controlled and cannot be used as a key.
+			if ( ! is_scalar( $id ) ) {
+				return false;
+			}
 
 			// bail early if not set
 			if ( ! isset( $this->forms[ $id ] ) ) {
@@ -273,6 +283,8 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 			// Always extract the special _post_title / _post_content fields from $_POST['acf'] so they
 			// cannot leak into acf_update_values() downstream, but only apply them to the post when the
 			// form was rendered with the corresponding option enabled (mirrors render_form()).
+			$submitted_content = false;
+
 			if ( isset( $_POST['acf']['_post_title'] ) ) {
 				$post_title = acf_extract_var( $_POST['acf'], '_post_title' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by WP when saved.
 				if ( ! empty( $form['post_title'] ) ) {
@@ -284,6 +296,7 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 				$post_content = acf_extract_var( $_POST['acf'], '_post_content' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by WP when saved.
 				if ( ! empty( $form['post_content'] ) ) {
 					$save['post_content'] = $post_content;
+					$submitted_content    = true;
 				}
 			}
 			// phpcs:enable WordPress.Security.NonceVerification.Missing
@@ -298,11 +311,49 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 				return $post_id;
 			}
 
+			// Set restrictive attribution before saving untrusted form content (covers save_post hooks and concurrent readers),
+			// and only clear or finalize attribution after a successful save.
+			$user_id           = get_current_user_id();
+			$had_form_author   = false;
+			$prev_form_author  = null;
+			$is_trusted_submit = $submitted_content && $user_id > 0 && acf_shortcode_author_can_read( $user_id, acf_decode_post_id( $save['ID'] ), false );
+
+			if ( $submitted_content && ! $is_trusted_submit ) {
+				if ( $save['ID'] ) {
+					$had_form_author  = metadata_exists( 'post', $save['ID'], '_acf_form_content_author' );
+					$prev_form_author = $had_form_author ? get_post_meta( $save['ID'], '_acf_form_content_author', true ) : null;
+					update_post_meta( $save['ID'], '_acf_form_content_author', 0 );
+				} else {
+					$save['meta_input']                             = isset( $save['meta_input'] ) && is_array( $save['meta_input'] ) ? $save['meta_input'] : array();
+					$save['meta_input']['_acf_form_content_author'] = $user_id;
+				}
+			}
+
 			// save
 			if ( $save['ID'] ) {
-				wp_update_post( $save );
+				$saved_id = wp_update_post( $save );
 			} else {
-				$post_id = wp_insert_post( $save );
+				$post_id  = wp_insert_post( $save );
+				$saved_id = $post_id;
+			}
+
+			if ( $submitted_content ) {
+				if ( $saved_id && ! is_wp_error( $saved_id ) ) {
+					$saved_author = (int) get_post_field( 'post_author', $saved_id );
+
+					if ( $user_id > 0 && acf_shortcode_author_can_read( $user_id, acf_decode_post_id( $saved_id ), false ) ) {
+						delete_post_meta( $saved_id, '_acf_form_content_author' );
+					} else {
+						update_post_meta( $saved_id, '_acf_form_content_author', $saved_author === $user_id ? $user_id : 0 );
+					}
+				} elseif ( $save['ID'] && ! $is_trusted_submit ) {
+					// Restore the previous attribution if updating an existing post failed.
+					if ( $had_form_author ) {
+						update_post_meta( $save['ID'], '_acf_form_content_author', $prev_form_author );
+					} else {
+						delete_post_meta( $save['ID'], '_acf_form_content_author' );
+					}
+				}
 			}
 
 			// return
@@ -347,28 +398,19 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 				return false;
 			}
 
-			// Confirm form was submit.
-			if ( ! isset( $_POST['_acf_form'] ) ) {
+			$form = $this->load_submitted_form();
+			if ( ! $form ) {
 				return false;
 			}
 
-			// Load registered form using id.
-			$form = $this->get_form( acf_sanitize_request_args( $_POST['_acf_form'] ) );
-
-			// Fallback to encrypted JSON.
-			if ( ! $form ) {
-				$form = $this->decode_primary_form( $_POST['_acf_form'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Sanitized inside decode_primary_form().
-				if ( ! $form ) {
-					return false;
-				}
-			}
-
-			$form = $this->merge_form_meta( $form );
-
 			// Run kses on all $_POST data.
 			if ( $form['kses'] && isset( $_POST['acf'] ) ) {
-				$_POST['acf'] = wp_kses_post_deep( $_POST['acf'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- False positive.
+				$_POST['acf'] = acf_kses_post_deep( $_POST['acf'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Unslashed downstream by update handlers.
 			}
+
+			// Prune to the rendered form's keys BEFORE validators run so a nonce-bearing
+			// caller cannot probe arbitrary field validators via extra $_POST['acf'] keys.
+			$this->restrict_posted_acf_to_form( $form );
 
 			// Validate data and show errors.
 			// Todo: Return WP_Error and show above form, keeping input values.
@@ -405,11 +447,9 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 
 			// Restrict $_POST['acf'] to the field keys the form actually exposed, so the
 			// save path cannot accept values for fields the form did not render.
-			// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified in check_submit_form().
-			$allowed_keys = $this->get_allowed_field_keys( $form );
-			if ( isset( $_POST['acf'] ) && is_array( $_POST['acf'] ) ) {
-				$_POST['acf'] = array_intersect_key( $_POST['acf'], array_flip( $allowed_keys ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Sanitized downstream; save pipeline expects slashed input.
-			}
+			// Also called from check_submit_form() before validation; repeating here keeps
+			// direct submit_form() callers (and the save path) restricted.
+			$allowed_keys = $this->restrict_posted_acf_to_form( $form );
 
 			// Uploads write back into $_POST['acf'], so restrict them to the same keys.
 			acf_restrict_uploaded_field_keys( $allowed_keys );
@@ -417,10 +457,16 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 			// Basic uploader nonces are signed for the form's render (see render_form()).
 			$render_id = $this->get_submitted_render_id();
 			acf_set_upload_render_ids( $render_id ? array( 'acf_form/' . $render_id ) : array() );
-			// phpcs:enable WordPress.Security.NonceVerification.Missing
 
-			// save
-			acf_save_post( $post_id );
+			// Save. The global stays set for the rest of the request, so this flag marks only the form's own save.
+			$was_saving_form = acf_get_data( 'acf_saving_front_end_form' );
+			acf_set_data( 'acf_saving_front_end_form', true );
+
+			try {
+				acf_save_post( $post_id );
+			} finally {
+				acf_set_data( 'acf_saving_front_end_form', $was_saving_form );
+			}
 
 			// restore form (potentially modified)
 			$form = $GLOBALS['acf_form'];
@@ -445,6 +491,227 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 		}
 
 		/**
+		 * Returns the URL a form redirects to after submission when no `return` is set:
+		 * the current page with `updated=true` added.
+		 *
+		 * The current URL is built from the `Host` request header, which the client controls.
+		 * It's only used when its host is the home host or is allowed by the
+		 * `allowed_redirect_hosts` filter, and its port is the home port. Otherwise the request
+		 * path is kept and the home host and port are used, so a spoofed `Host` can't choose
+		 * where visitors are sent. That includes an allowed alias served on another port.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return string
+		 */
+		protected function get_default_return_url(): string {
+			$url = acf_get_current_url();
+
+			// No request to work from (e.g. WP-CLI), so keep the relative default.
+			if ( '' !== $url ) {
+				// wp_validate_redirect() is pluggable, so it isn't defined yet when a plugin calls
+				// acf_register_form() as it loads. Use the home host until it is.
+				$fallback = $this->get_home_host_url();
+				$url      = function_exists( 'wp_validate_redirect' ) ? wp_validate_redirect( $url, $fallback ) : $fallback;
+
+				// wp_validate_redirect() only checks the host, so the Host header could still choose the port.
+				if ( wp_parse_url( $url, PHP_URL_PORT ) !== wp_parse_url( home_url(), PHP_URL_PORT ) ) {
+					$url = $fallback;
+				}
+			}
+
+			return add_query_arg( 'updated', 'true', $url );
+		}
+
+		/**
+		 * Returns the current request path and query on the home host.
+		 *
+		 * Only the scheme, host and port come from `home_url()`. The path comes from the request,
+		 * because it already includes any home path (subdirectory installs and subsites).
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return string
+		 */
+		protected function get_home_host_url(): string {
+			$home = wp_parse_url( home_url() );
+			if ( empty( $home['host'] ) ) {
+				return home_url( '/' );
+			}
+
+			$path = isset( $_SERVER['REQUEST_URI'] ) ? filter_var( wp_unslash( $_SERVER['REQUEST_URI'] ), FILTER_SANITIZE_URL ) : '';
+
+			// Appended straight after the host, anything not starting with "/" would change it
+			// (e.g. ".evil.example/" or "@evil.example/").
+			if ( ! is_string( $path ) || '/' !== substr( $path, 0, 1 ) ) {
+				$path = '/';
+			}
+
+			$port = isset( $home['port'] ) ? ':' . $home['port'] : '';
+
+			return ( is_ssl() ? 'https' : 'http' ) . '://' . $home['host'] . $port . $path;
+		}
+
+		/**
+		 * Loads the submitted front-end form from `$_POST['_acf_form']` and folds
+		 * any verified sibling `_acf_form_meta[]` grants into it.
+		 *
+		 * Shared by the submit path (`check_submit_form()`) and the AJAX validation
+		 * grant check so both resolve the same form the same way.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return array|false Validated form args, or false if the request has no
+		 *                     recognizable form grant.
+		 */
+		protected function load_submitted_form() {
+			// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified by check_submit_form() or ajax_validate_save_post(); decode_primary_form() sanitizes.
+			if ( ! isset( $_POST['_acf_form'] ) ) {
+				return false;
+			}
+
+			// Look up a registered form by the exact id render_form() hashed into the form anchor.
+			$form_value = $this->get_submitted_form_value();
+			$form       = '' === $form_value ? false : $this->get_form( $form_value );
+
+			// A registered id skips the encrypted payload, so require the render token
+			// issued when that form was shown. A nonce from another form is not enough.
+			if ( $form && ! $this->registered_form_was_rendered( $form ) ) {
+				return false;
+			}
+
+			if ( ! $form ) {
+				$form = $this->decode_primary_form( $_POST['_acf_form'] );
+				if ( ! $form ) {
+					return false;
+				}
+			}
+			// phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
+			return $this->merge_form_meta( $form );
+		}
+
+		/**
+		 * Restricts `$_POST['acf']` to the top-level keys the given form exposed.
+		 *
+		 * Shared by the submit path (before validation and again before save) and
+		 * the AJAX validation path so validators and the save pipeline never see
+		 * keys the rendered form did not grant.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @param array $form The validated form configuration (including any
+		 *                    `_additional_allowed_field_keys` folded in from sibling forms).
+		 * @return string[] The allowed keys, also when `$_POST['acf']` is missing, so uploads can be restricted to them.
+		 */
+		protected function restrict_posted_acf_to_form( array $form ): array {
+			$allowed_keys = $this->get_allowed_field_keys( $form );
+
+			$this->restrict_posted_acf_to_keys( $allowed_keys );
+
+			return $allowed_keys;
+		}
+
+		/**
+		 * Restricts `$_POST['acf']` to the given top-level keys, in place.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @param string[] $allowed_keys The allowed top-level keys.
+		 * @return void
+		 */
+		protected function restrict_posted_acf_to_keys( array $allowed_keys ) {
+			// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified by check_submit_form() or ajax_validate_save_post().
+			if ( isset( $_POST['acf'] ) && is_array( $_POST['acf'] ) ) {
+				$_POST['acf'] = array_intersect_key( $_POST['acf'], array_flip( $allowed_keys ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Sanitized downstream; save/validation pipelines expect slashed input.
+			}
+			// phpcs:enable WordPress.Security.NonceVerification.Missing
+		}
+
+		/**
+		 * Returns the hash a meta token's `form_anchor` must match to belong to the submitted primary form.
+		 *
+		 * Hashes get_submitted_form_value(). sanitize_text_field() would no longer match
+		 * the raw `_acf_form` value render_form() hashed.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return string
+		 */
+		protected function get_submitted_form_anchor(): string {
+			return hash( 'sha256', $this->get_submitted_form_value() );
+		}
+
+		/**
+		 * Returns the unslashed `_acf_form` value, or an empty string when it is missing or not scalar.
+		 *
+		 * The value is used as a registry key and hashed into the form anchor, so it is not sanitized.
+		 * Sanitizing would let one submitted id match a token while looking up a different form.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return string
+		 */
+		protected function get_submitted_form_value(): string {
+			// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified by the caller.
+			return isset( $_POST['_acf_form'] ) && is_scalar( $_POST['_acf_form'] ) ? (string) wp_unslash( $_POST['_acf_form'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Must match the render-side bytes hashed into the form anchor.
+			// phpcs:enable WordPress.Security.NonceVerification.Missing
+		}
+
+		/**
+		 * Returns true when the submitted registered form id was rendered for this visitor.
+		 *
+		 * Registered forms submit their id in `_acf_form` instead of an encrypted payload,
+		 * so decode_primary_form() does not run. The meta token rendered with the form is
+		 * anchored to that id and render, and is the proof the visitor was shown the form.
+		 * It stands in for the primary form token, so it uses `acf/form/primary_ttl`.
+		 *
+		 * The token must also have been issued for the form's current `post_id`. A registered
+		 * form whose `post_id` comes from the request could otherwise be rendered for one
+		 * object and submitted against another.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @param array $form The registered form configuration.
+		 * @return boolean
+		 */
+		protected function registered_form_was_rendered( array $form ): bool {
+			if ( '' === $this->get_submitted_form_value() ) {
+				return false;
+			}
+
+			$valid   = $this->get_valid_form_meta( $this->get_submitted_form_meta(), $this->get_primary_token_ttl() );
+			$post_id = isset( $form['post_id'] ) && is_scalar( $form['post_id'] ) ? (string) $form['post_id'] : '';
+
+			foreach ( $valid['primary_tokens'] as $decoded ) {
+				$rendered_post_id = $decoded['target_post_id'];
+
+				if ( hash_equals( $rendered_post_id, $post_id ) ) {
+					return true;
+				}
+
+				/**
+				 * Filters whether a registered form can save to a different object than the one it was rendered for.
+				 *
+				 * By default a registered form only saves to the `post_id` it had when it was rendered. Return true
+				 * for forms whose `post_id` legitimately resolves differently on the submit request. The callback
+				 * is then responsible for checking that the current user may edit `$form['post_id']`.
+				 *
+				 * @since 6.8.13
+				 *
+				 * @param bool   $allow            Whether to save to the form's current target. Default false.
+				 * @param array  $form             The registered form configuration, including the current `post_id`.
+				 * @param string $rendered_post_id The `post_id` the form was rendered with.
+				 */
+				if ( true === apply_filters( 'acf/form/allow_registered_target_change', false, $form, $rendered_post_id ) ) {
+					return true;
+				}
+			}
+
+			return false;
+		}
+
+		/**
 		 * Returns the render ID submitted with the form, or an empty string.
 		 *
 		 * @since 6.8.11
@@ -455,6 +722,358 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 			// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified in check_submit_form().
 			return isset( $_POST['_acf_render_id'] ) && is_scalar( $_POST['_acf_render_id'] ) ? sanitize_text_field( wp_unslash( $_POST['_acf_render_id'] ) ) : '';
 			// phpcs:enable WordPress.Security.NonceVerification.Missing
+		}
+
+		/**
+		 * Whether WordPress is handling an `acf/validate_save_post` AJAX request.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return boolean
+		 */
+		protected function is_ajax_validation_request(): bool {
+			if ( ! wp_doing_ajax() ) {
+				return false;
+			}
+
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Action name only, used to scope the check.
+			$action = isset( $_REQUEST['action'] ) && is_scalar( $_REQUEST['action'] )
+				? sanitize_text_field( wp_unslash( $_REQUEST['action'] ) )
+				: '';
+			// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+			return 'acf/validate_save_post' === $action;
+		}
+
+		/**
+		 * Whether the current request carries any `acf_form()` context marker.
+		 *
+		 * A request that names another screen in `_acf_screen` isn't an `acf_form()` request, even
+		 * with `_acf_form` set. ACF Extended's Forms module posts `_acf_screen=acfe_form` with its
+		 * own encrypted `_acf_form` and no `_acf_form_meta[]`. Those requests are scoped like any
+		 * other request without markers.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return boolean
+		 */
+		protected function request_has_acf_form_context(): bool {
+			// phpcs:disable WordPress.Security.NonceVerification.Missing -- Marker detection only; nonce verified by caller.
+			$screen = $this->get_posted_string( '_acf_screen' );
+			if ( 'acf_form' === $screen ) {
+				return true;
+			}
+
+			if ( '' !== $screen ) {
+				return false;
+			}
+
+			if ( isset( $_POST['_acf_form'] ) ) {
+				// Presence is enough: a non-scalar `_acf_form` is still an acf_form
+				// marker. The grant path must fail closed rather than skip the check.
+				return true;
+			}
+
+			if ( ! empty( $_POST['_acf_form_meta'] ) ) {
+				return true;
+			}
+
+			if ( isset( $_POST['_acf_render_id'] ) ) {
+				return true;
+			}
+			// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+			return false;
+		}
+
+		/**
+		 * Returns a scalar `$_POST` value as a sanitized string, or an empty string.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @param string $key The `$_POST` key.
+		 * @return string
+		 */
+		private function get_posted_string( string $key ): string {
+			// phpcs:disable WordPress.Security.NonceVerification.Missing -- Read only; nonce verified by the caller.
+			if ( ! isset( $_POST[ $key ] ) || ! is_scalar( $_POST[ $key ] ) ) {
+				return '';
+			}
+
+			return sanitize_text_field( wp_unslash( (string) $_POST[ $key ] ) );
+			// phpcs:enable WordPress.Security.NonceVerification.Missing
+		}
+
+		/**
+		 * Request context passed to `acf/form/skip_ajax_grant_check` so callers can
+		 * scope an opt-out instead of skipping the check globally.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return array
+		 */
+		protected function get_ajax_grant_request_context(): array {
+			// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended -- Context snapshot only; nonce verified by ajax_validate_save_post().
+			$action = ( isset( $_REQUEST['action'] ) && is_scalar( $_REQUEST['action'] ) )
+				? sanitize_text_field( wp_unslash( $_REQUEST['action'] ) )
+				: '';
+
+			return array(
+				'action'        => $action,
+				'screen'        => $this->get_posted_string( '_acf_screen' ),
+				'post_id'       => $this->get_posted_string( '_acf_post_id' ),
+				'has_form'      => isset( $_POST['_acf_form'] ),
+				'has_form_meta' => ! empty( $_POST['_acf_form_meta'] ),
+				'has_render_id' => isset( $_POST['_acf_render_id'] ),
+			);
+			// phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
+		}
+
+		/**
+		 * Limits which field validators an AJAX `acf/validate_save_post` request can run.
+		 *
+		 * The ACF nonce is shared by every visitor who can see a form, so the field keys a request
+		 * posts can't be trusted on their own:
+		 *
+		 * - A request with `acf_form()` markers (and `_acf_screen` either `acf_form` or missing) must carry a verified `_acf_form_meta[]` grant, and
+		 *   `$_POST['acf']` is pruned to the field keys signed into it. Otherwise it's rejected with
+		 *   a global error and no field validators run.
+		 * - Otherwise, a user who can edit the object in `_acf_post_id` is validated as before.
+		 * - Anyone else only gets the fields of the comment form, when they can see it, or field keys
+		 *   from a signed `_acf_fields[]` list rendered by `acf_render_fields()` (such as third-party
+		 *   front-end forms like ACF Extended). Every other field key is removed.
+		 *
+		 * Runs before the field validators (priority 5) and the honeypot check (priority 1).
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return void
+		 */
+		public function maybe_restrict_ajax_form_validation() {
+			if ( ! $this->is_ajax_validation_request() ) {
+				return;
+			}
+
+			/**
+			 * Filters whether to skip limiting AJAX validation to the fields the request's form rendered.
+			 *
+			 * Return true for integrations that POST to `acf/validate_save_post` without a rendered
+			 * `acf_form()` token, for users who can't edit the object being validated. The `$context`
+			 * argument lets callers scope their opt-out.
+			 *
+			 * @since 6.8.13
+			 *
+			 * @param boolean $skip    Whether to skip the check. Default false.
+			 * @param array   $context Request context: action, screen, post_id and acf_form marker presence.
+			 */
+			$skip = (bool) apply_filters( 'acf/form/skip_ajax_grant_check', false, $this->get_ajax_grant_request_context() );
+			if ( $skip ) {
+				return;
+			}
+
+			if ( $this->request_has_acf_form_context() ) {
+				$granted_keys = $this->get_ajax_granted_field_keys();
+				if ( null === $granted_keys ) {
+					acf_add_validation_error(
+						false,
+						__( 'Invalid form submission. Please refresh the page and try again.', 'acf' )
+					);
+					// Emptied rather than unset, so later acf/validate_save_post listeners that read it don't fatal.
+					$_POST['acf'] = array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Clearing untrusted input so field validators cannot run.
+					return;
+				}
+
+				$this->restrict_posted_acf_to_keys( $granted_keys );
+				return;
+			}
+
+			if ( $this->current_user_can_edit_validation_target() ) {
+				return;
+			}
+
+			$this->restrict_posted_acf_to_keys( $this->get_public_screen_field_keys() );
+		}
+
+		/**
+		 * Returns the field keys the request's verified `_acf_form_meta[]` grant allows.
+		 *
+		 * Uses the keys signed into the tokens at render, rather than the form config, so a form
+		 * registered on a front-end-only hook still validates during `admin-ajax.php`. Like
+		 * merge_form_meta(), a sibling's keys only count when it targets the primary's post.
+		 *
+		 * The TTLs match the submit path, so a form isn't accepted here and then rejected on submit,
+		 * or the reverse. The primary form's own token follows `acf/form/primary_ttl`, and sibling
+		 * tokens are merged under `acf/form/meta_ttl`.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return string[]|null The allowed keys, or null when there's no verified grant.
+		 */
+		protected function get_ajax_granted_field_keys(): ?array {
+			$primary = $this->get_valid_form_meta( $this->get_submitted_form_meta(), $this->get_primary_token_ttl() );
+			if ( ! $primary['primary_tokens'] ) {
+				return null;
+			}
+
+			$target = $primary['primary_tokens'][0]['target_post_id'];
+			$keys   = $primary['primary_tokens'][0]['allowed_field_keys'];
+
+			foreach ( $this->get_verified_form_metas() as $meta ) {
+				if ( hash_equals( $target, $meta['target_post_id'] ) ) {
+					$keys = array_merge( $keys, $meta['allowed_field_keys'] );
+				}
+			}
+
+			return acf_normalize_field_keys( $keys );
+		}
+
+		/**
+		 * Returns the field keys an AJAX validation request's verified `_acf_form_meta[]` grant allows.
+		 *
+		 * acf_form() signs its keys into the grant rather than outputting a `_acf_fields` list, so the
+		 * AJAX field key limit (acf_validation::exceeds_max_ajax_field_keys()) reads them from here.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return string[] The allowed keys, or an empty array when there's no verified grant.
+		 */
+		public function get_ajax_validation_granted_field_keys(): array {
+			return $this->get_ajax_granted_field_keys() ?? array();
+		}
+
+		/**
+		 * Whether the current user can edit the object the request names in `_acf_post_id`, or in
+		 * `post_id` when `_acf_post_id` isn't posted.
+		 *
+		 * Uses acf_current_user_can_edit_in_context(), and also handles what it can't: objects that
+		 * don't exist yet (the add term and add user forms), widgets, and options pages, which are
+		 * matched by post ID because the request doesn't include the page's slug. The page's post ID
+		 * goes through acf_get_valid_post_id(), as the page does, so a language suffix (options_fr)
+		 * still matches. An unknown or missing object is treated as not editable.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return boolean
+		 */
+		protected function current_user_can_edit_validation_target(): bool {
+			if ( ! is_user_logged_in() ) {
+				return false;
+			}
+
+			$post_id = $this->get_posted_string( '_acf_post_id' );
+			if ( '' === $post_id ) {
+				// Repeater pagination validates only the repeater, so it sends post_id (from
+				// acf.prepareForAjax()) without _acf_post_id. ajax_get_rows() authorizes on it too.
+				$post_id = $this->get_posted_string( 'post_id' );
+			}
+
+			if ( '' === $post_id ) {
+				return false;
+			}
+
+			$decoded = acf_decode_post_id( $post_id );
+
+			if ( empty( $decoded['id'] ) ) {
+				switch ( $decoded['type'] ) {
+					case 'term':
+						// The Create Menu screen posts term_0 without a taxonomy field.
+						$taxonomy_name = $this->get_posted_string( 'taxonomy' );
+						if ( '' === $taxonomy_name && 'nav_menu' === $this->get_posted_string( '_acf_screen' ) ) {
+							$taxonomy_name = 'nav_menu';
+						}
+
+						$taxonomy = get_taxonomy( $taxonomy_name );
+						return $taxonomy && current_user_can( $taxonomy->cap->edit_terms );
+
+					case 'user':
+						// On multisite, site admins add users with promote_users; only super admins have create_users.
+						return current_user_can( 'create_users' ) || current_user_can( 'promote_users' );
+
+					case 'post':
+						return current_user_can( 'edit_posts' );
+				}
+
+				return false;
+			}
+
+			if ( 'option' === $decoded['type'] ) {
+				if ( 0 === strpos( $post_id, 'widget_' ) ) {
+					return current_user_can( 'edit_theme_options' );
+				}
+
+				if ( function_exists( 'acf_get_options_pages' ) ) {
+					foreach ( (array) acf_get_options_pages() as $page ) {
+						if ( isset( $page['post_id'], $page['capability'] ) && (string) acf_get_valid_post_id( $page['post_id'] ) === $post_id && current_user_can( $page['capability'] ) ) {
+							return true;
+						}
+					}
+				}
+			}
+
+			return acf_current_user_can_edit_in_context( $decoded );
+		}
+
+		/**
+		 * Returns the field keys a user who can't edit the object may validate.
+		 *
+		 * Core's comment form is allowed as the comment save allows it (see acf_restrict_save_input()),
+		 * only when the visitor can see the form. Core's registration form renders with validation off,
+		 * so it never posts here; filter_registration_errors() validates it on submit instead.
+		 *
+		 * Other screens (such as third-party front-end forms like ACF Extended's Forms module) render
+		 * fields through acf_render_fields(), which emits a signed `_acf_fields[$render_id][]` list for
+		 * the current visitor. Verified keys from those lists are allowed (excluding core comment and
+		 * register render IDs, whose rules are enforced above), while unrendered keys are still dropped.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return string[]
+		 */
+		protected function get_public_screen_field_keys(): array {
+			$screen = $this->get_posted_string( '_acf_screen' );
+
+			if ( 'comment' === $screen ) {
+				$comment_post_id = absint( $this->get_posted_string( 'comment_post_ID' ) );
+				$can_comment     = is_user_logged_in() || ! get_option( 'comment_registration' );
+				if ( ! $can_comment || ! $comment_post_id || ! comments_open( $comment_post_id ) ) {
+					return array();
+				}
+
+				$args = array(
+					'context'    => 'comment',
+					'post_id'    => 'comment_0',
+					'render_ids' => array( 'comment_new/' . $comment_post_id ),
+					'screen'     => array( 'comment' => get_post_type( $comment_post_id ) ),
+					'filter_arg' => 0,
+				);
+
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Only keys are read; nonce verified by ajax_validate_save_post().
+				$values = isset( $_POST['acf'] ) && is_array( $_POST['acf'] ) ? $_POST['acf'] : array();
+
+				return array_keys( acf_filter_save_values( $values, $args ) );
+			}
+
+			if ( 'user' === $screen ) {
+				return array();
+			}
+
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified by ajax_validate_save_post(); each list is verified as a nonce.
+			$lists = isset( $_POST['_acf_fields'] ) && is_array( $_POST['_acf_fields'] ) ? wp_unslash( $_POST['_acf_fields'] ) : array();
+			if ( ! $lists ) {
+				return array();
+			}
+
+			// Exclude core public-screen render IDs so a comment or register list can't bypass the checks above.
+			$render_ids = array_values(
+				array_filter(
+					array_map( 'strval', array_keys( $lists ) ),
+					static function ( string $render_id ): bool {
+						return 'user_0/register' !== $render_id && 0 !== strpos( $render_id, 'comment_new/' );
+					}
+				)
+			);
+
+			return acf_get_verified_field_keys( $lists, $render_ids );
 		}
 
 		/**
@@ -502,15 +1121,21 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 				return false;
 			}
 
-			/**
-			 * Filters how long a primary `_acf_form` bearer token remains valid
-			 * after the page that emitted it was rendered.
-			 *
-			 * @since 6.8.8
-			 *
-			 * @param int $ttl Allowed age of a primary form token, in seconds.
-			 */
-			$ttl = (int) apply_filters( 'acf/form/primary_ttl', DAY_IN_SECONDS );
+			// Multisite networks share salts, so a blob minted on another site
+			// still decrypts here. The blog id keeps it on the site that rendered it.
+			// A single site has nowhere else to replay from, so a blob rendered
+			// before the blog id was added (e.g. a cached page) is still accepted there.
+			$has_blog_id = array_key_exists( '_acf_token_blog_id', $decoded );
+			if ( ( $has_blog_id || is_multisite() ) && get_current_blog_id() !== ( $decoded['_acf_token_blog_id'] ?? null ) ) {
+				return false;
+			}
+
+			// One minute of grace covers clock skew between render and submit.
+			if ( (int) $decoded['_acf_token_issued_at'] > ( time() + MINUTE_IN_SECONDS ) ) {
+				return false;
+			}
+
+			$ttl = $this->get_primary_token_ttl();
 			// A non-positive TTL is a kill switch — reject every token
 			// unconditionally, including future-dated ones that would otherwise
 			// bypass the `age >= ttl` check because the age is negative.
@@ -529,9 +1154,154 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 				return false;
 			}
 
-			unset( $decoded['_acf_token_issued_at'], $decoded['_acf_token_render_id'] );
+			unset( $decoded['_acf_token_issued_at'], $decoded['_acf_token_render_id'], $decoded['_acf_token_blog_id'] );
 
 			return $decoded;
+		}
+
+		/**
+		 * Decrypts and verifies `_acf_form_meta[]` tokens against the current request.
+		 *
+		 * A token is accepted only when it decrypts to the expected shape, its
+		 * `render_id` matches the plaintext `_acf_render_id`, and it is within
+		 * `acf/form/meta_ttl`. The set is then fail-closed on the primary-form anchor:
+		 * if no submitted meta hashes to the current `_acf_form` value, the whole set
+		 * is discarded.
+		 *
+		 * Shared by `merge_form_meta()` (submit path) and the AJAX grant check's
+		 * sibling merging, so both paths apply the same verification rules.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return array Valid decoded meta payloads, or an empty array when none
+		 *               verify or the primary form was not attested.
+		 */
+		protected function get_verified_form_metas(): array {
+			/**
+			 * Filters how long a `_acf_form_meta[]` payload can be merged into the primary form
+			 * after the page that emitted it was rendered, on submit and during AJAX validation.
+			 * A non-positive value disables merging.
+			 *
+			 * Whether the primary form itself is accepted follows `acf/form/primary_ttl`, so this
+			 * filter doesn't stop a form from validating or saving.
+			 *
+			 * @since 6.8.4
+			 *
+			 * @param int $ttl Allowed age of a meta payload, in seconds.
+			 */
+			$ttl   = (int) apply_filters( 'acf/form/meta_ttl', DAY_IN_SECONDS );
+			$valid = $this->get_valid_form_meta( $this->get_submitted_form_meta(), $ttl );
+
+			return $valid['primary_present'] ? $valid['tokens'] : array();
+		}
+
+		/**
+		 * Returns the `_acf_form_meta[]` tokens issued for the submitted render.
+		 *
+		 * Tokens that fail decode_form_meta_token() (decryption, schema, site binding or a future
+		 * issue time) or belong to another render are dropped. Freshness is checked by
+		 * get_valid_form_meta(), because registered forms and sibling merging use different
+		 * TTL filters.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return array[]
+		 */
+		protected function get_submitted_form_meta(): array {
+			// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified by check_submit_form() or ajax_validate_save_post().
+			$render_id = $this->get_submitted_render_id();
+			if ( '' === $render_id || empty( $_POST['_acf_form_meta'] ) || ! is_array( $_POST['_acf_form_meta'] ) ) {
+				return array();
+			}
+
+			$tokens = array();
+			$now    = time();
+
+			foreach ( $_POST['_acf_form_meta'] as $token ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Each $token is sanitized inside decode_form_meta_token().
+				// Schema, site binding, and future-dated issued_at are rejected here,
+				// before this token can widen $form or the allowed field keys.
+				// A stray sibling token is skipped on its own.
+				$decoded = $this->decode_form_meta_token( $token, $now );
+				if ( ! is_array( $decoded ) ) {
+					continue;
+				}
+
+				if ( ! hash_equals( $render_id, $decoded['render_id'] ) ) {
+					continue;
+				}
+
+				$tokens[] = $decoded;
+			}
+			// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+			return $tokens;
+		}
+
+		/**
+		 * Returns the tokens issued less than `$ttl` seconds ago, and whether one of them is
+		 * anchored to the submitted `_acf_form` value.
+		 *
+		 * A non-positive `$ttl` rejects every token, including future-dated ones inside the
+		 * clock-skew grace window that would otherwise slip past a negative age.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @param array[] $form_meta Tokens from get_submitted_form_meta().
+		 * @param integer $ttl       Allowed token age, in seconds.
+		 * @return array{tokens: array[], primary_tokens: array[], primary_present: bool}
+		 */
+		protected function get_valid_form_meta( array $form_meta, int $ttl ): array {
+			$valid = array(
+				'tokens'          => array(),
+				'primary_tokens'  => array(),
+				'primary_present' => false,
+			);
+
+			if ( $ttl <= 0 ) {
+				return $valid;
+			}
+
+			$expected_anchor = $this->get_submitted_form_anchor();
+			$now             = time();
+
+			foreach ( $form_meta as $decoded ) {
+				if ( ( $now - $decoded['issued_at'] ) >= $ttl ) {
+					continue;
+				}
+
+				if ( hash_equals( $expected_anchor, $decoded['form_anchor'] ) ) {
+					$valid['primary_present']  = true;
+					$valid['primary_tokens'][] = $decoded;
+				}
+
+				$valid['tokens'][] = $decoded;
+			}
+
+			return $valid;
+		}
+
+		/**
+		 * Returns how long a primary form token remains valid after the page that emitted it was rendered.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return integer
+		 */
+		protected function get_primary_token_ttl(): int {
+			/**
+			 * Filters how long a primary form token remains valid after the page that
+			 * emitted it was rendered.
+			 *
+			 * Applies to the encrypted `_acf_form` value of inline forms. Since 6.8.13 it also applies
+			 * to the `_acf_form_meta[]` token that a registered form id must be submitted with, and
+			 * to the primary form's token during AJAX validation. A non-positive value rejects every
+			 * token.
+			 *
+			 * @since 6.8.8
+			 *
+			 * @param int $ttl Allowed age of a primary form token, in seconds.
+			 */
+			return (int) apply_filters( 'acf/form/primary_ttl', DAY_IN_SECONDS );
 		}
 
 		/**
@@ -547,91 +1317,23 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 		 * @return array The primary form with allowed-key extras and OR'd title/content flags.
 		 */
 		protected function merge_form_meta( array $form ): array {
-			// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified above in check_submit_form().
-			if ( empty( $_POST['_acf_form_meta'] ) || ! is_array( $_POST['_acf_form_meta'] ) ) {
+			$valid_metas = $this->get_verified_form_metas();
+			if ( ! $valid_metas ) {
 				return $form;
 			}
 
-			$expected_render_id = $this->get_submitted_render_id();
-			if ( '' === $expected_render_id ) {
-				return $form;
-			}
-
-			// wp_unslash only — sanitize_text_field would desync from the raw
-			// $acf_form_value hashed render-side.
-			$primary_form_value = ( isset( $_POST['_acf_form'] ) && is_scalar( $_POST['_acf_form'] ) )
-				? (string) wp_unslash( $_POST['_acf_form'] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Must match render-side bytes hashed into the form anchor.
-				: '';
-
-			$expected_anchor = hash( 'sha256', $primary_form_value );
 			$primary_post_id = isset( $form['post_id'] ) ? (string) $form['post_id'] : '';
-
-			/**
-			 * Filters how long a `_acf_form_meta[]` payload remains valid after the page that
-			 * emitted it was rendered.
-			 *
-			 * @since 6.8.4
-			 *
-			 * @param int $ttl Allowed age of a meta payload, in seconds.
-			 */
-			$ttl = (int) apply_filters( 'acf/form/meta_ttl', DAY_IN_SECONDS );
-			$now = time();
-
-			$valid_metas     = array();
-			$primary_present = false;
-
-			foreach ( $_POST['_acf_form_meta'] as $token ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Each $token is sanitized below before use.
-				if ( ! is_scalar( $token ) ) {
-					continue;
-				}
-
-				$decoded = json_decode( acf_decrypt( sanitize_text_field( $token ), 'form_meta' ), true );
-				if ( ! is_array( $decoded ) ) {
-					continue;
-				}
-
-				if ( empty( $decoded['render_id'] ) || ! is_string( $decoded['render_id'] ) ) {
-					continue;
-				}
-
-				if ( ! hash_equals( $expected_render_id, $decoded['render_id'] ) ) {
-					continue;
-				}
-
-				if ( ! isset( $decoded['issued_at'] ) || ! is_numeric( $decoded['issued_at'] ) ) {
-					continue;
-				}
-				if ( ( $now - (int) $decoded['issued_at'] ) >= $ttl ) {
-					continue;
-				}
-
-				if ( ! empty( $decoded['form_anchor'] )
-					&& is_string( $decoded['form_anchor'] )
-					&& hash_equals( $expected_anchor, $decoded['form_anchor'] )
-				) {
-					$primary_present = true;
-				}
-
-				$valid_metas[] = $decoded;
-			}
-
-			if ( ! $primary_present ) {
-				return $form;
-			}
-
-			$extra_keys = array();
+			$extra_keys      = array();
 
 			foreach ( $valid_metas as $decoded ) {
-				$target_post_id = isset( $decoded['target_post_id'] ) ? (string) $decoded['target_post_id'] : '';
-				if ( ! hash_equals( $primary_post_id, $target_post_id ) ) {
+				// decode_form_meta_token() has already checked the payload's types.
+				if ( ! hash_equals( $primary_post_id, $decoded['target_post_id'] ) ) {
 					continue;
 				}
 
-				if ( ! empty( $decoded['allowed_field_keys'] ) && is_array( $decoded['allowed_field_keys'] ) ) {
-					foreach ( $decoded['allowed_field_keys'] as $key ) {
-						if ( is_scalar( $key ) ) {
-							$extra_keys[] = (string) $key;
-						}
+				foreach ( $decoded['allowed_field_keys'] as $key ) {
+					if ( is_scalar( $key ) ) {
+						$extra_keys[] = (string) $key;
 					}
 				}
 
@@ -642,7 +1344,6 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 					$form['post_content'] = true;
 				}
 			}
-			// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 			if ( $extra_keys ) {
 				$form['_additional_allowed_field_keys'] = array_values( array_unique( $extra_keys ) );
@@ -652,11 +1353,111 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 		}
 
 		/**
+		 * Payload keys `_acf_form_meta[]` must contain, in encode order.
+		 *
+		 * Compared with `array_keys()`, which is order-sensitive, so render_form()
+		 * has to emit the payload in this order.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @return array
+		 */
+		private function form_meta_expected_keys(): array {
+			return array(
+				'blog_id',
+				'render_id',
+				'issued_at',
+				'form_anchor',
+				'target_post_id',
+				'allowed_field_keys',
+				'post_title',
+				'post_content',
+			);
+		}
+
+		/**
+		 * Decrypts one `_acf_form_meta[]` token and rejects payloads that must not
+		 * influence form processing.
+		 *
+		 * `acf_decrypt()` verifies the MAC. The JSON must then match the exact key
+		 * set, types, and hash shape written at render, carry this site's blog id,
+		 * and not be issued more than a minute ahead of this request. The caller
+		 * still applies the render-id binding and the existing TTL check. A false
+		 * return skips that token and leaves any sibling tokens to be checked
+		 * on their own.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @param mixed   $token Encrypted token from the request.
+		 * @param integer $now   Unix timestamp used for the future-issued check.
+		 * @return array|false Decoded payload, or false when the token must be ignored.
+		 */
+		protected function decode_form_meta_token( $token, int $now ) {
+			if ( ! is_scalar( $token ) ) {
+				return false;
+			}
+
+			$json = acf_decrypt( sanitize_text_field( (string) $token ), 'form_meta' );
+			if ( ! is_string( $json ) || '' === $json ) {
+				return false;
+			}
+
+			$meta = json_decode( $json, true );
+			if ( ! is_array( $meta ) || ! $this->form_meta_payload_matches_schema( $meta ) ) {
+				return false;
+			}
+
+			if ( get_current_blog_id() !== $meta['blog_id'] ) {
+				return false;
+			}
+
+			// One minute of grace covers clock skew between render and submit.
+			if ( $meta['issued_at'] > ( $now + MINUTE_IN_SECONDS ) ) {
+				return false;
+			}
+
+			return $meta;
+		}
+
+		/**
+		 * Checks that a decoded meta payload is exactly what render_form() signs.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @param array $meta Decoded token payload.
+		 * @return boolean
+		 */
+		private function form_meta_payload_matches_schema( array $meta ): bool {
+			if ( array_keys( $meta ) !== $this->form_meta_expected_keys() ) {
+				return false;
+			}
+
+			if ( ! is_int( $meta['blog_id'] ) || ! is_int( $meta['issued_at'] ) ) {
+				return false;
+			}
+
+			if ( ! is_string( $meta['render_id'] ) || '' === $meta['render_id'] ) {
+				return false;
+			}
+
+			if ( ! is_string( $meta['form_anchor'] ) || 1 !== preg_match( '/^[a-f0-9]{64}$/', $meta['form_anchor'] ) ) {
+				return false;
+			}
+
+			if ( ! is_string( $meta['target_post_id'] ) || ! is_array( $meta['allowed_field_keys'] ) ) {
+				return false;
+			}
+
+			return is_bool( $meta['post_title'] ) && is_bool( $meta['post_content'] );
+		}
+
+		/**
 		 * Returns the fields a given form configuration will expose, mirroring the
 		 * selection logic used by render_form().
 		 *
-		 * Used by render_form() to discover what to render, and by submit_form() to
-		 * derive the set of $_POST['acf'] keys the save path will accept.
+		 * Used by render_form() to discover what to render, and by
+		 * restrict_posted_acf_to_form() to derive the set of $_POST['acf'] keys the
+		 * validation and save paths will accept.
 		 *
 		 * @since 6.8.2
 		 *
@@ -860,20 +1661,25 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 				<?php
 			endif;
 
-			// Render hidden form data.
+			// Render hidden form data. Both tokens share one issue time, so the primary form's
+			// age is the same whether submit reads it from `_acf_form` or AJAX validation reads
+			// it from `_acf_form_meta[]`.
 			$render_id = $this->get_render_id();
+			$issued_at = time();
 			if ( $is_registered ) {
 				$acf_form_value = $args['id'];
 			} else {
-				// Merge freshness (_acf_token_issued_at) and per-render binding
-				// (_acf_token_render_id) into the encrypted primary blob. Keys
-				// are namespaced to avoid colliding with args a third-party
-				// `acf/validate_form` filter may have added.
+				// Merge freshness (_acf_token_issued_at), per-render binding
+				// (_acf_token_render_id), and site binding (_acf_token_blog_id)
+				// into the encrypted primary blob. Keys are namespaced to avoid
+				// colliding with args a third-party `acf/validate_form` filter
+				// may have added.
 				$payload_args   = array_merge(
 					$args,
 					array(
-						'_acf_token_issued_at' => time(),
+						'_acf_token_issued_at' => $issued_at,
 						'_acf_token_render_id' => $render_id,
+						'_acf_token_blog_id'   => get_current_blog_id(),
 					)
 				);
 				$acf_form_value = acf_encrypt( wp_json_encode( $payload_args ), 'form_primary' );
@@ -894,12 +1700,16 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 			 * `_acf_form_meta[]` uses the array form to survive that and carries each
 			 * form's contribution.
 			 */
+			// Key order is part of the submit-time schema check. Keep it aligned with
+			// form_meta_expected_keys(). blog_id binds the token to this site so a
+			// multisite network that shares salts still rejects a cross-site replay.
 			$meta = wp_json_encode(
 				array(
+					'blog_id'            => get_current_blog_id(),
 					'render_id'          => $render_id,
+					'issued_at'          => $issued_at,
 					'form_anchor'        => hash( 'sha256', (string) $acf_form_value ),
 					'target_post_id'     => (string) $args['post_id'],
-					'issued_at'          => time(),
 					'allowed_field_keys' => $this->get_allowed_field_keys( $args, $fields ),
 					'post_title'         => (bool) $args['post_title'],
 					'post_content'       => (bool) $args['post_content'],

@@ -94,6 +94,11 @@ if ( ! class_exists( 'acf_form_widget' ) ) :
 				return;
 			}
 
+			// This runs on every acf/validate_save_post. Only users who can edit widgets may validate widget fields.
+			if ( ! current_user_can( 'edit_theme_options' ) ) {
+				return;
+			}
+
 			// vars
 			$id     = sanitize_text_field( wp_unslash( $_POST['_acf_widget_id'] ) );
 			$number = acf_maybe_get_POST( '_acf_widget_number' );

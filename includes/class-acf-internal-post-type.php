@@ -525,7 +525,7 @@ if ( ! class_exists( 'ACF_Internal_Post_Type' ) ) {
 
 			// Update or Insert, storing the serialized settings exactly as given.
 			$post_id = acf_insert_or_update_internal_post( $save );
-			if ( ! $post['ID'] ) {
+			if ( ! $post['ID'] || ( $post_id && ! is_wp_error( $post_id ) ) ) {
 				$post['ID'] = $post_id;
 			}
 

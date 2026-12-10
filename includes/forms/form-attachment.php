@@ -111,6 +111,12 @@ acf.unload.active = 0;
 		 */
 		function edit_attachment( $form_fields, $post ) {
 
+			// Only render fields for users who can edit the attachment, since core also adds these to the
+			// get-attachment and query-attachments responses for users who can only upload files.
+			if ( ! current_user_can( 'edit_post', $post->ID ) ) {
+				return $form_fields;
+			}
+
 			// vars
 			$is_page = acf_is_screen( 'attachment' );
 			$post_id = $post->ID;

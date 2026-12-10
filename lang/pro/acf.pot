@@ -7,7 +7,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language-Team: WP Engine <support@advancedcustomfields.com>\n"
-"POT-Creation-Date: 2026-11-19 18:04+0000\n"
+"POT-Creation-Date: 2026-12-09 18:41+0000\n"
 "Report-Msgid-Bugs-To: https://support.advancedcustomfields.com\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
@@ -72,101 +72,105 @@ msgstr ""
 msgid "Datastore"
 msgstr ""
 
-#: pro/blocks-auto-inline-editing.php:277, pro/blocks.php:2755
+#: pro/blocks-auto-inline-editing.php:277, pro/blocks.php:3078
 msgid "Type to edit..."
 msgstr ""
 
 #. translators: %s - The block name.
-#: pro/blocks.php:241
+#: pro/blocks.php:242
 msgid "A field defined in block \"%s\" is missing a \"name\" and will be skipped."
 msgstr ""
 
 #. translators: %s - The block title.
-#: pro/blocks.php:299
+#: pro/blocks.php:300
 msgid "Block: %s"
 msgstr ""
 
-#: pro/blocks.php:356
+#: pro/blocks.php:357
 msgid "Block type name is required."
 msgstr ""
 
 #. translators: The name of the block type
-#: pro/blocks.php:364
+#: pro/blocks.php:365
 msgid "Block type \"%s\" is already registered."
 msgstr ""
 
-#: pro/blocks.php:641
+#: pro/blocks.php:642
 msgid "Learn more"
 msgstr ""
 
 #. translators: %1$s - Plugin name, %2$s - Link to documentation.
-#: pro/blocks.php:653
+#: pro/blocks.php:654
 msgid "%1$s When you update to WordPress 7.1, ACF Blocks that show fields inside the block while editing will be affected. Migrate the following blocks to ACF Blocks V3 before updating, or install the compatibility plugin if you need more time. %2$s"
 msgstr ""
 
-#: pro/blocks.php:646
+#: pro/blocks.php:647
 msgid "%1$s WordPress 7.1 has changed how the block editor works. ACF Blocks that showed fields inside the block while editing will now only show them in the sidebar. Migrate the following blocks to ACF Blocks V3, or install the compatibility plugin for a temporary fix. %2$s"
 msgstr ""
 
-#: pro/blocks.php:673
+#: pro/blocks.php:674
 msgid "Dismiss permanently"
 msgstr ""
 
-#: pro/blocks.php:1516
+#: pro/blocks.php:1582
+msgid "This block is not available here."
+msgstr ""
+
+#: pro/blocks.php:1675
 msgid "The render template for this ACF Block was not found"
 msgstr ""
 
-#: pro/blocks.php:1568
+#: pro/blocks.php:1727
 msgid "Switch to Edit"
 msgstr ""
 
-#: pro/blocks.php:1569
+#: pro/blocks.php:1728
 msgid "Switch to Preview"
 msgstr ""
 
-#: pro/blocks.php:1570
+#: pro/blocks.php:1729
 msgid "Change content alignment"
 msgstr ""
 
-#: pro/blocks.php:1571
+#: pro/blocks.php:1730
 msgid "An error occurred when loading the preview for this block."
 msgstr ""
 
-#: pro/blocks.php:1572
+#: pro/blocks.php:1731
 msgid "An error occurred when loading the block in edit mode."
 msgstr ""
 
-#: pro/blocks.php:1573
+#: pro/blocks.php:1732
 msgid "Edit Block"
 msgstr ""
 
-#: pro/blocks.php:1574
+#: pro/blocks.php:1733
 msgid "Open Expanded Editor"
 msgstr ""
 
-#: pro/blocks.php:1575
+#: pro/blocks.php:1734
 msgid "The preview for this block couldn’t be loaded. Review its content or settings for issues."
 msgstr ""
 
-#: pro/blocks.php:1576
+#: pro/blocks.php:1735
 msgid "ACF Block"
 msgstr ""
 
-#: pro/blocks.php:1577, pro/admin/views/acf-ui-options-page/create-options-page-modal.php:63
+#: pro/blocks.php:1736, pro/admin/views/acf-ui-options-page/create-options-page-modal.php:63
 msgid "Done"
 msgstr ""
 
 #. translators: %s: Block type title
-#: pro/blocks.php:1580
+#: pro/blocks.php:1739
 msgid "%s settings"
 msgstr ""
 
-#: pro/blocks.php:1901
+#: pro/blocks.php:2066
 msgid "This block contains no editable fields."
 msgstr ""
 
 #. translators: %s: an admin URL to the field group edit screen
-#: pro/blocks.php:1907
+#: pro/blocks.php:2072
 msgid "Assign a <a href=\"%s\" target=\"_blank\">field group</a> to add fields to this block."
 msgstr ""
 
@@ -174,11 +178,11 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
-#: pro/options-page.php:73, pro/fields/class-acf-field-gallery.php:527, pro/post-types/acf-ui-options-page.php:173, pro/admin/views/acf-ui-options-page/advanced-settings.php:165
+#: pro/options-page.php:73, pro/fields/class-acf-field-gallery.php:574, pro/post-types/acf-ui-options-page.php:273, pro/admin/views/acf-ui-options-page/advanced-settings.php:165
 msgid "Update"
 msgstr ""
 
-#: pro/options-page.php:74, pro/post-types/acf-ui-options-page.php:174
+#: pro/options-page.php:74, pro/post-types/acf-ui-options-page.php:274
 msgid "Options Updated"
 msgstr ""
 
@@ -415,7 +419,7 @@ msgstr ""
 msgid "Add Row"
 msgstr ""
 
-#: pro/fields/class-acf-field-flexible-content.php:83, pro/fields/class-acf-field-flexible-content.php:770, pro/fields/class-acf-field-flexible-content.php:856
+#: pro/fields/class-acf-field-flexible-content.php:83, pro/fields/class-acf-field-flexible-content.php:776, pro/fields/class-acf-field-flexible-content.php:862
 msgid "layout"
 msgid_plural "layouts"
 msgstr[0] ""
@@ -467,7 +471,7 @@ msgstr ""
 msgid "Remove Custom Label"
 msgstr ""
 
-#: pro/fields/class-acf-field-flexible-content.php:104, pro/fields/class-acf-field-flexible-content.php:769, pro/fields/class-acf-field-flexible-content.php:855
+#: pro/fields/class-acf-field-flexible-content.php:104, pro/fields/class-acf-field-flexible-content.php:775, pro/fields/class-acf-field-flexible-content.php:861
 msgid "This field requires at least {min} {label} {identifier}"
 msgstr ""
 
@@ -535,17 +539,17 @@ msgstr ""
 msgid "Button Label"
 msgstr ""
 
-#: pro/fields/class-acf-field-flexible-content.php:1571, pro/fields/class-acf-field-repeater.php:915
+#: pro/fields/class-acf-field-flexible-content.php:1577, pro/fields/class-acf-field-repeater.php:918
 msgid "%s must be of type array or null."
 msgstr ""
 
-#: pro/fields/class-acf-field-flexible-content.php:1582
+#: pro/fields/class-acf-field-flexible-content.php:1588
 msgid "%1$s must contain at least %2$s %3$s layout."
 msgid_plural "%1$s must contain at least %2$s %3$s layouts."
 msgstr[0] ""
 msgstr[1] ""
 
-#: pro/fields/class-acf-field-flexible-content.php:1598
+#: pro/fields/class-acf-field-flexible-content.php:1604
 msgid "%1$s must contain at most %2$s %3$s layout."
 msgid_plural "%1$s must contain at most %2$s %3$s layouts."
 msgstr[0] ""
@@ -559,172 +563,180 @@ msgstr ""
 msgid "An interactive interface for managing a collection of attachments, such as images."
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:74
+#: pro/fields/class-acf-field-gallery.php:69
 msgid "Add Image to Gallery"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:75
+#: pro/fields/class-acf-field-gallery.php:70
 msgid "Maximum selection reached"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:326
+#: pro/fields/class-acf-field-gallery.php:71
+msgid "Unable to load this attachment."
+msgstr ""
+
+#: pro/fields/class-acf-field-gallery.php:72
+msgid "Unable to sort the gallery."
+msgstr ""
+
+#: pro/fields/class-acf-field-gallery.php:373
 msgid "Length"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:341
+#: pro/fields/class-acf-field-gallery.php:388
 msgid "Edit"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:342, pro/fields/class-acf-field-gallery.php:495
+#: pro/fields/class-acf-field-gallery.php:389, pro/fields/class-acf-field-gallery.php:542
 msgid "Remove"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:358
+#: pro/fields/class-acf-field-gallery.php:405
 msgid "Title"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:370
+#: pro/fields/class-acf-field-gallery.php:417
 msgid "Caption"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:382
+#: pro/fields/class-acf-field-gallery.php:429
 msgid "Alt Text"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:394, pro/admin/post-types/admin-ui-options-pages.php:113, pro/admin/views/acf-ui-options-page/advanced-settings.php:153
+#: pro/fields/class-acf-field-gallery.php:441, pro/admin/post-types/admin-ui-options-pages.php:113, pro/admin/views/acf-ui-options-page/advanced-settings.php:153
 msgid "Description"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:504
+#: pro/fields/class-acf-field-gallery.php:551
 msgid "Add to gallery"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:508
+#: pro/fields/class-acf-field-gallery.php:555
 msgid "Bulk actions"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:509
+#: pro/fields/class-acf-field-gallery.php:556
 msgid "Sort by date uploaded"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:510
+#: pro/fields/class-acf-field-gallery.php:557
 msgid "Sort by date modified"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:511
+#: pro/fields/class-acf-field-gallery.php:558
 msgid "Sort by title"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:512
+#: pro/fields/class-acf-field-gallery.php:559
 msgid "Reverse current order"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:524
+#: pro/fields/class-acf-field-gallery.php:571
 msgid "Close"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:552
+#: pro/fields/class-acf-field-gallery.php:599
 msgid "Return Format"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:558
+#: pro/fields/class-acf-field-gallery.php:605
 msgid "Image Array"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:559
+#: pro/fields/class-acf-field-gallery.php:606
 msgid "Image URL"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:560
+#: pro/fields/class-acf-field-gallery.php:607
 msgid "Image ID"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:568
+#: pro/fields/class-acf-field-gallery.php:615
 msgid "Library"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:569
+#: pro/fields/class-acf-field-gallery.php:616
 msgid "Limit the media library choice"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:574, pro/locations/class-acf-location-block.php:68
+#: pro/fields/class-acf-field-gallery.php:621, pro/locations/class-acf-location-block.php:68
 msgid "All"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:575
+#: pro/fields/class-acf-field-gallery.php:622
 msgid "Uploaded to post"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:611
+#: pro/fields/class-acf-field-gallery.php:658
 msgid "Minimum Selection"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:621
+#: pro/fields/class-acf-field-gallery.php:668
 msgid "Maximum Selection"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:631
+#: pro/fields/class-acf-field-gallery.php:678
 msgid "Minimum"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:632, pro/fields/class-acf-field-gallery.php:668
+#: pro/fields/class-acf-field-gallery.php:679, pro/fields/class-acf-field-gallery.php:715
 msgid "Restrict which images can be uploaded"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:635, pro/fields/class-acf-field-gallery.php:671
+#: pro/fields/class-acf-field-gallery.php:682, pro/fields/class-acf-field-gallery.php:718
 msgid "Width"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:646, pro/fields/class-acf-field-gallery.php:682
+#: pro/fields/class-acf-field-gallery.php:693, pro/fields/class-acf-field-gallery.php:729
 msgid "Height"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:658, pro/fields/class-acf-field-gallery.php:694
+#: pro/fields/class-acf-field-gallery.php:705, pro/fields/class-acf-field-gallery.php:741
 msgid "File size"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:667
+#: pro/fields/class-acf-field-gallery.php:714
 msgid "Maximum"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:703
+#: pro/fields/class-acf-field-gallery.php:750
 msgid "Allowed File Types"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:704
+#: pro/fields/class-acf-field-gallery.php:751
 msgid "Comma separated list. Leave blank for all types"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:723
+#: pro/fields/class-acf-field-gallery.php:770
 msgid "Insert"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:724
+#: pro/fields/class-acf-field-gallery.php:771
 msgid "Specify where new attachments are added"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:728
+#: pro/fields/class-acf-field-gallery.php:775
 msgid "Append to the end"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:729
+#: pro/fields/class-acf-field-gallery.php:776
 msgid "Prepend to the beginning"
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:737
+#: pro/fields/class-acf-field-gallery.php:784
 msgid "Preview Size"
 msgstr ""
 
 #. translators: %s: field label
-#: pro/fields/class-acf-field-gallery.php:847
+#: pro/fields/class-acf-field-gallery.php:894
 msgid "%s requires a valid attachment ID."
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:843
+#: pro/fields/class-acf-field-gallery.php:890
 msgid "File must be a valid image."
 msgstr ""
 
-#: pro/fields/class-acf-field-gallery.php:852
+#: pro/fields/class-acf-field-gallery.php:899
 msgid "%1$s requires at least %2$s selection"
 msgid_plural "%1$s requires at least %2$s selections"
 msgstr[0] ""
@@ -738,7 +750,7 @@ msgstr ""
 msgid "Provides a solution for repeating content such as slides, team members, and call-to-action tiles, by acting as a parent to a set of subfields which can be repeated again and again."
 msgstr ""
 
-#: pro/fields/class-acf-field-repeater.php:67, pro/fields/class-acf-field-repeater.php:464
+#: pro/fields/class-acf-field-repeater.php:67, pro/fields/class-acf-field-repeater.php:467
 msgid "Minimum rows not reached ({min} rows)"
 msgstr ""
 
@@ -790,73 +802,73 @@ msgstr ""
 msgid "Select a sub field to show when row is collapsed"
 msgstr ""
 
-#: pro/fields/class-acf-field-repeater.php:1085, src/Pro/License_Tab/License_Tab.php:79, src/Pro/License_Tab/License_Tab.php:103, src/Pro/License_Tab/License_Tab.php:131, src/Pro/Updates_Tab/Updates_Tab.php:382
+#: pro/fields/class-acf-field-repeater.php:1095, src/Pro/License_Tab/License_Tab.php:79, src/Pro/License_Tab/License_Tab.php:103, src/Pro/License_Tab/License_Tab.php:131, src/Pro/Updates_Tab/Updates_Tab.php:382
 msgid "Invalid nonce."
 msgstr ""
 
-#: pro/fields/class-acf-field-repeater.php:1091, src/Pro/Updates_Tab/Updates_Tab.php:386
+#: pro/fields/class-acf-field-repeater.php:1101, src/Pro/Updates_Tab/Updates_Tab.php:386
 msgid "Sorry, you do not have permission to do that."
 msgstr ""
 
-#: pro/fields/class-acf-field-repeater.php:1096
+#: pro/fields/class-acf-field-repeater.php:1106
 msgid "Invalid field key or name."
 msgstr ""
 
-#: pro/fields/class-acf-field-repeater.php:1105
+#: pro/fields/class-acf-field-repeater.php:1114
 msgid "There was an error retrieving the field."
 msgstr ""
 
-#: pro/fields/class-acf-field-repeater.php:1113
+#: pro/fields/class-acf-field-repeater.php:1122
 msgid "Pagination is not enabled for this field."
 msgstr ""
 
-#: pro/fields/class-acf-repeater-table.php:366, src/Pro/Fields/FlexibleContent/Layout.php:229
+#: pro/fields/class-acf-repeater-table.php:410, src/Pro/Fields/FlexibleContent/Layout.php:229
 msgid "Drag to reorder"
 msgstr ""
 
-#: pro/fields/class-acf-repeater-table.php:369
+#: pro/fields/class-acf-repeater-table.php:413
 msgid "Click to reorder"
 msgstr ""
 
-#: pro/fields/class-acf-repeater-table.php:382
+#: pro/fields/class-acf-repeater-table.php:426
 msgid "Click to toggle"
 msgstr ""
 
-#: pro/fields/class-acf-repeater-table.php:402
+#: pro/fields/class-acf-repeater-table.php:446
 msgid "Add row"
 msgstr ""
 
-#: pro/fields/class-acf-repeater-table.php:403
+#: pro/fields/class-acf-repeater-table.php:447
 msgid "Duplicate row"
 msgstr ""
 
-#: pro/fields/class-acf-repeater-table.php:404
+#: pro/fields/class-acf-repeater-table.php:448
 msgid "Remove row"
 msgstr ""
 
-#: pro/fields/class-acf-repeater-table.php:448, pro/fields/class-acf-repeater-table.php:465, pro/fields/class-acf-repeater-table.php:466
+#: pro/fields/class-acf-repeater-table.php:492, pro/fields/class-acf-repeater-table.php:509, pro/fields/class-acf-repeater-table.php:510
 msgid "Current Page"
 msgstr ""
 
-#: pro/fields/class-acf-repeater-table.php:456, pro/fields/class-acf-repeater-table.php:457
+#: pro/fields/class-acf-repeater-table.php:500, pro/fields/class-acf-repeater-table.php:501
 msgid "First Page"
 msgstr ""
 
-#: pro/fields/class-acf-repeater-table.php:460, pro/fields/class-acf-repeater-table.php:461
+#: pro/fields/class-acf-repeater-table.php:504, pro/fields/class-acf-repeater-table.php:505
 msgid "Previous Page"
 msgstr ""
 
 #. translators: 1: Current page, 2: Total pages.
-#: pro/fields/class-acf-repeater-table.php:470
+#: pro/fields/class-acf-repeater-table.php:514
 msgctxt "paging"
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: pro/fields/class-acf-repeater-table.php:477, pro/fields/class-acf-repeater-table.php:478
+#: pro/fields/class-acf-repeater-table.php:521, pro/fields/class-acf-repeater-table.php:522
 msgid "Next Page"
 msgstr ""
 
-#: pro/fields/class-acf-repeater-table.php:481, pro/fields/class-acf-repeater-table.php:482
+#: pro/fields/class-acf-repeater-table.php:525, pro/fields/class-acf-repeater-table.php:526
 msgid "Last Page"
 msgstr ""
 
@@ -872,47 +884,47 @@ msgstr ""
 msgid "Select options page..."
 msgstr ""
 
-#: pro/locations/class-acf-location-options-page.php:74, pro/post-types/acf-ui-options-page.php:95, pro/admin/post-types/admin-ui-options-page.php:476
+#: pro/locations/class-acf-location-options-page.php:74, pro/post-types/acf-ui-options-page.php:110, pro/admin/post-types/admin-ui-options-page.php:476
 msgid "Add New Options Page"
 msgstr ""
 
-#: pro/post-types/acf-ui-options-page.php:92, pro/post-types/acf-ui-options-page.php:93, pro/admin/post-types/admin-ui-options-pages.php:91, pro/admin/post-types/admin-ui-options-pages.php:91
+#: pro/post-types/acf-ui-options-page.php:107, pro/post-types/acf-ui-options-page.php:108, pro/admin/post-types/admin-ui-options-pages.php:91, pro/admin/post-types/admin-ui-options-pages.php:91
 msgid "Options Pages"
 msgstr ""
 
-#: pro/post-types/acf-ui-options-page.php:94
+#: pro/post-types/acf-ui-options-page.php:109
 msgid "Add New"
 msgstr ""
 
-#: pro/post-types/acf-ui-options-page.php:96
+#: pro/post-types/acf-ui-options-page.php:111
 msgid "Edit Options Page"
 msgstr ""
 
-#: pro/post-types/acf-ui-options-page.php:97
+#: pro/post-types/acf-ui-options-page.php:112
 msgid "New Options Page"
 msgstr ""
 
-#: pro/post-types/acf-ui-options-page.php:98
+#: pro/post-types/acf-ui-options-page.php:113
 msgid "View Options Page"
 msgstr ""
 
-#: pro/post-types/acf-ui-options-page.php:99
+#: pro/post-types/acf-ui-options-page.php:114
 msgid "Search Options Pages"
 msgstr ""
 
-#: pro/post-types/acf-ui-options-page.php:100
+#: pro/post-types/acf-ui-options-page.php:115
 msgid "No Options Pages found"
 msgstr ""
 
-#: pro/post-types/acf-ui-options-page.php:101
+#: pro/post-types/acf-ui-options-page.php:116
 msgid "No Options Pages found in Trash"
 msgstr ""
 
-#: pro/post-types/acf-ui-options-page.php:203
+#: pro/post-types/acf-ui-options-page.php:303
 msgid "The menu slug must only contain lower case alphanumeric characters, underscores or dashes."
 msgstr ""
 
-#: pro/post-types/acf-ui-options-page.php:235
+#: pro/post-types/acf-ui-options-page.php:335
 msgid "This Menu Slug is already in use by another ACF Options Page."
 msgstr ""
 

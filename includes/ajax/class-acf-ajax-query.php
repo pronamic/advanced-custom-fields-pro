@@ -93,10 +93,32 @@ if ( ! class_exists( 'ACF_Ajax_Query' ) ) :
 
 			// Update query properties.
 			if ( isset( $request['page'] ) ) {
-				$this->page = intval( $request['page'] );
+				$this->page = max( 1, intval( $request['page'] ) );
 			}
 			if ( isset( $request['per_page'] ) ) {
-				$this->per_page = intval( $request['per_page'] );
+				// Check the raw value first, as intval() would turn "100junk" into 100 and an array into 1.
+				$per_page = is_numeric( $request['per_page'] ) ? intval( $request['per_page'] ) : 0;
+
+				// Ignore invalid values (non-numeric, 0 or negative) and keep the default.
+				if ( $per_page >= 1 ) {
+					/**
+					 * Filters the maximum number of results per page that a request may ask for.
+					 *
+					 * Only the `per_page` value supplied in the request is limited. Values set
+					 * server-side, for example via the `acf/ajax/query_users/args` filter, are not.
+					 *
+					 * The returned value is raised to at least 1, so 0 or -1 can't be used to remove
+					 * the limit. To allow larger result sets, use the `acf/ajax/query_users/args` filter.
+					 *
+					 * @since 6.8.13
+					 *
+					 * @param integer        $max   The maximum number of results per page. Default 100. Minimum 1.
+					 * @param ACF_Ajax_Query $query The query object.
+					 */
+					$max = max( 1, (int) apply_filters( 'acf/ajax/query/per_page_max', 100, $this ) );
+
+					$this->per_page = min( $per_page, $max );
+				}
 			}
 			if ( isset( $request['search'] ) && acf_not_empty( $request['search'] ) ) {
 				$this->search    = sanitize_text_field( $request['search'] );

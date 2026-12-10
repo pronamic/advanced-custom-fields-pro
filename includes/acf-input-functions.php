@@ -97,7 +97,7 @@ function acf_esc_html( $string = '' ) {
 		return false;
 	}
 
-	return wp_kses( (string) $string, 'acf' );
+	return wp_kses( acf_normalize_kses_ampersands( (string) $string ), 'acf' );
 }
 
 /**

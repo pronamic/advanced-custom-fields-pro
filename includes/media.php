@@ -139,8 +139,21 @@ if ( ! class_exists( 'ACF_Media' ) ) :
 		/**
 		 * Returns the field responsible for the current Media query or upload context.
 		 *
+		 * The field key is read from one of two places:
+		 *
+		 * - `$_POST['_acfuploader']` identifies the field an upload targets. It is sent by the media
+		 *   modal uploader, and set by acf_upload_files() for basic uploads once the field's uploader
+		 *   nonce has been verified.
+		 * - `$_POST['query']['_acfuploader']` identifies the field a media modal query
+		 *   (`wp_ajax_query-attachments`) is browsing attachments for.
+		 *
+		 * While `wp_handle_upload_prefilter` is running, only `$_POST['_acfuploader']` is read, so a
+		 * `query[_acfuploader]` added to an upload request can't replace the target field and skip its
+		 * upload restrictions. In any other context, the media modal query key takes precedence.
+		 *
 		 * @date    21/5/21
 		 * @since   5.9.7
+		 * @since   6.8.12 Ignores `$_POST['query']['_acfuploader']` during `wp_handle_upload_prefilter`.
 		 *
 		 * @param   void
 		 * @return  array| false.
@@ -150,13 +163,19 @@ if ( ! class_exists( 'ACF_Media' ) ) :
 
 			// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified elsewhere.
 			// Search for field key within available data.
-			// Case 1) Media modal query.
-			if ( isset( $_POST['query']['_acfuploader'] ) ) {
-				$field_key = sanitize_text_field( $_POST['query']['_acfuploader'] );
+			// Case 1) Upload. Only trust the upload field key, never the media modal query key.
+			if ( doing_filter( 'wp_handle_upload_prefilter' ) ) {
+				if ( isset( $_POST['_acfuploader'] ) ) {
+					$field_key = sanitize_text_field( wp_unslash( $_POST['_acfuploader'] ) );
+				}
 
-				// Case 2) Media modal upload.
+				// Case 2) Media modal query.
+			} elseif ( isset( $_POST['query']['_acfuploader'] ) ) {
+				$field_key = sanitize_text_field( wp_unslash( $_POST['query']['_acfuploader'] ) );
+
+				// Case 3) Media modal upload, outside the prefilter (e.g. `image_size_names_choose`).
 			} elseif ( isset( $_POST['_acfuploader'] ) ) {
-				$field_key = sanitize_text_field( $_POST['_acfuploader'] );
+				$field_key = sanitize_text_field( wp_unslash( $_POST['_acfuploader'] ) );
 			}
 			// phpcs:enable WordPress.Security.NonceVerification.Missing
 

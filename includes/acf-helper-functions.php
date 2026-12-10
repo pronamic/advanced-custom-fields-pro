@@ -546,6 +546,60 @@ function acf_add_url_utm_tags( $url, $campaign, $content, $anchor = false, $sour
 }
 
 /**
+ * Encodes bare ampersands in a string before passing it to wp_kses().
+ *
+ * WordPress 7.2's HTML API-based wp_kses() decodes semicolon-optional legacy named
+ * character references (such as &reg, &para, &sect, &copy) into literal characters
+ * in text nodes, which corrupts URL query parameters like &region= or &section=.
+ * Running the legacy parser's own entity normalization beforehand encodes every
+ * ampersand that doesn't start a valid character reference, so the stored value
+ * matches the legacy parser's output on all WordPress versions.
+ *
+ * @since 6.8.13
+ *
+ * @param mixed $value The value to normalize. Non-strings are returned unchanged.
+ * @return mixed
+ */
+function acf_normalize_kses_ampersands( $value ) {
+	if ( ! is_string( $value ) || strpos( $value, '&' ) === false ) {
+		return $value;
+	}
+
+	$normalized = wp_kses_normalize_entities( $value );
+
+	/**
+	 * Filters a string value after normalizing bare ampersands before wp_kses().
+	 *
+	 * @since 6.8.13
+	 *
+	 * @param string $normalized The normalized value.
+	 * @param string $value      The original value before normalization.
+	 */
+	return apply_filters( 'acf/normalize_kses_ampersands', $normalized, $value );
+}
+
+/**
+ * Sanitizes a value recursively with wp_kses_post(), preserving bare ampersands.
+ *
+ * Encodes bare ampersands before running wp_kses_post() so WordPress 7.2's HTML API
+ * kses parser does not decode semicolon-optional named character references (such as
+ * &section= or &copy=) in text values like URLs.
+ *
+ * @since 6.8.13
+ *
+ * @param mixed $data The data to sanitize.
+ * @return mixed
+ */
+function acf_kses_post_deep( $data ) {
+	return map_deep(
+		$data,
+		static function ( $value ) {
+			return wp_kses_post( acf_normalize_kses_ampersands( $value ) );
+		}
+	);
+}
+
+/**
  * Sanitizes request arguments.
  *
  * @param mixed $args The data to sanitize.
@@ -568,10 +622,10 @@ function acf_sanitize_request_args( $args = array() ) {
 			}
 			return $sanitized;
 		case 'object':
-			return wp_kses_post_deep( $args );
+			return acf_kses_post_deep( $args );
 		case 'string':
 		default:
-			return wp_kses( $args, 'acf' );
+			return wp_kses( acf_normalize_kses_ampersands( $args ), 'acf' );
 	}
 }
 

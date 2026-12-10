@@ -12,7 +12,7 @@
 # This file is distributed under the same license as Advanced Custom Fields.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-19T18:04:49+00:00\n"
+"PO-Revision-Date: 2026-12-09T18:41:37+00:00\n"
 "Report-Msgid-Bugs-To: http://support.advancedcustomfields.com\n"
 "Language: gu\n"
 "MIME-Version: 1.0\n"
@@ -21,6 +21,18 @@ msgstr ""
 "X-Generator: gettext\n"
 "Project-Id-Version: Advanced Custom Fields\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: includes/admin/views/email-opt-in-banner.php:54
+msgid "Email address"
+msgstr "ઈમેલ એડ્રેસ"
+
+#: includes/admin/views/email-opt-in-banner.php:63
+msgid "you@example.com"
+msgstr "you@example.com"
+
+#: includes/admin/views/email-opt-in-banner.php:21
+msgid "Privacy Policy"
+msgstr "ગોપનીયતા નીતિ"
 
 #. translators: 1: number of post types, 2: number of blocks using ACF schema
 #: src/Site_Health/Site_Health.php:1020
@@ -63,13 +75,9 @@ msgstr "AI-તૈયાર વસ્તુઓ"
 msgid "Not available (requires WordPress 6.9+)"
 msgstr "ઉપલબ્ધ નથી (વર્ડપ્રેસ 6.9+ જરૂરી છે)"
 
-#: src/Site_Health/Site_Health.php:960
+#: src/Settings_Page/Settings_Page.php:677 src/Site_Health/Site_Health.php:960
 msgid "Abilities API"
 msgstr "ક્ષમતાઓ API"
-
-#: src/Site_Health/Site_Health.php:950
-msgid "AI Support"
-msgstr "AI સપોર્ટ"
 
 #: src/Site_Health/Site_Health.php:397
 msgid "Disabled"
@@ -148,20 +156,6 @@ msgstr ""
 msgid "AI Context Description"
 msgstr "AI સંદર્ભ વર્ણન"
 
-#: src/AI/AI.php:155
-msgid ""
-"When enabled, AI models can access and interact with the fields in this "
-"group using supported integrations. This feature uses the WordPress "
-"Abilities API."
-msgstr ""
-"જ્યારે સક્ષમ હોય, ત્યારે AI મોડેલો સપોર્ટેડ ઇન્ટિગ્રેશનનો ઉપયોગ કરીને આ જૂથમાંના ફીલ્ડ્સને "
-"ઍક્સેસ કરી શકે છે અને તેમની સાથે ક્રિયાપ્રતિક્રિયા કરી શકે છે. આ સુવિધા WordPress "
-"એબિલિટીઝ API નો ઉપયોગ કરે છે."
-
-#: src/AI/AI.php:154
-msgid "Allow AI Access to Field Data"
-msgstr "AI ને ફીલ્ડ ડેટાની ઍક્સેસ આપો"
-
 #: src/AI/AI.php:150
 msgid ""
 "Add a short explanation of what this taxonomy is for. The clearer your "
@@ -173,20 +167,6 @@ msgstr ""
 #: src/AI/AI.php:149
 msgid "AI Guidance for Taxonomy"
 msgstr "વર્ગીકરણ માટે AI માર્ગદર્શન"
-
-#: src/AI/AI.php:148
-msgid ""
-"When enabled, AI models can access and interact with the terms in this "
-"taxonomy using supported integrations. This feature uses the WordPress "
-"Abilities API."
-msgstr ""
-"જ્યારે સક્ષમ હોય, ત્યારે AI મોડેલો સપોર્ટેડ ઇન્ટિગ્રેશનનો ઉપયોગ કરીને આ વર્ગીકરણમાં શબ્દોને "
-"ઍક્સેસ કરી શકે છે અને તેમની સાથે ક્રિયાપ્રતિક્રિયા કરી શકે છે. આ સુવિધા WordPress "
-"એબિલિટીઝ API નો ઉપયોગ કરે છે."
-
-#: src/AI/AI.php:147
-msgid "Allow AI Access to Taxonomy Terms"
-msgstr "વર્ગીકરણ શરતોમાં AI ઍક્સેસની મંજૂરી આપો"
 
 #: src/AI/AI.php:143
 msgid ""
@@ -200,20 +180,6 @@ msgstr ""
 msgid "AI Guidance for Post Type"
 msgstr "પોસ્ટ પ્રકાર માટે AI માર્ગદર્શન"
 
-#: src/AI/AI.php:141
-msgid ""
-"When enabled, AI models can access and interact with the content of posts in "
-"this post type using supported integrations. This feature uses the WordPress "
-"Abilities API."
-msgstr ""
-"જ્યારે સક્ષમ હોય, ત્યારે AI મોડેલો સપોર્ટેડ ઇન્ટિગ્રેશનનો ઉપયોગ કરીને આ પોસ્ટ પ્રકારની "
-"પોસ્ટ્સની સામગ્રીને ઍક્સેસ કરી શકે છે અને તેની સાથે ક્રિયાપ્રતિક્રિયા કરી શકે છે. આ સુવિધા "
-"WordPress એબિલિટીઝ API નો ઉપયોગ કરે છે."
-
-#: src/AI/AI.php:140
-msgid "Allow AI Access to Post Content"
-msgstr "પોસ્ટ કન્ટેન્ટમાં AI ઍક્સેસની મંજૂરી આપો"
-
 #: src/AI/AI.php:137
 msgid ""
 "Provide a description that will help AI systems understand the purpose and "
@@ -226,87 +192,75 @@ msgstr ""
 msgid "AI Description"
 msgstr "AI વર્ણન"
 
-#: src/AI/AI.php:135
-msgid ""
-"Allow AI systems to access and modify this content through the WordPress "
-"Abilities API."
-msgstr ""
-"વર્ડપ્રેસ એબિલિટીઝ API દ્વારા AI સિસ્ટમ્સને આ સામગ્રીને ઍક્સેસ અને સંશોધિત કરવાની મંજૂરી "
-"આપો."
-
-#: src/AI/AI.php:134
-msgid "Allow AI Access"
-msgstr "AI ઍક્સેસની મંજૂરી આપો"
-
 #: src/AI/AI.php:103
 msgid "ACF AI"
 msgstr "ACF AI"
 
-#: src/AI/Abilities/Taxonomy.php:697
+#: src/AI/Abilities/Taxonomy.php:747
 msgid "ACF custom taxonomy created successfully"
 msgstr "ACF કસ્ટમ વર્ગીકરણ સફળતાપૂર્વક બનાવવામાં આવ્યું"
 
-#: src/AI/Abilities/Taxonomy.php:690
+#: src/AI/Abilities/Taxonomy.php:740
 msgid "Failed to create the custom taxonomy"
 msgstr "કસ્ટમ વર્ગીકરણ બનાવવામાં નિષ્ફળ ગયા"
 
-#: src/AI/Abilities/Taxonomy.php:645
+#: src/AI/Abilities/Taxonomy.php:695
 msgid "A taxonomy with this key already exists"
 msgstr "આ કી સાથે વર્ગીકરણ પહેલાથી જ અસ્તિત્વમાં છે."
 
 #. translators: %d: Number of ACF custom taxonomies
-#: src/AI/Abilities/Taxonomy.php:603
+#: src/AI/Abilities/Taxonomy.php:653
 msgid "Found %d ACF custom taxonomy"
 msgid_plural "Found %d ACF custom taxonomies"
 msgstr[0] "%d ACF કસ્ટમ વર્ગીકરણ મળ્યું"
 msgstr[1] "%d ACF કસ્ટમ વર્ગીકરણો મળ્યાં"
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:417
+#: src/AI/Abilities/Taxonomy.php:447
 msgid "Delete a %s term by its ID."
 msgstr "%s શબ્દને તેના ID દ્વારા કાઢી નાખો."
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:415
+#: src/AI/Abilities/Taxonomy.php:445
 msgid "Delete a %s Term"
 msgstr "%s ટર્મ કાઢી નાખો"
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:387
+#: src/AI/Abilities/Taxonomy.php:417
 msgid "Update a %s term by its ID."
 msgstr "%s શબ્દને તેના ID દ્વારા અપડેટ કરો."
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:385
+#: src/AI/Abilities/Taxonomy.php:415
 msgid "Update a %s Term"
 msgstr "%s ટર્મ અપડેટ કરો"
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:348
+#: src/AI/Abilities/Taxonomy.php:378
 msgid "Get a %s term by its ID."
 msgstr "તેના ID દ્વારા %s શબ્દ મેળવો."
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:346
+#: src/AI/Abilities/Taxonomy.php:376
 msgid "View a %s Term"
 msgstr "%s ટર્મ જુઓ"
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:319
+#: src/AI/Abilities/Taxonomy.php:349
 msgid "Create a new \"%s\" term."
 msgstr "એક નવો \"%s\" શબ્દ બનાવો."
 
 #. translators: %s The singular label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:317
+#: src/AI/Abilities/Taxonomy.php:347
 msgid "Create %s Term"
 msgstr "%s ટર્મ બનાવો"
 
 #. translators: %s The plural label for the custom taxonomy.
-#: src/AI/Abilities/Taxonomy.php:235
+#: src/AI/Abilities/Taxonomy.php:267
 msgid "Get a list of %s terms that match the query parameters."
 msgstr "ક્વેરી પરિમાણો સાથે મેળ ખાતા %s શબ્દોની યાદી મેળવો."
 
-#: src/AI/Abilities/Taxonomy.php:79
+#: src/AI/Abilities/Taxonomy.php:85
 msgid ""
 "Register a new taxonomy definition in WordPress (e.g., \"Genre\", "
 "\"Color\"). This creates the taxonomy schema itself, not individual terms "
@@ -317,7 +271,7 @@ msgstr ""
 "સ્કીમા પોતે બનાવે છે, તેની અંદર વ્યક્તિગત શબ્દો નહીં. અસ્તિત્વમાં રહેલા વર્ગીકરણમાં શબ્દો "
 "ઉમેરવા માટે શબ્દ ક્ષમતાઓ બનાવોનો ઉપયોગ કરો."
 
-#: src/AI/Abilities/Taxonomy.php:78
+#: src/AI/Abilities/Taxonomy.php:84
 msgid "Register Custom Taxonomy"
 msgstr "કસ્ટમ વર્ગીકરણ નોંધણી કરો"
 
@@ -329,77 +283,82 @@ msgstr "બધા ACF રજિસ્ટર્ડ કસ્ટમ વર્ગ�
 msgid "ACF Custom Taxonomies"
 msgstr "ACF કસ્ટમ વર્ગીકરણ"
 
-#: src/AI/Abilities/PostType.php:752
+#: src/AI/Abilities/PostType.php:778
 msgid "ACF custom post type created successfully"
 msgstr "ACF કસ્ટમ પોસ્ટ પ્રકાર સફળતાપૂર્વક બનાવવામાં આવ્યો."
 
-#: src/AI/Abilities/PostType.php:745
+#: src/AI/Abilities/PostType.php:771
 msgid "Failed to create the custom post type"
 msgstr "કસ્ટમ પોસ્ટ પ્રકાર બનાવવામાં નિષ્ફળ થયાં"
 
-#: src/AI/Abilities/PostType.php:631
+#: src/AI/Abilities/PostType.php:657
 msgid "A post type with this key already exists"
 msgstr "આ કી સાથેનો પોસ્ટ પ્રકાર પહેલેથી જ અસ્તિત્વમાં છે."
 
 #. translators: %d: Number of ACF custom post types
-#: src/AI/Abilities/PostType.php:607
+#: src/AI/Abilities/PostType.php:633
 msgid "Found %d ACF custom post type"
 msgid_plural "Found %d ACF custom post types"
 msgstr[0] "%d ACF કસ્ટમ પોસ્ટ પ્રકાર મળ્યો"
 msgstr[1] "%d ACF કસ્ટમ પોસ્ટ પ્રકારો મળ્યાં"
 
 #. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:415
-msgid "Delete a %s by its ID."
-msgstr "%s ને તેના ID દ્વારા કાઢી નાખો."
-
-#. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:413
+#: src/AI/Abilities/PostType.php:442
 msgid "Delete a %s"
 msgstr "%s કાઢી નાખો"
 
 #. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:385
+#: src/AI/Abilities/PostType.php:414
 msgid "Update a %s by its ID."
 msgstr "%s ને તેના ID દ્વારા અપડેટ કરો."
 
 #. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:383
+#: src/AI/Abilities/PostType.php:412
 msgid "Update a %s"
 msgstr "%s અપડેટ કરો"
 
 #. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:346
+#: src/AI/Abilities/PostType.php:375
 msgid "Get a %s by its ID."
 msgstr "તેના ID દ્વારા %s મેળવો."
 
 #. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:344
+#: src/AI/Abilities/PostType.php:373
 msgid "View a %s"
 msgstr "%s જુઓ"
 
 #. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:317
+#: src/AI/Abilities/PostType.php:346
 msgid "Create a new \"%s\" post item."
 msgstr "એક નવી \"%s\" પોસ્ટ આઇટમ બનાવો."
 
 #. translators: %s The singular label for the custom post type.
-#: src/AI/Abilities/PostType.php:315
+#: src/AI/Abilities/PostType.php:344
 msgid "Create %s"
 msgstr "%s બનાવો"
 
 #. translators: %s The plural label for the custom post type.
-#: src/AI/Abilities/PostType.php:248
+#: src/AI/Abilities/PostType.php:277
 msgid "Get a list of %s that match the query parameters."
 msgstr "ક્વેરી પરિમાણો સાથે મેળ ખાતા %s ની યાદી મેળવો."
 
 #. translators: %s The plural label for the custom post type.
 #. translators: %s The plural label for the custom taxonomy.
-#: src/AI/Abilities/PostType.php:246 src/AI/Abilities/Taxonomy.php:233
+#: src/AI/Abilities/PostType.php:275 src/AI/Abilities/Taxonomy.php:265
 msgid "Query %s"
 msgstr "ક્વેરી %s"
 
-#: src/AI/Abilities/PostType.php:78
+#: src/AI/Abilities/PostType.php:85
+msgid ""
+"Register a new post type definition in WordPress (e.g., \"Book\", "
+"\"Event\"). This creates the post type schema itself, not individual posts. "
+"Use the create post abilities to add posts to an existing post type."
+msgstr ""
+"વર્ડપ્રેસમાં નવી પોસ્ટ પ્રકારની વ્યાખ્યા રજીસ્ટર કરો (દા.ત., \"બુક\", \"ઇવેન્ટ\"). આ "
+"પોસ્ટ પ્રકાર સ્કીમા પોતે બનાવે છે, વ્યક્તિગત પોસ્ટ્સ નહીં. હાલના પોસ્ટ પ્રકારમાં પોસ્ટ્સ "
+"ઉમેરવા માટે પોસ્ટ બનાવો ક્ષમતાઓનો ઉપયોગ કરો."
+
+#: src/AI/Abilities/PostType.php:84
 msgid "Register Custom Post Type"
 msgstr "કસ્ટમ પોસ્ટ પ્રકાર રજીસ્ટર કરો"
 
@@ -412,38 +371,20 @@ msgid "ACF Custom Post Types"
 msgstr "ACF કસ્ટમ પોસ્ટ પ્રકારો"
 
 #. translators: %s: Field group title
-#: src/AI/Abilities/FieldGroup.php:427
+#: src/AI/Abilities/FieldGroup.php:441
 msgid "Field group \"%s\" created successfully."
 msgstr "ફીલ્ડ ગ્રુપ \"%s\" સફળતાપૂર્વક બનાવવામાં આવ્યું."
 
-#: src/AI/Abilities/FieldGroup.php:416
+#: src/AI/Abilities/FieldGroup.php:430
 msgid "Failed to create the field group"
 msgstr "ફીલ્ડ ગ્રુપ બનાવવામાં નિષ્ફળ"
 
 #. translators: %d: Number of found field groups
-#: src/AI/Abilities/FieldGroup.php:343
+#: src/AI/Abilities/FieldGroup.php:353
 msgid "Found %d ACF field group."
 msgid_plural "Found %d ACF field groups."
 msgstr[0] "%d ACF ફીલ્ડ ગ્રુપ મળ્યું."
 msgstr[1] "%d ACF ફીલ્ડ જૂથો મળ્યાં"
-
-#: src/AI/Abilities/FieldGroup.php:85
-msgid "Register ACF Field Group"
-msgstr "ACF ફીલ્ડ ગ્રુપ રજીસ્ટર કરો"
-
-#: src/AI/Abilities/FieldGroup.php:43
-msgid "Get all ACF field groups that allow AI access."
-msgstr "AI ઍક્સેસની મંજૂરી આપતા બધા ACF ફીલ્ડ જૂથો મેળવો."
-
-#: src/AI/Abilities/PostType.php:79
-msgid ""
-"Register a new post type definition in WordPress (e.g., \"Book\", "
-"\"Event\"). This creates the post type schema itself, not individual posts. "
-"Use the create post abilities to add posts to an existing post type."
-msgstr ""
-"વર્ડપ્રેસમાં નવી પોસ્ટ પ્રકારની વ્યાખ્યા રજીસ્ટર કરો (દા.ત., \"બુક\", \"ઇવેન્ટ\"). આ "
-"પોસ્ટ પ્રકાર સ્કીમા પોતે બનાવે છે, વ્યક્તિગત પોસ્ટ્સ નહીં. હાલના પોસ્ટ પ્રકારમાં પોસ્ટ્સ "
-"ઉમેરવા માટે પોસ્ટ બનાવો ક્ષમતાઓનો ઉપયોગ કરો."
 
 #: src/AI/Abilities/FieldGroup.php:86
 msgid ""
@@ -456,25 +397,29 @@ msgstr ""
 "જે સામગ્રી પર દેખાશે, ફીલ્ડ મૂલ્યો પોતે નહીં. પોસ્ટ્સ, શરતો અથવા અન્ય સામગ્રી બનાવતી વખતે "
 "અથવા અપડેટ કરતી વખતે ફીલ્ડ મૂલ્યો સેટ કરવામાં આવે છે."
 
+#: src/AI/Abilities/FieldGroup.php:85
+msgid "Register ACF Field Group"
+msgstr "ACF ફીલ્ડ ગ્રુપ રજીસ્ટર કરો"
+
 #: src/AI/Abilities/FieldGroup.php:42
 msgid "List ACF Field Groups"
 msgstr "ACF ફીલ્ડ જૂથોની યાદી બનાવો"
 
-#: src/AI/Abilities/Abilities.php:129
+#: src/AI/Abilities/Abilities.php:131
 msgid ""
 "Abilities for discovering WordPress content types, taxonomies, and structure."
 msgstr "WordPress સામગ્રી પ્રકારો, વર્ગીકરણ અને માળખું શોધવા માટેની ક્ષમતાઓ."
 
-#: src/AI/Abilities/Abilities.php:128
+#: src/AI/Abilities/Abilities.php:130
 msgid "WordPress Content Discovery"
 msgstr "વર્ડપ્રેસ સામગ્રી શોધ"
 
-#: src/AI/Abilities/Abilities.php:120
+#: src/AI/Abilities/Abilities.php:122
 msgid ""
 "Abilities for managing Advanced Custom Fields field groups and field data."
 msgstr "એડવાન્સ્ડ કસ્ટમ ફીલ્ડ્સ ફીલ્ડ ગ્રુપ્સ અને ફીલ્ડ ડેટા મેનેજ કરવાની ક્ષમતાઓ."
 
-#: src/AI/Abilities/Abilities.php:119
+#: src/AI/Abilities/Abilities.php:121
 msgid "ACF Field Management"
 msgstr "ACF ફીલ્ડ મેનેજમેન્ટ"
 
@@ -483,6 +428,7 @@ msgid "Notes"
 msgstr "નોંઘો"
 
 #: includes/acf-field-functions.php:990 src/AI/GEO/GEO.php:78
+#: src/Settings_Page/Settings_Page.php:526
 msgid "Experimental"
 msgstr "પ્રાયોગિક"
 
@@ -490,15 +436,15 @@ msgstr "પ્રાયોગિક"
 msgid "Blocks Using Auto Inline Editing"
 msgstr "ઓટો ઇનલાઇન એડિટિંગનો ઉપયોગ કરીને બ્લોક્સ"
 
-#: includes/fields/class-acf-field-image.php:145
+#: includes/fields/class-acf-field-image.php:154
 msgid "Remove image"
 msgstr "છબી દૂર કરો"
 
-#: includes/fields/class-acf-field-image.php:143
+#: includes/fields/class-acf-field-image.php:152
 msgid "Edit image"
 msgstr "છબી સંપાદિત કરો"
 
-#: includes/fields/class-acf-field-image.php:139
+#: includes/fields/class-acf-field-image.php:148
 msgid "Selected image. Press tab to access image options."
 msgstr "પસંદ કરેલી છબી. છબી વિકલ્પો ઍક્સેસ કરવા માટે ટેબ દબાવો."
 
@@ -591,7 +537,7 @@ msgid "Toggle panel"
 msgstr "પેનલ ટૉગલ કરો"
 
 #. translators: %1$s - Plugin name, %2$s URL to documentation
-#: includes/admin/admin.php:315
+#: includes/admin/admin.php:322
 msgid ""
 "%1$s We have detected that this website is configured to use v3 of the "
 "Select2 jQuery library, which has been deprecated in favor of v4 and will be "
@@ -623,12 +569,12 @@ msgstr ""
 msgid "Create Options"
 msgstr "વિકલ્પો બનાવો"
 
-#: includes/admin/views/global/navigation.php:189
 #: includes/admin/views/global/navigation.php:193
+#: includes/admin/views/global/navigation.php:197
 msgid "Edit ACF Field Groups"
 msgstr "ACF ફીલ્ડ જૂથો સંપાદિત કરો"
 
-#: includes/admin/views/global/navigation.php:110
+#: includes/admin/views/global/navigation.php:113
 msgid "Get 4 months free on any WP Engine plan"
 msgstr "કોઈપણ WP એન્જિન પ્લાન પર 4 મહિના મફત મેળવો"
 
@@ -648,7 +594,7 @@ msgstr "એક બ્લોક સ્થાન સાથે ક્ષેત્�
 msgid "All Location Rules"
 msgstr "બધા સ્થાન નિયમો"
 
-#: includes/validation.php:154
+#: includes/validation.php:154 src/Settings_Page/Settings_Page.php:520
 msgid "Learn more"
 msgstr "વધુ જાણો"
 
@@ -666,7 +612,7 @@ msgstr "સર્વર દ્વારા કોઈ નોન્સ પ્ર�
 
 #. translators: This text is prepended by a link to ACF's website, and appended
 #. by a link to WP Engine's website.
-#: includes/admin/admin.php:361
+#: includes/admin/admin.php:368
 msgid "are developed and maintained by"
 msgstr "દ્વારા વિકસિત અને જાળવણી કરવામાં આવે છે"
 
@@ -712,17 +658,17 @@ msgstr ""
 msgid "wordpress.org"
 msgstr "wordpress.org"
 
-#: includes/fields/class-acf-field.php:402
+#: includes/fields/class-acf-field.php:401
 msgid "Learn more."
 msgstr "વધુ જાણો."
 
-#: includes/fields/class-acf-field.php:420
+#: includes/fields/class-acf-field.php:419
 msgid "Allow Access to Value in Editor UI"
 msgstr "સંપાદક UI માં મૂલ્યને ઍક્સેસ કરવાની મંજૂરી આપો"
 
 #. translators: %s A "Learn More" link to documentation explaining the setting
 #. further.
-#: includes/fields/class-acf-field.php:401
+#: includes/fields/class-acf-field.php:400
 msgid ""
 "Allow content editors to access and display the field value in the editor UI "
 "using Block Bindings or the ACF Shortcode. %s"
@@ -738,20 +684,20 @@ msgstr ""
 "વિનંતી કરેલ ACF ફીલ્ડ પ્રકાર બ્લોક બાઈન્ડિંગ્સ અથવા ACF શોર્ટકોડમાં આઉટપુટને સપોર્ટ કરતું "
 "નથી."
 
-#: includes/api/api-template.php:1099 src/Blocks/Bindings.php:85
+#: includes/api/api-template.php:1107 src/Blocks/Bindings.php:85
 msgid ""
 "The requested ACF field is not allowed to be output in bindings or the ACF "
 "Shortcode."
 msgstr "વિનંતી કરેલ ACF ફીલ્ડને બાઈન્ડીંગ અથવા ACF શોર્ટકોડમાં આઉટપુટ કરવાની મંજૂરી નથી."
 
-#: includes/api/api-template.php:1091
+#: includes/api/api-template.php:1099
 msgid ""
 "The requested ACF field type does not support output in bindings or the ACF "
 "Shortcode."
 msgstr ""
 "વિનંતી કરેલ ACF ફીલ્ડ પ્રકાર બાઈન્ડીંગ્સ અથવા ACF શોર્ટકોડમાં આઉટપુટને સપોર્ટ કરતું નથી."
 
-#: includes/api/api-template.php:1068
+#: includes/api/api-template.php:1076
 msgid "[The ACF shortcode cannot display fields from non-public posts]"
 msgstr "[ACF શોર્ટકોડ બિન-સાર્વજનિક પોસ્ટમાંથી ફીલ્ડ પ્રદર્શિત કરી શકતું નથી]"
 
@@ -759,668 +705,668 @@ msgstr "[ACF શોર્ટકોડ બિન-સાર્વજનિક પ�
 msgid "[The ACF shortcode is disabled on this site]"
 msgstr "[આ સાઇટ પર ACF શોર્ટકોડ અક્ષમ છે]"
 
-#: includes/fields/class-acf-field-icon_picker.php:492
+#: includes/fields/class-acf-field-icon_picker.php:494
 msgid "Businessman Icon"
 msgstr "ઉદ્યોગપતિ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:484
+#: includes/fields/class-acf-field-icon_picker.php:486
 msgid "Forums Icon"
 msgstr "ફોરમ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:763
+#: includes/fields/class-acf-field-icon_picker.php:765
 msgid "YouTube Icon"
 msgstr "યુટ્યુબ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:762
+#: includes/fields/class-acf-field-icon_picker.php:764
 msgid "Yes (alt) Icon"
 msgstr "હા ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:751
+#: includes/fields/class-acf-field-icon_picker.php:753
 msgid "Add Page Icon"
 msgstr "પૃષ્ઠ ચિહ્ન ઉમેરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:754
+#: includes/fields/class-acf-field-icon_picker.php:756
 msgid "View Site Icon"
 msgstr "સાઇટ આયકન જુઓ"
 
-#: includes/fields/class-acf-field-icon_picker.php:757
+#: includes/fields/class-acf-field-icon_picker.php:759
 msgid "WhatsApp Icon"
 msgstr "વોટ્સએપ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:760
+#: includes/fields/class-acf-field-icon_picker.php:762
 msgid "Xing Icon"
 msgstr "ઝીંગ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:759
+#: includes/fields/class-acf-field-icon_picker.php:761
 msgid "WordPress (alt) Icon"
 msgstr "વર્ડપ્રેસ (વૈકલ્પિક) ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:756
+#: includes/fields/class-acf-field-icon_picker.php:758
 msgid "Write Blog Icon"
 msgstr "બ્લોગ આયકન લખો"
 
-#: includes/fields/class-acf-field-icon_picker.php:755
+#: includes/fields/class-acf-field-icon_picker.php:757
 msgid "Widgets Menus Icon"
 msgstr "વિજેટ્સ મેનુ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:753
+#: includes/fields/class-acf-field-icon_picker.php:755
 msgid "Learn More Icon"
 msgstr "વધુ જાણો આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:748
+#: includes/fields/class-acf-field-icon_picker.php:750
 msgid "Video (alt3) Icon"
 msgstr "વિડિઓ (alt3) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:747
+#: includes/fields/class-acf-field-icon_picker.php:749
 msgid "Video (alt2) Icon"
 msgstr "વિડિઓ (alt2) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:746
+#: includes/fields/class-acf-field-icon_picker.php:748
 msgid "Video (alt) Icon"
 msgstr "વિડિઓ (Alt) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:743
+#: includes/fields/class-acf-field-icon_picker.php:745
 msgid "Update (alt) Icon"
 msgstr "અપડેટ (Alt) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:740
+#: includes/fields/class-acf-field-icon_picker.php:742
 msgid "Universal Access (alt) Icon"
 msgstr "સાર્વત્રિક એક્સેસ (alt) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:737
+#: includes/fields/class-acf-field-icon_picker.php:739
 msgid "Twitter (alt) Icon"
 msgstr "ટ્વિટર (alt) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:735
+#: includes/fields/class-acf-field-icon_picker.php:737
 msgid "Twitch Icon"
 msgstr "ટ્વિટર ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:732
+#: includes/fields/class-acf-field-icon_picker.php:734
 msgid "Tide Icon"
 msgstr "ભરતી ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:731
+#: includes/fields/class-acf-field-icon_picker.php:733
 msgid "Tickets (alt) Icon"
 msgstr "ટિકિટ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:727
+#: includes/fields/class-acf-field-icon_picker.php:729
 msgid "Text Page Icon"
 msgstr "ટેક્સ્ટ પેજ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:721
+#: includes/fields/class-acf-field-icon_picker.php:723
 msgid "Table Row Delete Icon"
 msgstr "Table Row Delete ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:692
+#: includes/fields/class-acf-field-icon_picker.php:694
 msgid "RSS Icon"
 msgstr "RSS ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:720
+#: includes/fields/class-acf-field-icon_picker.php:722
 msgid "Table Row Before Icon"
 msgstr "ચિહ્ન પહેલાં કોષ્ટક પંક્તિ"
 
-#: includes/fields/class-acf-field-icon_picker.php:719
+#: includes/fields/class-acf-field-icon_picker.php:721
 msgid "Table Row After Icon"
 msgstr "ચિહ્ન પછી કોષ્ટક પંક્તિ"
 
-#: includes/fields/class-acf-field-icon_picker.php:718
+#: includes/fields/class-acf-field-icon_picker.php:720
 msgid "Table Col Delete Icon"
 msgstr "ટેબલ કોલ ડિલીટ આઇકોન"
 
-#: includes/fields/class-acf-field-icon_picker.php:717
+#: includes/fields/class-acf-field-icon_picker.php:719
 msgid "Table Col Before Icon"
 msgstr "આઇકોન પહેલા ટેબલ કોલ"
 
-#: includes/fields/class-acf-field-icon_picker.php:716
+#: includes/fields/class-acf-field-icon_picker.php:718
 msgid "Table Col After Icon"
 msgstr "આઇકોન પછી ટેબલ કોલ"
 
-#: includes/fields/class-acf-field-icon_picker.php:715
+#: includes/fields/class-acf-field-icon_picker.php:717
 msgid "Superhero (alt) Icon"
 msgstr "સુપરહીરો (alt) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:714
+#: includes/fields/class-acf-field-icon_picker.php:716
 msgid "Superhero Icon"
 msgstr "સુપરહીરો આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:708
+#: includes/fields/class-acf-field-icon_picker.php:710
 msgid "Spotify Icon"
 msgstr "Spotify આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:702
+#: includes/fields/class-acf-field-icon_picker.php:704
 msgid "Shortcode Icon"
 msgstr "શોર્ટકોડ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:693
+#: includes/fields/class-acf-field-icon_picker.php:695
 msgid "Saved Icon"
 msgstr "સાચવેલ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:690
+#: includes/fields/class-acf-field-icon_picker.php:692
 msgid "Remove Icon"
 msgstr "આઇકન દૂર કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:685
+#: includes/fields/class-acf-field-icon_picker.php:687
 msgid "Privacy Icon"
 msgstr "ગોપનીયતા ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:684
+#: includes/fields/class-acf-field-icon_picker.php:686
 msgid "Printer Icon"
 msgstr "પ્રિન્ટર આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:680
+#: includes/fields/class-acf-field-icon_picker.php:682
 msgid "Podio Icon"
 msgstr "પોડિયો આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:671
+#: includes/fields/class-acf-field-icon_picker.php:673
 msgid "Pets Icon"
 msgstr "પાળતુ પ્રાણીનું ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:691
+#: includes/fields/class-acf-field-icon_picker.php:693
 msgid "REST API Icon"
 msgstr "REST API આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:701
+#: includes/fields/class-acf-field-icon_picker.php:703
 msgid "Shield (alt) Icon"
 msgstr "શીલ્ડ (alt) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:699
+#: includes/fields/class-acf-field-icon_picker.php:701
 msgid "Share (alt2) Icon"
 msgstr "શેર (alt2) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:698
+#: includes/fields/class-acf-field-icon_picker.php:700
 msgid "Share (alt) Icon"
 msgstr "શેર (alt) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:688
+#: includes/fields/class-acf-field-icon_picker.php:690
 msgid "Reddit Icon"
 msgstr "Reddit આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:679
+#: includes/fields/class-acf-field-icon_picker.php:681
 msgid "Plus (alt2) Icon"
 msgstr "પ્લસ (alt2) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:678
+#: includes/fields/class-acf-field-icon_picker.php:680
 msgid "Plus (alt) Icon"
 msgstr "પ્લસ (alt) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:676
+#: includes/fields/class-acf-field-icon_picker.php:678
 msgid "Plugins Checked Icon"
 msgstr "પ્લગઇન્સ ચેક કરેલ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:673
+#: includes/fields/class-acf-field-icon_picker.php:675
 msgid "Pinterest Icon"
 msgstr "Pinterest આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:646
+#: includes/fields/class-acf-field-icon_picker.php:648
 msgid "Document Icon"
 msgstr "દસ્તાવેજ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:599
+#: includes/fields/class-acf-field-icon_picker.php:601
 msgid "Status Icon"
 msgstr "સ્ટેટસ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:597
+#: includes/fields/class-acf-field-icon_picker.php:599
 msgid "Image Icon"
 msgstr "છબી ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:596
+#: includes/fields/class-acf-field-icon_picker.php:598
 msgid "Gallery Icon"
 msgstr "ગેલેરી આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:595
+#: includes/fields/class-acf-field-icon_picker.php:597
 msgid "Chat Icon"
 msgstr "ચેટ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:645
+#: includes/fields/class-acf-field-icon_picker.php:647
 msgid "Default Icon"
 msgstr "ડિફોલ્ટ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:628
+#: includes/fields/class-acf-field-icon_picker.php:630
 msgid "Insert Icon"
 msgstr "આઇકન દાખલ કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:616
+#: includes/fields/class-acf-field-icon_picker.php:618
 msgid "Crop Icon"
 msgstr "કાપવાનું આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:592
+#: includes/fields/class-acf-field-icon_picker.php:594
 msgid "Food Icon"
 msgstr "ફૂડ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:585
+#: includes/fields/class-acf-field-icon_picker.php:587
 msgid "Exit Icon"
 msgstr "બહાર નીકળો આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:619
+#: includes/fields/class-acf-field-icon_picker.php:621
 msgid "Flip Vertical Icon"
 msgstr "ફ્લિપ વર્ટિકલ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:618
+#: includes/fields/class-acf-field-icon_picker.php:620
 msgid "Flip Horizontal Icon"
 msgstr "ફ્લિપ હોરિઝોન્ટલ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:615
+#: includes/fields/class-acf-field-icon_picker.php:617
 msgid "ID (alt) Icon"
 msgstr "ID (alt) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:613
+#: includes/fields/class-acf-field-icon_picker.php:615
 msgid "HTML Icon"
 msgstr "HTML આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:612
+#: includes/fields/class-acf-field-icon_picker.php:614
 msgid "Hourglass Icon"
 msgstr "રેતીની ઘડિયાળનું ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:609
+#: includes/fields/class-acf-field-icon_picker.php:611
 msgid "Heading Icon"
 msgstr "મથાળું આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:605
+#: includes/fields/class-acf-field-icon_picker.php:607
 msgid "Google Icon"
 msgstr "Google ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:604
+#: includes/fields/class-acf-field-icon_picker.php:606
 msgid "Games Icon"
 msgstr "ગેમ્સ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:603
+#: includes/fields/class-acf-field-icon_picker.php:605
 msgid "Fullscreen Exit (alt) Icon"
 msgstr "પૂર્ણસ્ક્રીન બહાર નીકળો (alt) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:602
+#: includes/fields/class-acf-field-icon_picker.php:604
 msgid "Fullscreen (alt) Icon"
 msgstr "પૂર્ણસ્ક્રીન (alt) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:594
-#: includes/fields/class-acf-field-icon_picker.php:643
+#: includes/fields/class-acf-field-icon_picker.php:596
+#: includes/fields/class-acf-field-icon_picker.php:645
 msgid "Audio Icon"
 msgstr "ઑડિયો આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:593
+#: includes/fields/class-acf-field-icon_picker.php:595
 msgid "Aside Icon"
 msgstr "એક બાજુ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:584
+#: includes/fields/class-acf-field-icon_picker.php:586
 msgid "Excerpt View Icon"
 msgstr "અવતરણ દૃશ્ય ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:583
+#: includes/fields/class-acf-field-icon_picker.php:585
 msgid "Embed Video Icon"
 msgstr "એમ્બેડ વિડિઓ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:582
+#: includes/fields/class-acf-field-icon_picker.php:584
 msgid "Embed Post Icon"
 msgstr "પોસ્ટ આયકન એમ્બેડ કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:581
+#: includes/fields/class-acf-field-icon_picker.php:583
 msgid "Embed Photo Icon"
 msgstr "ફોટો આઇકન એમ્બેડ કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:580
+#: includes/fields/class-acf-field-icon_picker.php:582
 msgid "Embed Generic Icon"
 msgstr "સામાન્ય ચિહ્ન એમ્બેડ કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:579
+#: includes/fields/class-acf-field-icon_picker.php:581
 msgid "Embed Audio Icon"
 msgstr "ઑડિયો આઇકન એમ્બેડ કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:578
+#: includes/fields/class-acf-field-icon_picker.php:580
 msgid "Email (alt2) Icon"
 msgstr "ઇમેઇલ (alt2) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:575
+#: includes/fields/class-acf-field-icon_picker.php:577
 msgid "Ellipsis Icon"
 msgstr "એલિપ્સિસ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:571
+#: includes/fields/class-acf-field-icon_picker.php:573
 msgid "Unordered List Icon"
 msgstr "ક્રમાંકિત સૂચિનું ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:566
+#: includes/fields/class-acf-field-icon_picker.php:568
 msgid "RTL Icon"
 msgstr "RTL આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:559
+#: includes/fields/class-acf-field-icon_picker.php:561
 msgid "Ordered List RTL Icon"
 msgstr "ક્રમબદ્ધ સૂચિ RTL આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:558
+#: includes/fields/class-acf-field-icon_picker.php:560
 msgid "Ordered List Icon"
 msgstr "ઓર્ડર કરેલ સૂચિ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:557
+#: includes/fields/class-acf-field-icon_picker.php:559
 msgid "LTR Icon"
 msgstr "LTR આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:669
+#: includes/fields/class-acf-field-icon_picker.php:671
 msgid "PDF Icon"
 msgstr "પીડીએફ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:624
+#: includes/fields/class-acf-field-icon_picker.php:626
 msgid "Images (alt2) Icon"
 msgstr "છબીઓ (alt2) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:623
+#: includes/fields/class-acf-field-icon_picker.php:625
 msgid "Images (alt) Icon"
 msgstr "છબીઓ (alt) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:622
+#: includes/fields/class-acf-field-icon_picker.php:624
 msgid "Rotate Right Icon"
 msgstr "જમણું ચિહ્ન ફેરવો"
 
-#: includes/fields/class-acf-field-icon_picker.php:621
+#: includes/fields/class-acf-field-icon_picker.php:623
 msgid "Rotate Left Icon"
 msgstr "ડાબે આયકન ફેરવો"
 
-#: includes/fields/class-acf-field-icon_picker.php:620
+#: includes/fields/class-acf-field-icon_picker.php:622
 msgid "Rotate Icon"
 msgstr "ચિહ્ન ફેરવો"
 
-#: includes/fields/class-acf-field-icon_picker.php:667
+#: includes/fields/class-acf-field-icon_picker.php:669
 msgid "Palm Tree Icon"
 msgstr "પામનું વૃક્ષ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:666
+#: includes/fields/class-acf-field-icon_picker.php:668
 msgid "Open Folder Icon"
 msgstr "ફોલ્ડર આઈકોન ખોલો"
 
-#: includes/fields/class-acf-field-icon_picker.php:665
+#: includes/fields/class-acf-field-icon_picker.php:667
 msgid "No (alt) Icon"
 msgstr "નહિં (અલ્ટ) ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:660
+#: includes/fields/class-acf-field-icon_picker.php:662
 msgid "Money (alt) Icon"
 msgstr "રોકડ (અલ્ટ) ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:655
+#: includes/fields/class-acf-field-icon_picker.php:657
 msgid "Menu (alt3) Icon"
 msgstr "મેનુ (alt3) ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:654
+#: includes/fields/class-acf-field-icon_picker.php:656
 msgid "Menu (alt2) Icon"
 msgstr "મેનુ (alt2) ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:653
+#: includes/fields/class-acf-field-icon_picker.php:655
 msgid "Menu (alt) Icon"
 msgstr "મેનુ (ઑલ્ટ) ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:648
+#: includes/fields/class-acf-field-icon_picker.php:650
 msgid "Spreadsheet Icon"
 msgstr "સ્પ્રેડશીટ આઈકોન"
 
-#: includes/fields/class-acf-field-icon_picker.php:647
+#: includes/fields/class-acf-field-icon_picker.php:649
 msgid "Interactive Icon"
 msgstr "મિશ્રિત ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:639
+#: includes/fields/class-acf-field-icon_picker.php:641
 msgid "Location (alt) Icon"
 msgstr "સ્થાન (આલ્ટ) આઇકોન"
 
-#: includes/fields/class-acf-field-icon_picker.php:636
+#: includes/fields/class-acf-field-icon_picker.php:638
 msgid "LinkedIn Icon"
 msgstr "લિંક્ડઇન આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:631
+#: includes/fields/class-acf-field-icon_picker.php:633
 msgid "Instagram Icon"
 msgstr "ઇન્સ્ટાગ્રામ આઇકોન"
 
-#: includes/fields/class-acf-field-icon_picker.php:630
+#: includes/fields/class-acf-field-icon_picker.php:632
 msgid "Insert Before Icon"
 msgstr "આઈકોનથી પહેલા દાખલ કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:629
+#: includes/fields/class-acf-field-icon_picker.php:631
 msgid "Insert After Icon"
 msgstr "આઇકોન પછી દાખલ કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:627
+#: includes/fields/class-acf-field-icon_picker.php:629
 msgid "Info Outline Icon"
 msgstr "માહિતી આઉટલાઇન આઇકોન"
 
-#: includes/fields/class-acf-field-icon_picker.php:521
+#: includes/fields/class-acf-field-icon_picker.php:523
 msgid "Play Icon"
 msgstr "પ્લે આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:520
+#: includes/fields/class-acf-field-icon_picker.php:522
 msgid "Pause Icon"
 msgstr "થોભાવો ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:519
+#: includes/fields/class-acf-field-icon_picker.php:521
 msgid "Forward Icon"
 msgstr "ફોરવર્ડ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:501
+#: includes/fields/class-acf-field-icon_picker.php:503
 msgid "Car Icon"
 msgstr "કારનું આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:533
+#: includes/fields/class-acf-field-icon_picker.php:535
 msgid "Database Remove Icon"
 msgstr "ડેટાબેઝ દૂર કરો ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:532
+#: includes/fields/class-acf-field-icon_picker.php:534
 msgid "Database Import Icon"
 msgstr "ડેટાબેઝ આયાત આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:531
+#: includes/fields/class-acf-field-icon_picker.php:533
 msgid "Database Export Icon"
 msgstr "ડેટાબેઝ નિકાસ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:530
+#: includes/fields/class-acf-field-icon_picker.php:532
 msgid "Database Add Icon"
 msgstr "ડેટાબેઝ ઉમેરો ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:529
+#: includes/fields/class-acf-field-icon_picker.php:531
 msgid "Database Icon"
 msgstr "ડેટાબેઝ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:527
+#: includes/fields/class-acf-field-icon_picker.php:529
 msgid "Cover Image Icon"
 msgstr "કવર ઇમેજ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:526
+#: includes/fields/class-acf-field-icon_picker.php:528
 msgid "Volume On Icon"
 msgstr "ચિહ્ન પર વોલ્યુમ"
 
-#: includes/fields/class-acf-field-icon_picker.php:525
+#: includes/fields/class-acf-field-icon_picker.php:527
 msgid "Volume Off Icon"
 msgstr "વોલ્યુમ બંધ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:524
+#: includes/fields/class-acf-field-icon_picker.php:526
 msgid "Skip Forward Icon"
 msgstr "સ્કિપ ફોરવર્ડ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:523
+#: includes/fields/class-acf-field-icon_picker.php:525
 msgid "Skip Back Icon"
 msgstr "સ્કિપ બેક આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:518
+#: includes/fields/class-acf-field-icon_picker.php:520
 msgid "Back Icon"
 msgstr "પાછળનું ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:517
+#: includes/fields/class-acf-field-icon_picker.php:519
 msgid "Columns Icon"
 msgstr "કૉલમ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:516
+#: includes/fields/class-acf-field-icon_picker.php:518
 msgid "Color Picker Icon"
 msgstr "રંગ પીકર આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:515
+#: includes/fields/class-acf-field-icon_picker.php:517
 msgid "Coffee Icon"
 msgstr "કોફી આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:480
+#: includes/fields/class-acf-field-icon_picker.php:482
 msgid "Activity Icon"
 msgstr "પ્રવૃત્તિ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:479
+#: includes/fields/class-acf-field-icon_picker.php:481
 msgid "Book (alt) Icon"
 msgstr "પુસ્તક (વૈકલ્પિક) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:477
+#: includes/fields/class-acf-field-icon_picker.php:479
 msgid "Block Default Icon"
 msgstr "ડિફૉલ્ટ આઇકનને અવરોધિત કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:476
+#: includes/fields/class-acf-field-icon_picker.php:478
 msgid "Bell Icon"
 msgstr "બેલ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:475
+#: includes/fields/class-acf-field-icon_picker.php:477
 msgid "Beer Icon"
 msgstr "બીયર આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:474
+#: includes/fields/class-acf-field-icon_picker.php:476
 msgid "Bank Icon"
 msgstr "બેંક આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:470
+#: includes/fields/class-acf-field-icon_picker.php:472
 msgid "Arrow Up (alt2) Icon"
 msgstr "ઉપર તીર (alt2) ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:469
+#: includes/fields/class-acf-field-icon_picker.php:471
 msgid "Arrow Up (alt) Icon"
 msgstr "ઉપર તીર (alt) ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:467
+#: includes/fields/class-acf-field-icon_picker.php:469
 msgid "Arrow Right (alt2) Icon"
 msgstr "જમણા તીર (alt2) ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:466
+#: includes/fields/class-acf-field-icon_picker.php:468
 msgid "Arrow Right (alt) Icon"
 msgstr "જમણે તીર (alt) ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:464
+#: includes/fields/class-acf-field-icon_picker.php:466
 msgid "Arrow Left (alt2) Icon"
 msgstr "જમણે તીર (alt) ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:463
+#: includes/fields/class-acf-field-icon_picker.php:465
 msgid "Arrow Left (alt) Icon"
 msgstr "ડાબી બાજુ તીર (alt) ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:461
+#: includes/fields/class-acf-field-icon_picker.php:463
 msgid "Arrow Down (alt2) Icon"
 msgstr "નીચે તીર (alt2) ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:460
+#: includes/fields/class-acf-field-icon_picker.php:462
 msgid "Arrow Down (alt) Icon"
 msgstr "નીચે તીર (alt) ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:456
+#: includes/fields/class-acf-field-icon_picker.php:458
 msgid "Amazon Icon"
 msgstr "એમેઝોન આઇકોન"
 
-#: includes/fields/class-acf-field-icon_picker.php:549
+#: includes/fields/class-acf-field-icon_picker.php:551
 msgid "Custom Character Icon"
 msgstr "કસ્ટમ કેરેક્ટર આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:541
+#: includes/fields/class-acf-field-icon_picker.php:543
 msgid "Edit Page Icon"
 msgstr "પૃષ્ઠ ચિહ્ન સંપાદિત કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:540
+#: includes/fields/class-acf-field-icon_picker.php:542
 msgid "Edit Large Icon"
 msgstr "મોટા ચિહ્નને સંપાદિત કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:538
+#: includes/fields/class-acf-field-icon_picker.php:540
 msgid "Drumstick Icon"
 msgstr "ડ્રમસ્ટિક આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:534
+#: includes/fields/class-acf-field-icon_picker.php:536
 msgid "Database View Icon"
 msgstr "ડેટાબેઝ વ્યુ આઇકોન"
 
-#: includes/fields/class-acf-field-icon_picker.php:455
+#: includes/fields/class-acf-field-icon_picker.php:457
 msgid "Align Wide Icon"
 msgstr "વાઈડ આયકન સંરેખિત કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:453
+#: includes/fields/class-acf-field-icon_picker.php:455
 msgid "Align Pull Right Icon"
 msgstr "સંરેખિત કરો જમણે ચિહ્ન ખેંચો"
 
-#: includes/fields/class-acf-field-icon_picker.php:452
+#: includes/fields/class-acf-field-icon_picker.php:454
 msgid "Align Pull Left Icon"
 msgstr "સંરેખિત કરો ડાબું ચિહ્ન ખેંચો"
 
-#: includes/fields/class-acf-field-icon_picker.php:449
+#: includes/fields/class-acf-field-icon_picker.php:451
 msgid "Align Full Width Icon"
 msgstr "પૂર્ણ પહોળાઈનું ચિહ્ન સંરેખિત કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:446
+#: includes/fields/class-acf-field-icon_picker.php:448
 msgid "Airplane Icon"
 msgstr "એરપ્લેન આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:514
+#: includes/fields/class-acf-field-icon_picker.php:516
 msgid "Code Standards Icon"
 msgstr "કોડ ધોરણો આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:513
+#: includes/fields/class-acf-field-icon_picker.php:515
 msgid "Cloud Upload Icon"
 msgstr "ક્લાઉડ અપલોડ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:512
+#: includes/fields/class-acf-field-icon_picker.php:514
 msgid "Cloud Saved Icon"
 msgstr "ક્લાઉડ સેવ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:500
+#: includes/fields/class-acf-field-icon_picker.php:502
 msgid "Camera (alt) Icon"
 msgstr "કેમેરા (વૈકલ્પિક) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:496
+#: includes/fields/class-acf-field-icon_picker.php:498
 msgid "Calculator Icon"
 msgstr "કેલ્ક્યુલેટર આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:495
+#: includes/fields/class-acf-field-icon_picker.php:497
 msgid "Button Icon"
 msgstr "બટન આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:493
+#: includes/fields/class-acf-field-icon_picker.php:495
 msgid "Businessperson Icon"
 msgstr "વ્યવસાયી વ્યક્તિનું ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:490
+#: includes/fields/class-acf-field-icon_picker.php:492
 msgid "Tracking Icon"
 msgstr "ટ્રેકિંગ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:488
+#: includes/fields/class-acf-field-icon_picker.php:490
 msgid "Replies Icon"
 msgstr "જવાબો આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:487
+#: includes/fields/class-acf-field-icon_picker.php:489
 msgid "PM Icon"
 msgstr "પીએમ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:485
+#: includes/fields/class-acf-field-icon_picker.php:487
 msgid "Friends Icon"
 msgstr "મિત્રો ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:483
+#: includes/fields/class-acf-field-icon_picker.php:485
 msgid "Community Icon"
 msgstr "સમુદાય આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:482
+#: includes/fields/class-acf-field-icon_picker.php:484
 msgid "BuddyPress Icon"
 msgstr "BuddyPress ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:481
+#: includes/fields/class-acf-field-icon_picker.php:483
 msgid "bbPress Icon"
 msgstr "bbPress ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:489
+#: includes/fields/class-acf-field-icon_picker.php:491
 msgid "Topics Icon"
 msgstr "વિષયોનું આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:522
+#: includes/fields/class-acf-field-icon_picker.php:524
 msgid "Repeat Icon"
 msgstr "પુનરાવર્તન ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:443
+#: includes/fields/class-acf-field-icon_picker.php:445
 msgid "Site (alt3) Icon"
 msgstr "સાઇટ (alt3) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:442
+#: includes/fields/class-acf-field-icon_picker.php:444
 msgid "Site (alt2) Icon"
 msgstr "સાઇટ (alt3) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:441
+#: includes/fields/class-acf-field-icon_picker.php:443
 msgid "Site (alt) Icon"
 msgstr "સાઇટ (alt) આઇકન"
 
@@ -1434,7 +1380,8 @@ msgstr "ફક્ત થોડા ક્લિક્સમાં વિકલ્
 #: includes/ajax/class-acf-ajax-upgrade.php:33
 #: includes/ajax/class-acf-ajax-upgrade.php:40
 #: includes/ajax/class-acf-ajax-user-setting.php:47
-#: src/AI/GEO/FieldSettings.php:82
+#: src/AI/GEO/FieldSettings.php:82 src/Settings_Page/Settings_Page.php:342
+#: src/Settings_Page/Settings_Page.php:386
 msgid "Sorry, you do not have permission to do that."
 msgstr "માફ કરશો, તમને તે કરવાની પરવાનગી નથી"
 
@@ -1460,11 +1407,11 @@ msgstr "ACF PRO લોગો"
 msgid "Free"
 msgstr "મફત"
 
-#: src/Site_Health/Site_Health.php:819
+#: src/Settings_Page/Settings_Page.php:660 src/Site_Health/Site_Health.php:819
 msgid "Standard"
 msgstr "સામાન્ય"
 
-#: includes/fields/class-acf-field-icon_picker.php:362
+#: includes/fields/class-acf-field-icon_picker.php:364
 msgid "Icon picker requires a value."
 msgstr "આઇકન પીકરને મૂલ્યની જરૂર છે."
 
@@ -1476,20 +1423,20 @@ msgstr "કાયમી ધોરણે કાઢી નાખો"
 msgid "Plugin Version"
 msgstr "પ્લગઇન સંસ્કરણ"
 
-#: includes/fields/class-acf-field-icon_picker.php:551
+#: includes/fields/class-acf-field-icon_picker.php:553
 msgid "Help Icon"
 msgstr "મદદ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:547
-#: includes/fields/class-acf-field-icon_picker.php:644
+#: includes/fields/class-acf-field-icon_picker.php:549
+#: includes/fields/class-acf-field-icon_picker.php:646
 msgid "Code Icon"
 msgstr "કોડ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:503
+#: includes/fields/class-acf-field-icon_picker.php:505
 msgid "Cart Icon"
 msgstr "કાર્ટ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:440
+#: includes/fields/class-acf-field-icon_picker.php:442
 msgid "Site Icon"
 msgstr "સાઇટ ચિહ્ન"
 
@@ -1497,505 +1444,505 @@ msgstr "સાઇટ ચિહ્ન"
 msgid "Media Library"
 msgstr "મીડિયા લાઇબ્રેરી"
 
-#: src/Site_Health/Site_Health.php:819
+#: src/Settings_Page/Settings_Page.php:655 src/Site_Health/Site_Health.php:819
 msgid "Light"
 msgstr "લાઇટ"
 
-#: includes/fields/class-acf-field-icon_picker.php:783
+#: includes/fields/class-acf-field-icon_picker.php:785
 msgid "The type of icon to save."
 msgstr "સાચવવા માટેના ચિહ્નનો પ્રકાર."
 
-#: includes/fields/class-acf-field-icon_picker.php:761
+#: includes/fields/class-acf-field-icon_picker.php:763
 msgid "Yes Icon"
 msgstr "હા આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:758
+#: includes/fields/class-acf-field-icon_picker.php:760
 msgid "WordPress Icon"
 msgstr "વર્ડપ્રેસ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:750
+#: includes/fields/class-acf-field-icon_picker.php:752
 msgid "Warning Icon"
 msgstr "ચેતવણી ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:749
+#: includes/fields/class-acf-field-icon_picker.php:751
 msgid "Visibility Icon"
 msgstr "દૃશ્યતા આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:745
+#: includes/fields/class-acf-field-icon_picker.php:747
 msgid "Vault Icon"
 msgstr "વૉલ્ટ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:744
+#: includes/fields/class-acf-field-icon_picker.php:746
 msgid "Upload Icon"
 msgstr "અપલોડ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:742
+#: includes/fields/class-acf-field-icon_picker.php:744
 msgid "Update Icon"
 msgstr "અપડેટ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:741
+#: includes/fields/class-acf-field-icon_picker.php:743
 msgid "Unlock Icon"
 msgstr "અનલૉક આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:739
+#: includes/fields/class-acf-field-icon_picker.php:741
 msgid "Universal Access Icon"
 msgstr "યુનિવર્સલ એક્સેસ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:738
+#: includes/fields/class-acf-field-icon_picker.php:740
 msgid "Undo Icon"
 msgstr "પૂર્વવત્ કરો આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:736
+#: includes/fields/class-acf-field-icon_picker.php:738
 msgid "Twitter Icon"
 msgstr "ટ્વિટર આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:734
+#: includes/fields/class-acf-field-icon_picker.php:736
 msgid "Trash Icon"
 msgstr "ટ્રેશ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:733
+#: includes/fields/class-acf-field-icon_picker.php:735
 msgid "Translation Icon"
 msgstr "અનુવાદ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:730
+#: includes/fields/class-acf-field-icon_picker.php:732
 msgid "Tickets Icon"
 msgstr "ટિકિટ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:704
+#: includes/fields/class-acf-field-icon_picker.php:706
 msgid "Smartphone Icon"
 msgstr "સ્માર્ટફોન આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:703
+#: includes/fields/class-acf-field-icon_picker.php:705
 msgid "Slides Icon"
 msgstr "સ્લાઇડ્સ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:700
+#: includes/fields/class-acf-field-icon_picker.php:702
 msgid "Shield Icon"
 msgstr "શિલ્ડ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:697
+#: includes/fields/class-acf-field-icon_picker.php:699
 msgid "Share Icon"
 msgstr "શેર આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:696
+#: includes/fields/class-acf-field-icon_picker.php:698
 msgid "Search Icon"
 msgstr "શોધ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:695
+#: includes/fields/class-acf-field-icon_picker.php:697
 msgid "Screen Options Icon"
 msgstr "સ્ક્રીન વિકલ્પો આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:694
+#: includes/fields/class-acf-field-icon_picker.php:696
 msgid "Schedule Icon"
 msgstr "શેડ્યૂલ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:689
+#: includes/fields/class-acf-field-icon_picker.php:691
 msgid "Redo Icon"
 msgstr "ફરીથી કરો આઇકન"
 
 #. translators: %s - field/param name
-#: includes/fields/class-acf-field-icon_picker.php:829
+#: includes/fields/class-acf-field-icon_picker.php:831
 msgid "%s requires a valid attachment ID when type is set to media_library."
 msgstr ""
 "જ્યારે પ્રકાર media_library પર સેટ કરેલ હોય ત્યારે %s ને માન્ય જોડાણ ID ની જરૂર પડે છે."
 
 #. translators: %s - field name
-#: includes/fields/class-acf-field-icon_picker.php:813
+#: includes/fields/class-acf-field-icon_picker.php:815
 msgid "%s is a required property of acf."
 msgstr "%s એ acf ની આવશ્યક મિલકત છે."
 
-#: includes/fields/class-acf-field-icon_picker.php:789
+#: includes/fields/class-acf-field-icon_picker.php:791
 msgid "The value of icon to save."
 msgstr "સાચવવા માટેના ચિહ્નનું મૂલ્ય."
 
-#: includes/fields/class-acf-field-icon_picker.php:687
+#: includes/fields/class-acf-field-icon_picker.php:689
 msgid "Randomize Icon"
 msgstr "રેન્ડમાઇઝ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:686
+#: includes/fields/class-acf-field-icon_picker.php:688
 msgid "Products Icon"
 msgstr "પ્રોડક્ટ્સ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:683
+#: includes/fields/class-acf-field-icon_picker.php:685
 msgid "Pressthis Icon"
 msgstr "આ ચિહ્ન દબાવો"
 
-#: includes/fields/class-acf-field-icon_picker.php:682
+#: includes/fields/class-acf-field-icon_picker.php:684
 msgid "Post Status Icon"
 msgstr "પોસ્ટ સ્ટેટસ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:681
+#: includes/fields/class-acf-field-icon_picker.php:683
 msgid "Portfolio Icon"
 msgstr "પોર્ટફોલિયો આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:677
+#: includes/fields/class-acf-field-icon_picker.php:679
 msgid "Plus Icon"
 msgstr "પ્લસ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:675
+#: includes/fields/class-acf-field-icon_picker.php:677
 msgid "Playlist Video Icon"
 msgstr "પ્લેલિસ્ટ વિડિઓ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:674
+#: includes/fields/class-acf-field-icon_picker.php:676
 msgid "Playlist Audio Icon"
 msgstr "પ્લેલિસ્ટ ઑડિઓ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:672
+#: includes/fields/class-acf-field-icon_picker.php:674
 msgid "Phone Icon"
 msgstr "ફોન આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:670
+#: includes/fields/class-acf-field-icon_picker.php:672
 msgid "Performance Icon"
 msgstr "પ્રદર્શન ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:668
+#: includes/fields/class-acf-field-icon_picker.php:670
 msgid "Paperclip Icon"
 msgstr "પેપરક્લિપ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:664
+#: includes/fields/class-acf-field-icon_picker.php:666
 msgid "No Icon"
 msgstr "કોઈ આઇકન નથી"
 
-#: includes/fields/class-acf-field-icon_picker.php:663
+#: includes/fields/class-acf-field-icon_picker.php:665
 msgid "Networking Icon"
 msgstr "નેટવર્કિંગ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:662
+#: includes/fields/class-acf-field-icon_picker.php:664
 msgid "Nametag Icon"
 msgstr "નેમટેગ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:661
+#: includes/fields/class-acf-field-icon_picker.php:663
 msgid "Move Icon"
 msgstr "મૂવ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:625
+#: includes/fields/class-acf-field-icon_picker.php:627
 msgid "Index Card Icon"
 msgstr "ઇન્ડેક્સ કાર્ડ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:614
+#: includes/fields/class-acf-field-icon_picker.php:616
 msgid "ID Icon"
 msgstr "ID આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:611
+#: includes/fields/class-acf-field-icon_picker.php:613
 msgid "Hidden Icon"
 msgstr "છુપાયેલ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:610
+#: includes/fields/class-acf-field-icon_picker.php:612
 msgid "Heart Icon"
 msgstr "હાર્ટ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:608
+#: includes/fields/class-acf-field-icon_picker.php:610
 msgid "Hammer Icon"
 msgstr "હેમર આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:486
-#: includes/fields/class-acf-field-icon_picker.php:607
+#: includes/fields/class-acf-field-icon_picker.php:488
+#: includes/fields/class-acf-field-icon_picker.php:609
 msgid "Groups Icon"
 msgstr "જૂથો આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:606
+#: includes/fields/class-acf-field-icon_picker.php:608
 msgid "Grid View Icon"
 msgstr "ગ્રીડ વ્યૂ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:601
+#: includes/fields/class-acf-field-icon_picker.php:603
 msgid "Forms Icon"
 msgstr "ફોર્મ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:591
+#: includes/fields/class-acf-field-icon_picker.php:593
 msgid "Flag Icon"
 msgstr "ધ્વજ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:590
-#: includes/fields/class-acf-field-icon_picker.php:617
+#: includes/fields/class-acf-field-icon_picker.php:592
+#: includes/fields/class-acf-field-icon_picker.php:619
 msgid "Filter Icon"
 msgstr "ફિલ્ટર આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:589
+#: includes/fields/class-acf-field-icon_picker.php:591
 msgid "Feedback Icon"
 msgstr "પ્રતિસાદ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:588
+#: includes/fields/class-acf-field-icon_picker.php:590
 msgid "Facebook (alt) Icon"
 msgstr "ફેસબુક (alt) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:587
+#: includes/fields/class-acf-field-icon_picker.php:589
 msgid "Facebook Icon"
 msgstr "ફેસબુક ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:586
+#: includes/fields/class-acf-field-icon_picker.php:588
 msgid "External Icon"
 msgstr "બાહ્ય ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:577
+#: includes/fields/class-acf-field-icon_picker.php:579
 msgid "Email (alt) Icon"
 msgstr "ઇમેઇલ (alt) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:554
+#: includes/fields/class-acf-field-icon_picker.php:556
 msgid "Italic Icon"
 msgstr "ઇટાલિક આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:553
+#: includes/fields/class-acf-field-icon_picker.php:555
 msgid "Insert More Icon"
 msgstr "વધુ આઇકન દાખલ કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:552
+#: includes/fields/class-acf-field-icon_picker.php:554
 msgid "Indent Icon"
 msgstr "ઇન્ડેન્ટ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:550
+#: includes/fields/class-acf-field-icon_picker.php:552
 msgid "Expand Icon"
 msgstr "આઇકન વિસ્તૃત કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:548
+#: includes/fields/class-acf-field-icon_picker.php:550
 msgid "Contract Icon"
 msgstr "કરાર ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:546
+#: includes/fields/class-acf-field-icon_picker.php:548
 msgid "Break Icon"
 msgstr "બ્રેક આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:545
+#: includes/fields/class-acf-field-icon_picker.php:547
 msgid "Bold Icon"
 msgstr "બોલ્ડ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:539
+#: includes/fields/class-acf-field-icon_picker.php:541
 msgid "Edit Icon"
 msgstr "ચિહ્ન સંપાદિત કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:537
+#: includes/fields/class-acf-field-icon_picker.php:539
 msgid "Download Icon"
 msgstr "ડાઉનલોડ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:536
+#: includes/fields/class-acf-field-icon_picker.php:538
 msgid "Dismiss Icon"
 msgstr "કાઢી નાખો આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:535
+#: includes/fields/class-acf-field-icon_picker.php:537
 msgid "Desktop Icon"
 msgstr "ડેસ્કટૉપ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:528
+#: includes/fields/class-acf-field-icon_picker.php:530
 msgid "Dashboard Icon"
 msgstr "ડેશબોર્ડ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:511
+#: includes/fields/class-acf-field-icon_picker.php:513
 msgid "Cloud Icon"
 msgstr "ક્લાઉડ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:510
+#: includes/fields/class-acf-field-icon_picker.php:512
 msgid "Clock Icon"
 msgstr "ઘડિયાળનું ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:471
+#: includes/fields/class-acf-field-icon_picker.php:473
 msgid "Art Icon"
 msgstr "કલા ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:468
+#: includes/fields/class-acf-field-icon_picker.php:470
 msgid "Arrow Up Icon"
 msgstr "એરો અપ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:465
+#: includes/fields/class-acf-field-icon_picker.php:467
 msgid "Arrow Right Icon"
 msgstr "એરો રાઇટ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:462
+#: includes/fields/class-acf-field-icon_picker.php:464
 msgid "Arrow Left Icon"
 msgstr "તીર ડાબું ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:459
+#: includes/fields/class-acf-field-icon_picker.php:461
 msgid "Arrow Down Icon"
 msgstr "એરો ડાઉન આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:458
-#: includes/fields/class-acf-field-icon_picker.php:642
+#: includes/fields/class-acf-field-icon_picker.php:460
+#: includes/fields/class-acf-field-icon_picker.php:644
 msgid "Archive Icon"
 msgstr "આર્કાઇવ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:457
+#: includes/fields/class-acf-field-icon_picker.php:459
 msgid "Analytics Icon"
 msgstr "Analytics આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:454
-#: includes/fields/class-acf-field-icon_picker.php:544
+#: includes/fields/class-acf-field-icon_picker.php:456
+#: includes/fields/class-acf-field-icon_picker.php:546
 msgid "Align Right Icon"
 msgstr "જમણું ચિહ્ન સંરેખિત કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:451
+#: includes/fields/class-acf-field-icon_picker.php:453
 msgid "Align None Icon"
 msgstr "કોઈ નહીં ચિહ્ન સંરેખિત કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:450
-#: includes/fields/class-acf-field-icon_picker.php:543
+#: includes/fields/class-acf-field-icon_picker.php:452
+#: includes/fields/class-acf-field-icon_picker.php:545
 msgid "Align Left Icon"
 msgstr "ડાબું ચિહ્ન સંરેખિત કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:448
-#: includes/fields/class-acf-field-icon_picker.php:542
+#: includes/fields/class-acf-field-icon_picker.php:450
+#: includes/fields/class-acf-field-icon_picker.php:544
 msgid "Align Center Icon"
 msgstr "કેન્દ્ર આયકન સંરેખિત કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:447
+#: includes/fields/class-acf-field-icon_picker.php:449
 msgid "Album Icon"
 msgstr "આલ્બમ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:445
+#: includes/fields/class-acf-field-icon_picker.php:447
 msgid "Users Icon"
 msgstr "વપરાશકર્તાઓ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:444
+#: includes/fields/class-acf-field-icon_picker.php:446
 msgid "Tools Icon"
 msgstr "ટૂલ્સ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:439
+#: includes/fields/class-acf-field-icon_picker.php:441
 msgid "Settings Icon"
 msgstr "સેટિંગ્સ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:659
+#: includes/fields/class-acf-field-icon_picker.php:661
 msgid "Money Icon"
 msgstr "મની આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:658
+#: includes/fields/class-acf-field-icon_picker.php:660
 msgid "Minus Icon"
 msgstr "માઈનસ આઈકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:657
+#: includes/fields/class-acf-field-icon_picker.php:659
 msgid "Migrate Icon"
 msgstr "સ્થાનાંતરિત આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:656
+#: includes/fields/class-acf-field-icon_picker.php:658
 msgid "Microphone Icon"
 msgstr "માઇક્રોફોન આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:651
+#: includes/fields/class-acf-field-icon_picker.php:653
 msgid "Megaphone Icon"
 msgstr "મેગાફોન આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:641
+#: includes/fields/class-acf-field-icon_picker.php:643
 msgid "Marker Icon"
 msgstr "માર્કર આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:640
+#: includes/fields/class-acf-field-icon_picker.php:642
 msgid "Lock Icon"
 msgstr "લૉક આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:638
+#: includes/fields/class-acf-field-icon_picker.php:640
 msgid "Location Icon"
 msgstr "સ્થાન આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:637
+#: includes/fields/class-acf-field-icon_picker.php:639
 msgid "List View Icon"
 msgstr "સૂચિ દૃશ્ય આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:635
+#: includes/fields/class-acf-field-icon_picker.php:637
 msgid "Lightbulb Icon"
 msgstr "લાઇટબલ્બ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:634
+#: includes/fields/class-acf-field-icon_picker.php:636
 msgid "Left Right Icon"
 msgstr "ડાબું જમણું આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:633
+#: includes/fields/class-acf-field-icon_picker.php:635
 msgid "Layout Icon"
 msgstr "લેઆઉટ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:632
+#: includes/fields/class-acf-field-icon_picker.php:634
 msgid "Laptop Icon"
 msgstr "લેપટોપ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:626
+#: includes/fields/class-acf-field-icon_picker.php:628
 msgid "Info Icon"
 msgstr "માહિતી ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:576
+#: includes/fields/class-acf-field-icon_picker.php:578
 msgid "Email Icon"
 msgstr "ઈમેલ આઈકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:509
+#: includes/fields/class-acf-field-icon_picker.php:511
 msgid "Clipboard Icon"
 msgstr "ક્લિપબોર્ડ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:508
+#: includes/fields/class-acf-field-icon_picker.php:510
 msgid "Chart Pie Icon"
 msgstr "ચાર્ટ પાઇ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:507
+#: includes/fields/class-acf-field-icon_picker.php:509
 msgid "Chart Line Icon"
 msgstr "ચાર્ટ લાઇન આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:506
+#: includes/fields/class-acf-field-icon_picker.php:508
 msgid "Chart Bar Icon"
 msgstr "ચાર્ટ બાર આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:505
+#: includes/fields/class-acf-field-icon_picker.php:507
 msgid "Chart Area Icon"
 msgstr "ચાર્ટ વિસ્તાર આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:504
+#: includes/fields/class-acf-field-icon_picker.php:506
 msgid "Category Icon"
 msgstr "કેટેગરી આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:502
+#: includes/fields/class-acf-field-icon_picker.php:504
 msgid "Carrot Icon"
 msgstr "ગાજર ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:499
+#: includes/fields/class-acf-field-icon_picker.php:501
 msgid "Camera Icon"
 msgstr "કૅમેરા આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:498
+#: includes/fields/class-acf-field-icon_picker.php:500
 msgid "Calendar (alt) Icon"
 msgstr "કેલેન્ડર (alt) આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:497
+#: includes/fields/class-acf-field-icon_picker.php:499
 msgid "Calendar Icon"
 msgstr "કૅલેન્ડર આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:494
+#: includes/fields/class-acf-field-icon_picker.php:496
 msgid "Businesswoman Icon"
 msgstr "બિઝનેસવુમન આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:491
+#: includes/fields/class-acf-field-icon_picker.php:493
 msgid "Building Icon"
 msgstr "બિલ્ડીંગ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:478
+#: includes/fields/class-acf-field-icon_picker.php:480
 msgid "Book Icon"
 msgstr "બુક આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:473
+#: includes/fields/class-acf-field-icon_picker.php:475
 msgid "Backup Icon"
 msgstr "બેકઅપ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:472
+#: includes/fields/class-acf-field-icon_picker.php:474
 msgid "Awards Icon"
 msgstr "એવોર્ડ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:320
+#: includes/fields/class-acf-field-icon_picker.php:322
 msgid "No results found for that search term"
 msgstr "તે શોધ શબ્દ માટે કોઈ પરિણામો મળ્યાં નથી."
 
-#: includes/fields/class-acf-field-icon_picker.php:301
+#: includes/fields/class-acf-field-icon_picker.php:303
 msgid "String"
 msgstr "શબ્દમાળા"
 
 #. translators: %s - link to documentation
-#: includes/fields/class-acf-field-icon_picker.php:289
+#: includes/fields/class-acf-field-icon_picker.php:291
 msgid "Specify the return format for the icon. %s"
 msgstr "આઇકન માટે રીટર્ન ફોર્મેટ સ્પષ્ટ કરો. %s"
 
-#: includes/fields/class-acf-field-icon_picker.php:274
+#: includes/fields/class-acf-field-icon_picker.php:276
 msgid "Select where content editors can choose the icon from."
 msgstr "કન્ટેન્ટ એડિટર ક્યાંથી આઇકન પસંદ કરી શકે તે પસંદ કરો."
 
-#: includes/fields/class-acf-field-icon_picker.php:246
+#: includes/fields/class-acf-field-icon_picker.php:248
 msgid "The URL to the icon you'd like to use, or svg as Data URI"
 msgstr "તમે જે આઇકનનો ઉપયોગ કરવા માંગો છો તેનું URL, અથવા ડેટા URI તરીકે svg"
 
-#: includes/fields/class-acf-field-icon_picker.php:229
+#: includes/fields/class-acf-field-icon_picker.php:231
 msgid "Browse Media Library"
 msgstr "મીડિયા લાઇબ્રેરી બ્રાઉઝ કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:220
+#: includes/fields/class-acf-field-icon_picker.php:222
 msgid "The currently selected image preview"
 msgstr "હાલમાં પસંદ કરેલ છબી પૂર્વાવલોકન"
 
@@ -2091,109 +2038,109 @@ msgstr "પિતૃ થીમ"
 msgid "Active Theme"
 msgstr "સક્રિય થીમ"
 
-#: includes/fields/class-acf-field-icon_picker.php:729
+#: includes/fields/class-acf-field-icon_picker.php:731
 msgid "Thumbs Up Icon"
 msgstr "થમ્બ્સ અપ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:728
+#: includes/fields/class-acf-field-icon_picker.php:730
 msgid "Thumbs Down Icon"
 msgstr "થમ્બ્સ ડાઉન આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:649
-#: includes/fields/class-acf-field-icon_picker.php:726
+#: includes/fields/class-acf-field-icon_picker.php:651
+#: includes/fields/class-acf-field-icon_picker.php:728
 msgid "Text Icon"
 msgstr "ટેક્સ્ટ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:725
+#: includes/fields/class-acf-field-icon_picker.php:727
 msgid "Testimonial Icon"
 msgstr "પ્રશંસાપત્ર ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:724
+#: includes/fields/class-acf-field-icon_picker.php:726
 msgid "Tagcloud Icon"
 msgstr "ટેગક્લાઉડ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:723
+#: includes/fields/class-acf-field-icon_picker.php:725
 msgid "Tag Icon"
 msgstr "ટૅગ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:722
+#: includes/fields/class-acf-field-icon_picker.php:724
 msgid "Tablet Icon"
 msgstr "ટેબ્લેટ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:713
+#: includes/fields/class-acf-field-icon_picker.php:715
 msgid "Store Icon"
 msgstr "સ્ટોર આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:712
+#: includes/fields/class-acf-field-icon_picker.php:714
 msgid "Sticky Icon"
 msgstr "સ્ટીકી આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:711
+#: includes/fields/class-acf-field-icon_picker.php:713
 msgid "Star Half Icon"
 msgstr "સ્ટાર હાફ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:562
+#: includes/fields/class-acf-field-icon_picker.php:564
 msgid "Paste Text Icon"
 msgstr "Paste Text Icon"
 
-#: includes/fields/class-acf-field-icon_picker.php:561
+#: includes/fields/class-acf-field-icon_picker.php:563
 msgid "Paragraph Icon"
 msgstr "ફકરો આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:560
+#: includes/fields/class-acf-field-icon_picker.php:562
 msgid "Outdent Icon"
 msgstr "આઉટડેન્ટ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:556
+#: includes/fields/class-acf-field-icon_picker.php:558
 msgid "Kitchen Sink Icon"
 msgstr "કિચન સિંક આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:555
+#: includes/fields/class-acf-field-icon_picker.php:557
 msgid "Justify Icon"
 msgstr "જસ્ટિફાઇ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:438
+#: includes/fields/class-acf-field-icon_picker.php:440
 msgid "Post Icon"
 msgstr "પોસ્ટ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:437
+#: includes/fields/class-acf-field-icon_picker.php:439
 msgid "Plugins Icon"
 msgstr "પ્લગઇન્સ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:436
+#: includes/fields/class-acf-field-icon_picker.php:438
 msgid "Page Icon"
 msgstr "પૃષ્ઠ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:435
+#: includes/fields/class-acf-field-icon_picker.php:437
 msgid "Network Icon"
 msgstr "નેટવર્ક આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:434
+#: includes/fields/class-acf-field-icon_picker.php:436
 msgid "Multisite Icon"
 msgstr "મલ્ટિસાઇટ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:433
+#: includes/fields/class-acf-field-icon_picker.php:435
 msgid "Media Icon"
 msgstr "મીડિયા આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:432
+#: includes/fields/class-acf-field-icon_picker.php:434
 msgid "Links Icon"
 msgstr "લિંક્સ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:431
+#: includes/fields/class-acf-field-icon_picker.php:433
 msgid "Home Icon"
 msgstr "હોમ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:429
+#: includes/fields/class-acf-field-icon_picker.php:431
 msgid "Customizer Icon"
 msgstr "કસ્ટમાઇઝર આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:428
-#: includes/fields/class-acf-field-icon_picker.php:752
+#: includes/fields/class-acf-field-icon_picker.php:430
+#: includes/fields/class-acf-field-icon_picker.php:754
 msgid "Comments Icon"
 msgstr "ટિપ્પણીઓ આયકન"
 
-#: src/Site_Health/Site_Health.php:818
+#: src/Settings_Page/Settings_Page.php:651 src/Site_Health/Site_Health.php:818
 msgid "REST API Format"
 msgstr "REST API ફોર્મેટ"
 
@@ -2317,24 +2264,24 @@ msgstr "પોસ્ટ બરાબર છે"
 msgid "Relationships do not contain"
 msgstr "સંબંધોમાં સમાવિષ્ટ નથી"
 
-#: includes/fields/class-acf-field-icon_picker.php:564
-#: includes/fields/class-acf-field-icon_picker.php:598
+#: includes/fields/class-acf-field-icon_picker.php:566
+#: includes/fields/class-acf-field-icon_picker.php:600
 msgid "Quote Icon"
 msgstr "અવતરણ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:426
+#: includes/fields/class-acf-field-icon_picker.php:428
 msgid "Appearance Icon"
 msgstr "રોકાણ સિમ્બલ"
 
-#: includes/fields/class-acf-field-icon_picker.php:430
+#: includes/fields/class-acf-field-icon_picker.php:432
 msgid "Generic Icon"
 msgstr "મૌલિક ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:357
+#: includes/fields/class-acf-field-icon_picker.php:359
 msgid "Icon picker requires an icon type."
 msgstr "આઇકન પિકર માટે એક આઇકન પ્રકારની જરૂર છે."
 
-#: includes/fields/class-acf-field-icon_picker.php:321
+#: includes/fields/class-acf-field-icon_picker.php:323
 msgid ""
 "The available icons matching your search query have been updated in the icon "
 "picker below."
@@ -2342,7 +2289,7 @@ msgstr ""
 "તમે તમારી શોધ પ્રશ્નના અનુકૂળ ઉપલબ્ધ આઇકોન્સની જાણકારી નીચેની આઇકન પિકરમાં અપડેટ "
 "કરવામાં આવી છે."
 
-#: includes/fields/class-acf-field-icon_picker.php:302
+#: includes/fields/class-acf-field-icon_picker.php:304
 msgid "Array"
 msgstr "એરેગ"
 
@@ -2386,65 +2333,65 @@ msgstr "આ પૃષ્ઠ પરના ACF બ્લોકને તમને 
 msgid "Blocks Per ACF Block Version"
 msgstr "ACF બ્લોક વર્ઝન દીઠ બ્લોક્સ"
 
-#: includes/fields/class-acf-field-icon_picker.php:710
+#: includes/fields/class-acf-field-icon_picker.php:712
 msgid "Star Filled Icon"
 msgstr "સ્ટાર ભરેલ ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:709
+#: includes/fields/class-acf-field-icon_picker.php:711
 msgid "Star Empty Icon"
 msgstr "સ્ટાર ખાલી ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:707
+#: includes/fields/class-acf-field-icon_picker.php:709
 msgid "Sos Icon"
 msgstr "Sos ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:706
+#: includes/fields/class-acf-field-icon_picker.php:708
 msgid "Sort Icon"
 msgstr "સૉર્ટ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:705
+#: includes/fields/class-acf-field-icon_picker.php:707
 msgid "Smiley Icon"
 msgstr "સ્માઇલી આઇકોન"
 
-#: includes/fields/class-acf-field-icon_picker.php:574
-#: includes/fields/class-acf-field-icon_picker.php:600
-#: includes/fields/class-acf-field-icon_picker.php:650
+#: includes/fields/class-acf-field-icon_picker.php:576
+#: includes/fields/class-acf-field-icon_picker.php:602
+#: includes/fields/class-acf-field-icon_picker.php:652
 msgid "Video Icon"
 msgstr "વિડિઓ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:573
+#: includes/fields/class-acf-field-icon_picker.php:575
 msgid "Unlink Icon"
 msgstr "અનલિંક આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:572
+#: includes/fields/class-acf-field-icon_picker.php:574
 msgid "Underline Icon"
 msgstr "રેખાંકિત ચિહ્ન"
 
-#: includes/fields/class-acf-field-icon_picker.php:570
+#: includes/fields/class-acf-field-icon_picker.php:572
 msgid "Text Color Icon"
 msgstr "ટેક્સ્ટ કલર આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:569
+#: includes/fields/class-acf-field-icon_picker.php:571
 msgid "Table Icon"
 msgstr "કોષ્ટક આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:568
+#: includes/fields/class-acf-field-icon_picker.php:570
 msgid "Strikethrough Icon"
 msgstr "સ્ટ્રાઇકથ્રુ આઇકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:567
+#: includes/fields/class-acf-field-icon_picker.php:569
 msgid "Spellcheck Icon"
 msgstr "જોડણી તપાસ આયકન"
 
-#: includes/fields/class-acf-field-icon_picker.php:565
+#: includes/fields/class-acf-field-icon_picker.php:567
 msgid "Remove Formatting Icon"
 msgstr "ફોર્મેટિંગ આયકન દૂર કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:563
+#: includes/fields/class-acf-field-icon_picker.php:565
 msgid "Paste Word Icon"
 msgstr "વર્ડ આઇકન પેસ્ટ કરો"
 
-#: includes/fields/class-acf-field-icon_picker.php:427
+#: includes/fields/class-acf-field-icon_picker.php:429
 msgid "Collapse Icon"
 msgstr "સંકુચિત કરો આઇકન"
 
@@ -2603,7 +2550,7 @@ msgstr ""
 msgid "%1$s (%2$s) - rendered via %3$s"
 msgstr "%1$s (%2$s) - %3$s દ્વારા પ્રસ્તુત"
 
-#: includes/admin/views/global/navigation.php:239
+#: includes/admin/views/global/navigation.php:243
 msgid "Renew ACF PRO License"
 msgstr "ACF PRO લાઇસન્સ રિન્યૂ કરો"
 
@@ -2646,15 +2593,15 @@ msgstr "શીર્ષકના પ્લેસહોલ્ડર તરીક�
 msgid "Title Placeholder"
 msgstr "શીર્ષક પ્લેસહોલ્ડર"
 
-#: includes/admin/admin.php:394
+#: includes/admin/admin.php:401
 msgid "Support"
 msgstr "સપોર્ટ"
 
-#: includes/admin/admin.php:396
+#: includes/admin/admin.php:403
 msgid "Feedback"
 msgstr "પ્રતિસાદ"
 
-#: includes/admin/views/global/navigation.php:107
+#: includes/admin/views/global/navigation.php:110
 msgid "4 Months Free"
 msgstr "4 મહિના મફત"
 
@@ -2699,13 +2646,13 @@ msgstr "ક્ષેત્રો ઉમેરો"
 msgid "This Field"
 msgstr "આ ક્ષેત્ર"
 
-#: includes/admin/admin.php:398
+#: includes/admin/admin.php:405
 msgid "ACF PRO"
 msgstr "એસીએફ પ્રો"
 
 #. translators: This text is prepended by a link to ACF's website, and appended
 #. by a link to WP Engine's website.
-#: includes/admin/admin.php:369
+#: includes/admin/admin.php:376
 msgid "is developed and maintained by"
 msgstr "દ્વારા વિકસિત અને જાળવણી કરવામાં આવે છે"
 
@@ -2794,7 +2741,7 @@ msgstr "કિંમત અને અપગ્રેડ જુઓ"
 
 #: includes/admin/views/acf-field-group/pro-features.php:13
 #: includes/admin/views/options-page-preview.php:39
-#: includes/fields/class-acf-field-icon_picker.php:284
+#: includes/fields/class-acf-field-icon_picker.php:286
 msgid "Learn More"
 msgstr "વધુ શીખો"
 
@@ -2810,7 +2757,7 @@ msgstr "ટર્મ ક્ષમતા સોંપો"
 msgid "Delete Terms Capability"
 msgstr "ટર્મ ક્ષમતા કાઢી નાખો"
 
-#: includes/admin/views/global/navigation.php:251
+#: includes/admin/views/global/navigation.php:255
 msgid "WP Engine logo"
 msgstr "WP એન્જિન લોગો"
 
@@ -3256,7 +3203,7 @@ msgstr ""
 "મૂળ WordPress oEmbed કાર્યક્ષમતાનો ઉપયોગ કરીને વિડિઓઝ, છબીઓ, ટ્વીટ્સ, ઑડિઓ અને અન્ય "
 "સામગ્રીને એમ્બેડ કરવા માટે એક ઇન્ટરેક્ટિવ ઘટક."
 
-#: includes/admin/views/global/navigation.php:202
+#: includes/admin/views/global/navigation.php:206
 msgid "More"
 msgstr "વધુ"
 
@@ -3319,8 +3266,8 @@ msgctxt "noun"
 msgid "Clone"
 msgstr "ક્લોન"
 
-#: includes/admin/views/global/navigation.php:96 includes/fields.php:341
-#: src/Site_Health/Site_Health.php:406
+#: includes/admin/views/global/navigation.php:99 includes/fields.php:341
+#: src/Settings_Page/Settings_Page.php:525 src/Site_Health/Site_Health.php:406
 msgid "PRO"
 msgstr "પ્રો"
 
@@ -3449,7 +3396,7 @@ msgid "Movie"
 msgstr "ફિલ્મ"
 
 #: includes/admin/views/acf-post-type/advanced-settings.php:842
-#: includes/fields/class-acf-field-icon_picker.php:652
+#: includes/fields/class-acf-field-icon_picker.php:654
 msgid "Menu Icon"
 msgstr "મેનુ આયકન"
 
@@ -4153,6 +4100,7 @@ msgstr "નિકાસ કરો"
 #: includes/admin/tools/class-acf-admin-tool-import.php:90
 #: includes/admin/views/acf-taxonomy/basic-settings.php:91
 #: includes/post-types/class-acf-post-type.php:100
+#: src/Settings_Page/Settings_Page.php:513
 msgid "Post Types"
 msgstr "પોસ્ટ પ્રકારો"
 
@@ -4922,6 +4870,21 @@ msgstr ""
 msgid "Import from Custom Post Type UI"
 msgstr "કસ્ટમ પોસ્ટ પ્રકાર UI માંથી આયાત કરો"
 
+#: includes/admin/tools/class-acf-admin-tool-export.php:363
+msgid ""
+"The following code can be used to register a local version of the selected "
+"items. Storing field groups, post types, or taxonomies locally can provide "
+"many benefits such as faster load times, version control & dynamic fields/"
+"settings. Simply copy and paste the following code to your theme's "
+"functions.php file or include it within an external file, then deactivate or "
+"delete the items from the ACF admin."
+msgstr ""
+"નીચેના કોડનો ઉપયોગ પસંદ કરેલી વસ્તુઓના સ્થાનિક સંસ્કરણની નોંધણી કરવા માટે થઈ શકે છે. "
+"સ્થાનિક રીતે ફીલ્ડ જૂથો, પોસ્ટ પ્રકારો અથવા વર્ગીકરણને સંગ્રહિત કરવાથી ઝડપી લોડ ટાઈમ, "
+"વર્ઝન કંટ્રોલ અને ડાયનેમિક ફીલ્ડ્સ/સેટિંગ્સ જેવા ઘણા ફાયદા મળી શકે છે. ફક્ત નીચેના કોડને "
+"તમારી થીમની functions.php ફાઇલમાં કોપી અને પેસ્ટ કરો અથવા તેને બાહ્ય ફાઇલમાં સમાવિષ્ટ "
+"કરો, પછી ACF એડમિન તરફથી આઇટમ્સને નિષ્ક્રિય કરો અથવા કાઢી નાખો."
+
 #: includes/admin/tools/class-acf-admin-tool-export.php:362
 msgid "Export - Generate PHP"
 msgstr "નિકાસ - PHP જનરેટ કરો"
@@ -4965,21 +4928,6 @@ msgstr[1] "%s પોસ્ટ પ્રકારો સક્રિય થયા
 #: includes/admin/post-types/admin-taxonomy.php:161
 msgid "Advanced Settings"
 msgstr "સંવર્ધિત વિકલ્પો"
-
-#: includes/admin/tools/class-acf-admin-tool-export.php:363
-msgid ""
-"The following code can be used to register a local version of the selected "
-"items. Storing field groups, post types, or taxonomies locally can provide "
-"many benefits such as faster load times, version control & dynamic fields/"
-"settings. Simply copy and paste the following code to your theme's "
-"functions.php file or include it within an external file, then deactivate or "
-"delete the items from the ACF admin."
-msgstr ""
-"નીચેના કોડનો ઉપયોગ પસંદ કરેલી વસ્તુઓના સ્થાનિક સંસ્કરણની નોંધણી કરવા માટે થઈ શકે છે. "
-"સ્થાનિક રીતે ફીલ્ડ જૂથો, પોસ્ટ પ્રકારો અથવા વર્ગીકરણને સંગ્રહિત કરવાથી ઝડપી લોડ ટાઈમ, "
-"વર્ઝન કંટ્રોલ અને ડાયનેમિક ફીલ્ડ્સ/સેટિંગ્સ જેવા ઘણા ફાયદા મળી શકે છે. ફક્ત નીચેના કોડને "
-"તમારી થીમની functions.php ફાઇલમાં કોપી અને પેસ્ટ કરો અથવા તેને બાહ્ય ફાઇલમાં સમાવિષ્ટ "
-"કરો, પછી ACF એડમિન તરફથી આઇટમ્સને નિષ્ક્રિય કરો અથવા કાઢી નાખો."
 
 #: includes/admin/post-types/admin-post-type.php:158
 #: includes/admin/post-types/admin-taxonomy.php:160
@@ -5143,7 +5091,7 @@ msgid "Field groups linked successfully."
 msgstr "ક્ષેત્ર જૂથો સફળતાપૂર્વક લિંક થયા."
 
 #. translators: %s - URL to ACF tools page.
-#: includes/admin/admin.php:208
+#: includes/admin/admin.php:215
 msgid ""
 "Import Post Types and Taxonomies registered with Custom Post Type UI and "
 "manage them with ACF. <a href=\"%s\">Get Started</a>."
@@ -5157,7 +5105,7 @@ msgstr ""
 msgid "Permissions"
 msgstr "પરવાનગીઓ"
 
-#: includes/admin/admin.php:56 includes/admin/admin.php:398
+#: includes/admin/admin.php:56 includes/admin/admin.php:405
 #: src/Site_Health/Site_Health.php:368
 msgid "ACF"
 msgstr "એસીએફ"
@@ -5286,7 +5234,7 @@ msgid "[ACF shortcode value disabled for preview]"
 msgstr "[એસીએફ શોર્ટકોડ મૂલ્ય પૂર્વાવલોકન માટે અક્ષમ કર્યું]"
 
 #: includes/admin/admin-internal-post-type.php:291
-#: includes/admin/post-types/admin-field-group.php:573
+#: includes/admin/post-types/admin-field-group.php:575
 msgid "Close Modal"
 msgstr "મોડલ બંધ કરો"
 
@@ -5310,7 +5258,7 @@ msgstr "શીર્ષક ઉમેરો"
 msgid "Save Changes"
 msgstr "ફેરફારો સેવ કરો"
 
-#: includes/admin/views/global/navigation.php:266
+#: includes/admin/views/global/navigation.php:270
 msgid "Updates"
 msgstr "સુધારાઓ"
 
@@ -5342,8 +5290,8 @@ msgstr "કસ્ટમ મૂલ્યોને મંજૂરી આપો"
 msgid "Checkbox custom values cannot be empty. Uncheck any empty values."
 msgstr "ચેકબોક્સ કસ્ટમ મૂલ્યો ખાલી હોઈ શકતા નથી. કોઈપણ ખાલી મૂલ્યોને અનચેક કરો."
 
-#: includes/admin/views/global/navigation.php:190
 #: includes/admin/views/global/navigation.php:194
+#: includes/admin/views/global/navigation.php:198
 msgid "Advanced Custom Fields logo"
 msgstr "એડવાન્સ્ડ કસ્ટમ ફીલ્ડ્સ લોગો"
 
@@ -5378,8 +5326,8 @@ msgstr "કસ્ટમ મૂલ્યો સાચવો"
 
 #: includes/admin/admin-options-pages-preview.php:37
 #: includes/admin/views/acf-field-group/pro-features.php:68
-#: includes/admin/views/global/navigation.php:96
-#: includes/admin/views/global/navigation.php:268
+#: includes/admin/views/global/navigation.php:99
+#: includes/admin/views/global/navigation.php:272
 msgid "Options Pages"
 msgstr "વિકલ્પો પૃષ્ઠો"
 
@@ -5399,7 +5347,7 @@ msgstr "લવચીક સામગ્રી ક્ષેત્ર"
 msgid "Repeater Field"
 msgstr "પુનરાવર્તક સૂચિ"
 
-#: includes/admin/views/global/navigation.php:228
+#: includes/admin/views/global/navigation.php:232
 msgid "Unlock Extra Features with ACF PRO"
 msgstr "ACF PRO સાથે વધારાની સુવિધાઓ અનલૉક કરો"
 
@@ -5487,7 +5435,7 @@ msgstr "સક્રિય કરો"
 msgid "Deactivate"
 msgstr "નિષ્ક્રિય"
 
-#: acf.php:581 includes/admin/admin-internal-post-type-list.php:264
+#: acf.php:586 includes/admin/admin-internal-post-type-list.php:264
 #: includes/admin/post-types/admin-field-group.php:304
 #: includes/admin/post-types/admin-post-type.php:283
 #: includes/admin/post-types/admin-taxonomy.php:285
@@ -5522,11 +5470,11 @@ msgid "Move field group to trash?"
 msgstr "ફીલ્ડ ગ્રુપને ટ્રેશમાં ખસેડીએ?"
 
 #. Author of the plugin
-#: acf.php includes/admin/views/global/navigation.php:250
+#: acf.php includes/admin/views/global/navigation.php:254
 msgid "WP Engine"
 msgstr "WP એન્જિન"
 
-#: acf.php:637
+#: acf.php:642
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields."
@@ -5534,7 +5482,7 @@ msgstr ""
 "અદ્યતન કસ્ટમ ફીલ્ડ્સ અને એડવાન્સ કસ્ટમ ફીલ્ડ્સ PRO એક જ સમયે સક્રિય ન હોવા જોઈએ. અમે "
 "એડવાન્સ્ડ કસ્ટમ ફીલ્ડ્સને આપમેળે નિષ્ક્રિય કરી દીધા છે."
 
-#: acf.php:639
+#: acf.php:644
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields PRO."
@@ -5580,7 +5528,9 @@ msgstr[1] "%1$s નીચેના પોસ્ટ પ્રકારોમા�
 msgid "%1$s must have a valid post ID."
 msgstr "%1$s પાસે માન્ય પોસ્ટ ID હોવો આવશ્યક છે."
 
+#. translators: %s: field label
 #: includes/fields/class-acf-field-file.php:460
+#: includes/fields/class-acf-field-image.php:472
 msgid "%s requires a valid attachment ID."
 msgstr "%s ને માન્ય જોડાણ ID ની જરૂર છે."
 
@@ -5665,19 +5615,19 @@ msgstr "સેવ પ્રતીક્ષામાં છે"
 msgid "Last updated: %s"
 msgstr "છેલ્લી અપડેટ: %s"
 
-#: includes/admin/admin.php:183
+#: includes/admin/admin.php:190
 msgid "Visit website"
 msgstr "વેબસાઇટની મુલાકાત લો"
 
-#: includes/admin/admin.php:182
+#: includes/admin/admin.php:189
 msgid "View details"
 msgstr "વિગતો જુઓ"
 
-#: includes/admin/admin.php:181
+#: includes/admin/admin.php:188
 msgid "Version %s"
 msgstr "આવૃત્તિ %s"
 
-#: includes/admin/admin.php:180
+#: includes/admin/admin.php:187
 msgid "Information"
 msgstr "માહિતી"
 
@@ -5700,11 +5650,11 @@ msgstr "વિજેટો"
 msgid "Posts"
 msgstr "પોસ્ટો"
 
-#: includes/admin/admin.php:157 includes/admin/admin.php:159
+#: includes/admin/admin.php:164 includes/admin/admin.php:166
 msgid "Help & Support"
 msgstr "મદદ અને આધાર"
 
-#: includes/admin/admin.php:140 includes/admin/admin.php:142
+#: includes/admin/admin.php:147 includes/admin/admin.php:149
 msgid "Overview"
 msgstr "અવલોકન"
 
@@ -5715,6 +5665,7 @@ msgstr "અવલોકન"
 #: includes/admin/views/acf-post-type/basic-settings.php:96
 #: includes/post-types/class-acf-taxonomy.php:99
 #: includes/post-types/class-acf-taxonomy.php:100
+#: src/Settings_Page/Settings_Page.php:514
 msgid "Taxonomies"
 msgstr "વર્ગીકરણ"
 
@@ -5739,7 +5690,7 @@ msgstr "સમન્વય ફેરફારો"
 msgid "Invalid field group parameter(s)."
 msgstr "અમાન્ય ક્ષેત્ર જૂથ પરિમાણ(ઓ)."
 
-#: includes/admin/admin.php:160
+#: includes/admin/admin.php:167
 msgid ""
 "We are fanatical about support, and want you to get the best out of your "
 "website with ACF. If you run into any difficulties, there are several places "
@@ -5748,7 +5699,7 @@ msgstr ""
 "અમે સમર્થનને લઈને કટ્ટરપંથી છીએ અને ઈચ્છીએ છીએ કે તમે ACF સાથે તમારી વેબસાઇટનો શ્રેષ્ઠ લાભ "
 "મેળવો. જો તમને કોઈ મુશ્કેલી આવે, તો ત્યાં ઘણી જગ્યાએ મદદ મળી શકે છે:"
 
-#: includes/admin/admin.php:148
+#: includes/admin/admin.php:155
 msgid ""
 "Please use the Help & Support tab to get in touch should you find yourself "
 "requiring assistance."
@@ -5760,7 +5711,7 @@ msgstr ""
 msgid "Sorry, this post is unavailable for diff comparison."
 msgstr "માફ કરશો, આ પોસ્ટ અલગ સરખામણી માટે અનુપલબ્ધ છે."
 
-#: includes/admin/admin.php:171
+#: includes/admin/admin.php:178
 msgid ""
 "<a href=\"%s\" target=\"_blank\">Help Desk</a>. The support professionals on "
 "our Help Desk will assist with your more in depth, technical challenges."
@@ -5768,7 +5719,7 @@ msgstr ""
 "<a href=\"%s\" target=\"_blank\">હેલ્પ ડેસ્ક</a>. અમારા હેલ્પ ડેસ્ક પરના સપોર્ટ "
 "પ્રોફેશનલ્સ તમારા વધુ ઊંડાણપૂર્વકના, ટેકનિકલ પડકારોમાં મદદ કરશે."
 
-#: includes/admin/admin.php:167
+#: includes/admin/admin.php:174
 msgid ""
 "<a href=\"%s\" target=\"_blank\">Discussions</a>. We have an active and "
 "friendly community on our Community Forums who may be able to help you "
@@ -5777,7 +5728,7 @@ msgstr ""
 "<a href=\"%s\" target=\"_blank\">ચર્ચાઓ</a>. અમારા સમુદાય ફોરમ પર એક સક્રિય અને "
 "મૈત્રીપૂર્ણ સમુદાય છે જે તમને ACF વિશ્વના 'કેવી રીતે કરવું' તે સમજવામાં મદદ કરી શકે છે."
 
-#: includes/admin/admin.php:163
+#: includes/admin/admin.php:170
 msgid ""
 "<a href=\"%s\" target=\"_blank\">Documentation</a>. Our extensive "
 "documentation contains references and guides for most situations you may "
@@ -5786,7 +5737,7 @@ msgstr ""
 "<a href=\"%s\" target=\"_blank\">દસ્તાવેજીકરણ</a>. અમારા વ્યાપક દસ્તાવેજીકરણમાં "
 "મોટાભાગની પરિસ્થિતિઓ માટે સંદર્ભો અને માર્ગદર્શિકાઓ શામેલ છે જેનો તમે સામનો કરી શકો છો."
 
-#: includes/admin/admin.php:145
+#: includes/admin/admin.php:152
 msgid ""
 "Before creating your first Field Group, we recommend first reading our <a "
 "href=\"%s\" target=\"_blank\">Getting started</a> guide to familiarize "
@@ -5796,7 +5747,7 @@ msgstr ""
 "પ્રથાઓથી પરિચિત થવા માટે અમારી <a href=\"%s\" target=\"_blank\">શરૂઆત કરવી</a> "
 "માર્ગદર્શિકા વાંચો."
 
-#: includes/admin/admin.php:143
+#: includes/admin/admin.php:150
 msgid ""
 "The Advanced Custom Fields plugin provides a visual form builder to "
 "customize WordPress edit screens with extra fields, and an intuitive API to "
@@ -5826,6 +5777,8 @@ msgstr "થીમ્સમાં સ્થિત: %s"
 
 #: includes/ajax/class-acf-ajax-query-users.php:52
 #: includes/ajax/class-acf-ajax.php:166 src/AI/GEO/FieldSettings.php:72
+#: src/Settings_Page/Settings_Page.php:338
+#: src/Settings_Page/Settings_Page.php:382
 msgid "Invalid nonce."
 msgstr "અમાન્ય નૉન."
 
@@ -6115,7 +6068,7 @@ msgstr "ઇમેઇલ માન્ય કરો"
 msgid "Title"
 msgstr "શીર્ષક"
 
-#: acf.php:507 acf.php:541
+#: acf.php:512 acf.php:546
 #: includes/admin/views/acf-post-type/advanced-settings.php:244
 #: includes/post-types/class-acf-post-type.php:102
 #: includes/post-types/class-acf-taxonomy.php:101
@@ -6139,7 +6092,7 @@ msgstr "પેજ પેરન્ટ"
 msgid "Super Admin"
 msgstr "સુપર સંચાલક"
 
-#: acf.php:540
+#: acf.php:545
 msgid "Field"
 msgstr "ફિલ્ડ"
 
@@ -6149,8 +6102,8 @@ msgid "Center"
 msgstr "મધ્ય"
 
 #: includes/fields/class-acf-field-google-map.php:230
-#: includes/fields/class-acf-field-image.php:273
-#: includes/fields/class-acf-field-image.php:309
+#: includes/fields/class-acf-field-image.php:282
+#: includes/fields/class-acf-field-image.php:318
 #: includes/fields/class-acf-field-oembed.php:294
 msgid "Height"
 msgstr "ઊંચાઈ"
@@ -6171,8 +6124,8 @@ msgstr "ના"
 msgid "Message"
 msgstr "સંદેશ"
 
-#: includes/fields/class-acf-field-image.php:262
-#: includes/fields/class-acf-field-image.php:298
+#: includes/fields/class-acf-field-image.php:271
+#: includes/fields/class-acf-field-image.php:307
 #: includes/fields/class-acf-field-oembed.php:282
 msgid "Width"
 msgstr "પહોળાઈ"
@@ -6199,7 +6152,7 @@ msgid "All images"
 msgstr "બધી છબીઓ"
 
 #: includes/fields/class-acf-field-file.php:234
-#: includes/fields/class-acf-field-image.php:223
+#: includes/fields/class-acf-field-image.php:232
 #: includes/locations/class-acf-location-attachment.php:83
 #: includes/locations/class-acf-location-comment.php:70
 #: includes/locations/class-acf-location-nav-menu.php:84
@@ -6211,12 +6164,12 @@ msgid "All"
 msgstr "બધા"
 
 #: includes/fields/class-acf-field-file.php:265
-#: includes/fields/class-acf-field-image.php:258
+#: includes/fields/class-acf-field-image.php:267
 msgid "Minimum"
 msgstr "ન્યૂનતમ"
 
 #: includes/fields/class-acf-field-file.php:277
-#: includes/fields/class-acf-field-image.php:294
+#: includes/fields/class-acf-field-image.php:303
 msgid "Maximum"
 msgstr "મહત્તમ"
 
@@ -6308,22 +6261,22 @@ msgstr "આગળ"
 
 #: includes/admin/views/acf-field-group/field.php:99
 #: includes/fields/class-acf-field-file.php:159
-#: includes/fields/class-acf-field-image.php:143
+#: includes/fields/class-acf-field-image.php:152
 #: includes/fields/class-acf-field-link.php:133
 msgid "Edit"
 msgstr "સંપાદિત કરો"
 
 #: includes/assets.php:358 includes/fields/class-acf-field-file.php:161
-#: includes/fields/class-acf-field-image.php:145
+#: includes/fields/class-acf-field-image.php:154
 #: includes/fields/class-acf-field-link.php:133
 msgid "Remove"
 msgstr "દૂર કરો"
 
-#: includes/fields/class-acf-field-image.php:179
+#: includes/fields/class-acf-field-image.php:188
 msgid "No image selected"
 msgstr "કોઇ ચિત્ર પસંદ નથી કયુઁ"
 
-#: includes/fields/class-acf-field-image.php:179
+#: includes/fields/class-acf-field-image.php:188
 msgid "Add Image"
 msgstr "ચિત્ર ઉમેરો"
 
@@ -6395,15 +6348,15 @@ msgstr "સંખ્યા"
 msgid "Value must be a number"
 msgstr "મૂલ્ય સંખ્યા હોવી જોઈએ"
 
-#: includes/api/api-helpers.php:759
+#: includes/api/api-helpers.php:857
 msgid "Medium"
 msgstr "મધ્યમ"
 
-#: includes/api/api-helpers.php:760
+#: includes/api/api-helpers.php:858
 msgid "Large"
 msgstr "મોટું"
 
-#: includes/api/api-helpers.php:795
+#: includes/api/api-helpers.php:893
 msgid "Full Size"
 msgstr "પૂર્ણ કદ"
 
@@ -6420,8 +6373,8 @@ msgid "Unknown"
 msgstr "અજ્ઞાત"
 
 #: includes/admin/post-types/admin-field-group.php:97
-#: includes/class-acf-internal-post-type.php:736
-#: includes/post-types/class-acf-field-group.php:357
+#: includes/class-acf-internal-post-type.php:745
+#: includes/post-types/class-acf-field-group.php:361
 msgid "copy"
 msgstr "નકલ"
 
@@ -6430,6 +6383,8 @@ msgid "Location"
 msgstr "સ્થાન"
 
 #: includes/admin/post-types/admin-field-group.php:180
+#: src/Settings_Page/Settings_Page.php:127
+#: src/Settings_Page/Settings_Page.php:515
 msgid "Settings"
 msgstr "સેટિંગ્સ"
 
@@ -6442,7 +6397,7 @@ msgstr "ફિલ્ડ કાઢી નાખો"
 msgid "Field Label"
 msgstr "ફીલ્ડ લેબલ"
 
-#: includes/fields/class-acf-field.php:373
+#: includes/fields/class-acf-field.php:372
 msgid "Required"
 msgstr "જરૂરી?"
 
@@ -6476,19 +6431,19 @@ msgctxt "Date Picker JS prevText"
 msgid "Prev"
 msgstr "પૂર્વ"
 
-#: includes/api/api-helpers.php:1689 includes/api/api-term.php:149
+#: includes/api/api-helpers.php:1787 includes/api/api-term.php:149
 msgid "(no title)"
 msgstr "(કોઈ શીર્ષક નથી)"
 
-#: acf.php:542
+#: acf.php:547
 msgid "Add New Field"
 msgstr "નવી ફીલ્ડ ઉમેરો"
 
-#: acf.php:543
+#: acf.php:548
 msgid "Edit Field"
 msgstr "ફીલ્ડ સંપાદિત કરો"
 
-#: acf.php:544 includes/admin/views/acf-field-group/fields.php:124
+#: acf.php:549 includes/admin/views/acf-field-group/fields.php:124
 msgid "New Field"
 msgstr "નવી ફીલ્ડ"
 
@@ -6561,7 +6516,7 @@ msgstr "પંક્તિઓ"
 #: includes/admin/views/acf-field-group/conditional-logic.php:191
 #: includes/admin/views/acf-field-group/location-group.php:14
 #: includes/admin/views/acf-field-group/locations.php:43
-#: includes/api/api-helpers.php:4203
+#: includes/api/api-helpers.php:4332
 msgid "or"
 msgstr "અથવા"
 
@@ -6578,18 +6533,19 @@ msgstr "પહોળાઈ"
 msgid "Posts Page"
 msgstr "પોસ્ટ્સ પેજ"
 
-#: includes/admin/admin.php:392
+#: includes/admin/admin.php:399
 #: includes/admin/views/browse-fields-modal.php:112
 msgid "Documentation"
 msgstr "માર્ગદર્શિકા"
 
-#: acf.php:506
+#: acf.php:511
 msgid "Field Group"
 msgstr "ક્ષેત્ર જૂથ"
 
-#: acf.php:505 includes/admin/post-types/admin-field-groups.php:61
+#: acf.php:510 includes/admin/post-types/admin-field-groups.php:61
 #: includes/admin/post-types/admin-post-types.php:118
 #: includes/admin/post-types/admin-taxonomies.php:117
+#: src/Settings_Page/Settings_Page.php:512
 msgid "Field Groups"
 msgstr "ક્ષેત્ર જૂથો"
 
@@ -6598,45 +6554,45 @@ msgstr "ક્ષેત્ર જૂથો"
 msgid "Customize WordPress with powerful, professional and intuitive fields."
 msgstr "શક્તિશાળી, વ્યાવસાયિક અને સાહજિક ક્ષેત્રો સાથે વર્ડપ્રેસ ને કસ્ટમાઇઝ કરો."
 
-#: acf.php:509
+#: acf.php:514
 msgid "Edit Field Group"
 msgstr "ક્ષેત્ર જૂથ સંપાદિત કરો"
 
-#: acf.php:508
+#: acf.php:513
 msgid "Add New Field Group"
 msgstr "નવું ક્ષેત્ર જૂથ ઉમેરો"
 
-#: acf.php:547
+#: acf.php:552
 msgid "No Fields found"
 msgstr "કોઈ ક્ષેત્રો મળ્યાં નથી"
 
-#: acf.php:546
+#: acf.php:551
 msgid "Search Fields"
 msgstr "શોધ ક્ષેત્રો"
 
-#: acf.php:545
+#: acf.php:550
 msgid "View Field"
 msgstr "ક્ષેત્ર જુઓ"
 
-#: acf.php:539 includes/admin/post-types/admin-field-group.php:179
+#: acf.php:544 includes/admin/post-types/admin-field-group.php:179
 #: includes/admin/post-types/admin-field-groups.php:98
 #: includes/admin/views/acf-field-group/fields.php:42
 msgid "Fields"
 msgstr "ક્ષેત્રો"
 
-#: acf.php:513
+#: acf.php:518
 msgid "No Field Groups found"
 msgstr "કોઈ ક્ષેત્ર જૂથો મળ્યાં નથી"
 
-#: acf.php:512
+#: acf.php:517
 msgid "Search Field Groups"
 msgstr "ક્ષેત્ર જૂથો શોધો"
 
-#: acf.php:511
+#: acf.php:516
 msgid "View Field Group"
 msgstr "ક્ષેત્ર જૂથ જુઓ"
 
-#: acf.php:510
+#: acf.php:515
 msgid "New Field Group"
 msgstr "નવું ક્ષેત્ર જૂથ"
 
@@ -6662,17 +6618,17 @@ msgid "Maximum values reached ( {max} values )"
 msgstr "મહત્તમ મૂલ્યો પહોંચી ગયા ( {max} મૂલ્યો )"
 
 #: includes/fields/class-acf-field-file.php:290
-#: includes/fields/class-acf-field-image.php:331
+#: includes/fields/class-acf-field-image.php:340
 msgid "Comma separated list. Leave blank for all types"
 msgstr "અલ્પવિરામથી વિભાજિત સૂચિ. તમામ પ્રકારના માટે ખાલી છોડો"
 
-#: includes/fields/class-acf-field-image.php:259
-#: includes/fields/class-acf-field-image.php:295
+#: includes/fields/class-acf-field-image.php:268
+#: includes/fields/class-acf-field-image.php:304
 msgid "Restrict which images can be uploaded"
 msgstr "કઈ છબીઓ અપલોડ કરી શકાય તે પ્રતિબંધિત કરો"
 
 #: includes/fields/class-acf-field-file.php:229
-#: includes/fields/class-acf-field-image.php:218
+#: includes/fields/class-acf-field-image.php:227
 msgid "Limit the media library choice"
 msgstr "મીડિયા લાઇબ્રેરીની પસંદગીને મર્યાદિત કરો"
 
@@ -6756,15 +6712,15 @@ msgstr "વપરાશકર્તા નવા %s ઉમેરવામાં 
 msgid "Allow new terms to be created whilst editing"
 msgstr "સંપાદન કરતી વખતે નવી શરતો બનાવવાની મંજૂરી આપો"
 
-#: includes/assets.php:369
+#: includes/assets.php:369 src/Settings_Page/Settings_Page.php:532
 msgid "The changes you made will be lost if you navigate away from this page"
 msgstr "જો તમે આ પૃષ્ઠ છોડીને જશો તો તમે કરેલા ફેરફારો ખોવાઈ જશે"
 
-#: includes/api/api-helpers.php:4206
+#: includes/api/api-helpers.php:4335
 msgid "File type must be %s."
 msgstr "ફાઇલનો પ્રકાર %s હોવો આવશ્યક છે."
 
-#: includes/api/api-helpers.php:4179
+#: includes/api/api-helpers.php:4308
 msgid "File size must not exceed %s."
 msgstr "ફાઇલનું કદ %s થી વધુ ન હોવું જોઈએ."
 
@@ -6866,23 +6822,19 @@ msgstr "વપરાશકર્તા ID"
 msgid "Save 'other' values to the field's choices"
 msgstr "ક્ષેત્રની પસંદગીમાં 'અન્ય' મૂલ્યો સાચવો"
 
-#: includes/fields/class-acf-field-number.php:244
-msgid "Value must be equal to or higher than %d"
-msgstr "મૂલ્ય %d ની બરાબર અથવા વધારે હોવું જોઈએ"
-
-#: includes/api/api-helpers.php:4162
+#: includes/api/api-helpers.php:4291
 msgid "Image height must not exceed %dpx."
 msgstr "છબીની ઊંચાઈ %dpx કરતાં વધુ ન હોવી જોઈએ."
 
-#: includes/api/api-helpers.php:4158
+#: includes/api/api-helpers.php:4287
 msgid "Image height must be at least %dpx."
 msgstr "છબીની ઊંચાઈ ઓછામાં ઓછી %dpx હોવી જોઈએ."
 
-#: includes/api/api-helpers.php:4146
+#: includes/api/api-helpers.php:4275
 msgid "Image width must not exceed %dpx."
 msgstr "છબીની પહોળાઈ %dpx થી વધુ ન હોવી જોઈએ."
 
-#: includes/api/api-helpers.php:4142
+#: includes/api/api-helpers.php:4271
 msgid "Image width must be at least %dpx."
 msgstr "છબીની પહોળાઈ ઓછામાં ઓછી %dpx હોવી જોઈએ."
 
@@ -6898,7 +6850,7 @@ msgstr[1] "સક્રિય <span class=\"count\">(%s)</span>"
 
 #. translators: Confirmation message once a field has been moved to a different
 #. field group.
-#: includes/admin/post-types/admin-field-group.php:569
+#: includes/admin/post-types/admin-field-group.php:571
 msgid "The %1$s field can now be found in the %2$s field group"
 msgstr "%1$s ક્ષેત્ર હવે %2$s ક્ષેત્ર જૂથમાં મળી શકે છે"
 
@@ -6926,15 +6878,15 @@ msgid "Custom:"
 msgstr "કસ્ટમ:"
 
 #: includes/fields/class-acf-field-file.php:228
-#: includes/fields/class-acf-field-image.php:217
+#: includes/fields/class-acf-field-image.php:226
 msgid "Library"
 msgstr "લાઇબ્રેરી"
 
 #: includes/fields/class-acf-field-file.php:153
 #: includes/fields/class-acf-field-file.php:269
 #: includes/fields/class-acf-field-file.php:281
-#: includes/fields/class-acf-field-image.php:285
-#: includes/fields/class-acf-field-image.php:321
+#: includes/fields/class-acf-field-image.php:294
+#: includes/fields/class-acf-field-image.php:330
 msgid "File size"
 msgstr "ફાઈલ સાઇઝ઼:"
 
@@ -6968,7 +6920,7 @@ msgid "Forms"
 msgstr "સ્વરૂપો"
 
 #: includes/admin/admin-tools.php:121
-#: includes/admin/views/global/navigation.php:264
+#: includes/admin/views/global/navigation.php:268
 #: includes/admin/views/tools/tools.php:18
 msgid "Tools"
 msgstr "સાધનો"
@@ -7049,7 +7001,7 @@ msgstr "શોધો"
 msgid "Visual"
 msgstr "દ્રશ્ય"
 
-#: includes/fields/class-acf-field-icon_picker.php:273
+#: includes/fields/class-acf-field-icon_picker.php:275
 #: includes/fields/class-acf-field-wysiwyg.php:333
 msgid "Tabs"
 msgstr "ટૅબ્સ"
@@ -7062,7 +7014,7 @@ msgstr "ટૂલબાર"
 msgid "File name"
 msgstr "ફાઇલનું નામ"
 
-#: includes/admin/views/global/navigation.php:212
+#: includes/admin/views/global/navigation.php:216
 msgid "Other"
 msgstr "અન્ય"
 
@@ -7075,7 +7027,7 @@ msgstr "દેખાવ"
 msgid "Checkbox"
 msgstr "ચેકબોક્સ"
 
-#: includes/api/api-helpers.php:758
+#: includes/api/api-helpers.php:856
 msgid "Thumbnail"
 msgstr "થંબનેલ"
 
@@ -7105,7 +7057,7 @@ msgid "File URL"
 msgstr "ફાઈલ યુઆરએલ"
 
 #: includes/fields/class-acf-field-file.php:235
-#: includes/fields/class-acf-field-image.php:224
+#: includes/fields/class-acf-field-image.php:233
 msgid "Uploaded to post"
 msgstr "પોસ્ટમાં અપલોડ કરવામાં આવ્યું છે"
 
@@ -7181,17 +7133,17 @@ msgid "Field group updated."
 msgstr "ફીલ્ડ જૂથ અપડેટ કર્યું."
 
 #. translators: counts for inactive field groups
-#: acf.php:587
+#: acf.php:592
 msgid "Inactive <span class=\"count\">(%s)</span>"
 msgid_plural "Inactive <span class=\"count\">(%s)</span>"
 msgstr[0] "નિષ્ક્રિય <span class=\"count\">(%s)</span>"
 msgstr[1] "નિષ્ક્રિય <span class=\"count\">(%s)</span>"
 
-#: acf.php:548
+#: acf.php:553
 msgid "No Fields found in Trash"
 msgstr "ટ્રેશમાં કોઈ ફીલ્ડ મળ્યાં નથી"
 
-#: acf.php:514
+#: acf.php:519
 msgid "No Field Groups found in Trash"
 msgstr "ટ્રેશમાં કોઈ ફીલ્ડ જૂથો મળ્યાં નથી"
 
@@ -7288,7 +7240,7 @@ msgstr "પ્લેસમેન્ટ"
 msgid "Find current location"
 msgstr "વર્તમાન સ્થાન શોધો"
 
-#: includes/fields/class-acf-field-image.php:350
+#: includes/fields/class-acf-field-image.php:359
 msgid "Preview Size"
 msgstr "પૂર્વાવલોકન કદ"
 
@@ -7342,7 +7294,7 @@ msgstr "લિંક પસંદ કરો"
 msgid "Text Area"
 msgstr "ટેક્સ્ટ વિસ્તાર"
 
-#: includes/fields/class-acf-field-image.php:208
+#: includes/fields/class-acf-field-image.php:217
 msgid "Image URL"
 msgstr "ચિત્ર યુઆરએલ"
 
@@ -7407,7 +7359,7 @@ msgstr "અંતિમ બિંદુ"
 msgid "Placeholder Text"
 msgstr "પ્લેસહોલ્ડર ટેક્સ્ટ"
 
-#: includes/fields/class-acf-field-image.php:209
+#: includes/fields/class-acf-field-image.php:218
 msgid "Image ID"
 msgstr "છબી ID"
 
@@ -7571,7 +7523,7 @@ msgstr "સાઇટ્સની સમીક્ષા કરો અને અ�
 msgid "Upgrade Database"
 msgstr "ડેટાબેઝ અપગ્રેડ કરો"
 
-#: includes/admin/post-types/admin-field-group.php:610
+#: includes/admin/post-types/admin-field-group.php:612
 msgid "Move Field"
 msgstr "ક્ષેત્ર ખસેડો"
 
@@ -7630,10 +7582,6 @@ msgstr "આ ક્ષેત્રનો દેખાવ પસંદ કરો"
 #: includes/fields/class-acf-field-taxonomy.php:647
 msgid "Select the taxonomy to be displayed"
 msgstr "પ્રદર્શિત કરવા માટે વર્ગીકરણ પસંદ કરો"
-
-#: includes/fields/class-acf-field-number.php:249
-msgid "Value must be equal to or lower than %d"
-msgstr "મૂલ્ય %d જેટલું અથવા તેનાથી ઓછું હોવું આવશ્યક છે."
 
 #: includes/validation.php:335
 msgid "%s value is required"
@@ -7705,12 +7653,12 @@ msgstr "સંપાદન સ્ક્રીનમાંથી વસ્તુ�
 msgid "Shown in field group list"
 msgstr "ફીલ્ડ જૂથ સૂચિમાં બતાવેલ છે"
 
-#: includes/admin/post-types/admin-field-group.php:603
-#: includes/admin/post-types/admin-field-group.php:607
+#: includes/admin/post-types/admin-field-group.php:605
+#: includes/admin/post-types/admin-field-group.php:609
 msgid "Please select the destination for this field"
 msgstr "કૃપા કરીને આ ફીલ્ડ માટે ગંતવ્ય પસંદ કરો."
 
-#: includes/admin/post-types/admin-field-group.php:566
+#: includes/admin/post-types/admin-field-group.php:568
 msgid "Move Complete."
 msgstr "ખસેડો પૂર્ણ."
 
@@ -7752,7 +7700,7 @@ msgstr "માન્યતા સફળ"
 msgid "Collapse Details"
 msgstr "વિગતો સંકુચિત કરો"
 
-#: includes/api/api-helpers.php:4175
+#: includes/api/api-helpers.php:4304
 msgid "File size must be at least %s."
 msgstr "ફાઇલનું કદ ઓછામાં ઓછું %s હોવું જોઈએ."
 
@@ -7971,11 +7919,11 @@ msgid "Select post type"
 msgstr "પોસ્ટ પ્રકાર પસંદ કરો"
 
 #: includes/fields/class-acf-field-file.php:289
-#: includes/fields/class-acf-field-image.php:330
+#: includes/fields/class-acf-field-image.php:339
 msgid "Allowed File Types"
 msgstr "મંજૂર ફાઇલ પ્રકારો"
 
-#: includes/fields/class-acf-field-image.php:207
+#: includes/fields/class-acf-field-image.php:216
 msgid "Image Array"
 msgstr "છબી એરે"
 
@@ -8099,8 +8047,8 @@ msgstr "ટેમ્પલેટ ફંક્શન દ્વારા ફોર
 #: includes/fields/class-acf-field-color_picker.php:225
 #: includes/fields/class-acf-field-date_picker.php:211
 #: includes/fields/class-acf-field-date_time_picker.php:199
-#: includes/fields/class-acf-field-icon_picker.php:296
-#: includes/fields/class-acf-field-image.php:201
+#: includes/fields/class-acf-field-icon_picker.php:298
+#: includes/fields/class-acf-field-image.php:210
 #: includes/fields/class-acf-field-post_object.php:418
 #: includes/fields/class-acf-field-relationship.php:659
 #: includes/fields/class-acf-field-select.php:371
@@ -8215,6 +8163,6 @@ msgid "Menu Item"
 msgstr "મેનુ આઈટમ"
 
 #. Plugin Name of the plugin
-#: acf.php acf.php:348
+#: acf.php acf.php:353
 msgid "Advanced Custom Fields"
 msgstr "અદ્યતન કસ્ટમ ક્ષેત્રો"

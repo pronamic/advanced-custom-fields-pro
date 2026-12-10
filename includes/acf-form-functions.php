@@ -144,7 +144,7 @@ function acf_save_post( $post_id = 0, $values = null ) {
 
 	// Filter $_POST data for users without the 'unfiltered_html' capability.
 	if ( ! acf_allow_unfiltered_html() ) {
-		$_POST['acf'] = wp_kses_post_deep( $_POST['acf'] );
+		$_POST['acf'] = acf_kses_post_deep( $_POST['acf'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Unslashed downstream by update handlers.
 	}
 	// phpcs:enable WordPress.Security.NonceVerification.Missing
 
@@ -260,7 +260,11 @@ function acf_get_field_root_key( $field, $base = 'acf' ) {
 /**
  * Returns the nonce action that signs a list of rendered field keys.
  *
+ * On multisite, includes the current blog ID so a list rendered on one site
+ * cannot be replayed against another site that shares network salts.
+ *
  * @since 6.8.11
+ * @since 6.8.13 Binds the nonce action to the current blog ID on multisite.
  * @access private
  *
  * @param string $render_id The render ID the list was rendered for.
@@ -268,7 +272,8 @@ function acf_get_field_root_key( $field, $base = 'acf' ) {
  * @return string
  */
 function _acf_get_field_list_nonce_action( $render_id, $csv ) {
-	return 'acf/fields/' . $render_id . '/' . hash( 'sha256', $csv );
+	$blog_prefix = is_multisite() ? get_current_blog_id() . '/' : '';
+	return 'acf/fields/' . $blog_prefix . $render_id . '/' . hash( 'sha256', $csv );
 }
 
 /**
@@ -626,18 +631,25 @@ function _acf_get_allowed_save_keys( $submitted, $args ) {
 	 *
 	 * The dynamic portion of the hook name, `$context`, refers to the save context: `post`, `user`,
 	 * `taxonomy`, `comment`, `attachment`, `nav_menu`, `nav_menu_item`, `widget`, `options_page`,
-	 * `woo_order` or `datastore`.
+	 * `woo_order`, `datastore` or `block_meta`. The `block` context limits block data keyed by field
+	 * key (from the block editor, the block renderer or a post save) to the block's fields, before the
+	 * data is converted or validated. Local fields are always kept. It also decides which `_{name}`
+	 * references in a block's stored data are followed when the block is validated or output as JSON-LD.
+	 * There, `$keys` holds the referenced keys and the block's `data` is keyed by field name. On a post
+	 * save, the block is its raw attributes rather than the prepared block, so only `name` and `data`
+	 * can be relied on.
 	 *
 	 * Use this to permit additional field keys, for example when inputs are added to a form by
 	 * JavaScript, or for fields rendered outside a field group whose location rules match the object.
 	 *
 	 * @since 6.8.7 For the `user` and `comment` contexts.
 	 * @since 6.8.11 For the other contexts.
+	 * @since 6.8.13 For the `block` context.
 	 *
 	 * @param array                $keys    The allowed top-level keys.
 	 * @param integer|string|array $post_id The object being saved. The user or comment ID for the `user` and
-	 *                                      `comment` contexts, the options page settings for `options_page`;
-	 *                                      the ACF post ID otherwise.
+	 *                                      `comment` contexts, the options page settings for `options_page`,
+	 *                                      the block (with its data) for `block`; the ACF post ID otherwise.
 	 */
 	$filter_arg = null === $args['filter_arg'] ? $args['post_id'] : $args['filter_arg'];
 	$keys       = apply_filters( "acf/form/{$args['context']}/allowed_field_keys", array_merge( $verified, $located ), $filter_arg );

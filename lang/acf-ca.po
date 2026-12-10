@@ -12,7 +12,7 @@
 # This file is distributed under the same license as Advanced Custom Fields.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-19T18:04:49+00:00\n"
+"PO-Revision-Date: 2026-12-09T18:41:37+00:00\n"
 "Report-Msgid-Bugs-To: http://support.advancedcustomfields.com\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
@@ -113,7 +113,7 @@ msgstr "Gestiona la llicència"
 msgid "Renew License"
 msgstr "Renova la llicència"
 
-#: includes/admin/views/global/navigation.php:239
+#: includes/admin/views/global/navigation.php:243
 msgid "Renew ACF PRO License"
 msgstr "Renova la llicència ACF PRO"
 
@@ -148,11 +148,11 @@ msgstr "Marcador de posició del títol"
 msgid "In the editor used as the placeholder of the title."
 msgstr "A l'editor s'utilitza com a marcador de posició del títol."
 
-#: includes/admin/admin.php:394
+#: includes/admin/admin.php:401
 msgid "Support"
 msgstr "Suport"
 
-#: includes/admin/admin.php:398
+#: includes/admin/admin.php:405
 msgid "ACF PRO"
 msgstr "ACF PRO"
 
@@ -161,7 +161,7 @@ msgstr "ACF PRO"
 msgid "Add fields"
 msgstr "Afegeix camps"
 
-#: includes/admin/views/global/navigation.php:107
+#: includes/admin/views/global/navigation.php:110
 msgid "4 Months Free"
 msgstr "4 mesos gratuïts"
 
@@ -184,7 +184,7 @@ msgstr "Duplica el tipus d'entrada"
 
 #. translators: This text is prepended by a link to ACF's website, and appended
 #. by a link to WP Engine's website.
-#: includes/admin/admin.php:369
+#: includes/admin/admin.php:376
 msgid "is developed and maintained by"
 msgstr "és desenvolupat i mantingut per"
 
@@ -197,7 +197,7 @@ msgstr "Aquest camp"
 msgid "Link field groups"
 msgstr "Enllaça grups de camps"
 
-#: includes/admin/admin.php:396
+#: includes/admin/admin.php:403
 msgid "Feedback"
 msgstr "Opinions"
 
@@ -272,11 +272,11 @@ msgstr "Selecciona múltiples"
 
 #: includes/admin/views/acf-field-group/pro-features.php:13
 #: includes/admin/views/options-page-preview.php:39
-#: includes/fields/class-acf-field-icon_picker.php:284
+#: includes/fields/class-acf-field-icon_picker.php:286
 msgid "Learn More"
 msgstr "Més informació"
 
-#: includes/admin/views/global/navigation.php:251
+#: includes/admin/views/global/navigation.php:255
 msgid "WP Engine logo"
 msgstr "Logotip de WP Engine"
 
@@ -810,8 +810,8 @@ msgctxt "noun"
 msgid "Clone"
 msgstr "Clona"
 
-#: includes/admin/views/global/navigation.php:96 includes/fields.php:341
-#: src/Site_Health/Site_Health.php:406
+#: includes/admin/views/global/navigation.php:99 includes/fields.php:341
+#: src/Settings_Page/Settings_Page.php:525 src/Site_Health/Site_Health.php:406
 msgid "PRO"
 msgstr "PRO"
 
@@ -835,7 +835,7 @@ msgstr "Identificador de l'entrada no vàlid."
 msgid "Invalid post type selected for review."
 msgstr "S'ha seleccionat un tipus de contingut no vàlid per a la revisió."
 
-#: includes/admin/views/global/navigation.php:202
+#: includes/admin/views/global/navigation.php:206
 msgid "More"
 msgstr "Més"
 
@@ -1038,7 +1038,7 @@ msgstr "Afegeix o Suprimeix Elements"
 msgid "Separate tags with commas"
 msgstr "Separa les etiquetes amb comes"
 
-#: includes/admin/admin.php:56 includes/admin/admin.php:398
+#: includes/admin/admin.php:56 includes/admin/admin.php:405
 #: src/Site_Health/Site_Health.php:368
 msgid "ACF"
 msgstr "ACF"
@@ -1228,7 +1228,7 @@ msgid "Post Link"
 msgstr "Enllaç de l'entrada"
 
 #: includes/admin/views/acf-post-type/advanced-settings.php:842
-#: includes/fields/class-acf-field-icon_picker.php:652
+#: includes/fields/class-acf-field-icon_picker.php:654
 msgid "Menu Icon"
 msgstr "Icona de menú"
 
@@ -1289,6 +1289,7 @@ msgstr "Etiqueta del menu"
 #: includes/admin/tools/class-acf-admin-tool-import.php:90
 #: includes/admin/views/acf-taxonomy/basic-settings.php:91
 #: includes/post-types/class-acf-post-type.php:100
+#: src/Settings_Page/Settings_Page.php:513
 msgid "Post Types"
 msgstr "Tipus de contingut"
 
@@ -2585,7 +2586,7 @@ msgstr ""
 "exemple {post_type}={post_slug}."
 
 #. translators: %s - URL to ACF tools page.
-#: includes/admin/admin.php:208
+#: includes/admin/admin.php:215
 msgid ""
 "Import Post Types and Taxonomies registered with Custom Post Type UI and "
 "manage them with ACF. <a href=\"%s\">Get Started</a>."
@@ -2726,6 +2727,17 @@ msgstr ""
 "Assigna el text que es mostra a les taules d'entrades i llista de mèdia quan "
 "no hi ha etiquetes o categories disponibles."
 
+#: includes/admin/views/acf-post-type/advanced-settings.php:779
+msgid ""
+"By default the post type will get a new top level item in the admin menu. If "
+"an existing top level item is supplied here, the post type will be added as "
+"a submenu item under it."
+msgstr ""
+"Per defecte, el tipus de contingut obtindrà un element nou de nivell "
+"superior en el menú d'administració. Si aquí es proporciona un element de "
+"nivell superior existent, el tipus de contingut s'afegirà com a un element "
+"de submenú a sota."
+
 #: includes/admin/tools/class-acf-admin-tool-export.php:363
 msgid ""
 "The following code can be used to register a local version of the selected "
@@ -2742,17 +2754,6 @@ msgstr ""
 "Simplement copia i enganxa el codi següent al fitxer functions.php del tema "
 "o inclou-lo dins d'un fitxer extern i, a continuació, desactiva o suprimeix "
 "els elements de l'administrador de l'ACF."
-
-#: includes/admin/views/acf-post-type/advanced-settings.php:779
-msgid ""
-"By default the post type will get a new top level item in the admin menu. If "
-"an existing top level item is supplied here, the post type will be added as "
-"a submenu item under it."
-msgstr ""
-"Per defecte, el tipus de contingut obtindrà un element nou de nivell "
-"superior en el menú d'administració. Si aquí es proporciona un element de "
-"nivell superior existent, el tipus de contingut s'afegirà com a un element "
-"de submenú a sota."
 
 #. translators: this string will be appended with the new permalink structure.
 #: includes/admin/views/acf-post-type/advanced-settings.php:1073
@@ -2877,7 +2878,7 @@ msgstr ""
 "utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=advanced_custom_fields"
 
 #: includes/admin/admin-internal-post-type.php:291
-#: includes/admin/post-types/admin-field-group.php:573
+#: includes/admin/post-types/admin-field-group.php:575
 msgid "Close Modal"
 msgstr "Tanca la finestra emergent"
 
@@ -2939,7 +2940,7 @@ msgstr "Camp de galeria"
 msgid "General"
 msgstr "General"
 
-#: includes/admin/views/global/navigation.php:266
+#: includes/admin/views/global/navigation.php:270
 msgid "Updates"
 msgstr "Actualitzacions"
 
@@ -2969,8 +2970,8 @@ msgstr "Afegiu el vostre primer camp"
 msgid "Add Your First Field Group"
 msgstr "Afegiu el vostre primer grup de camps"
 
-#: includes/admin/views/global/navigation.php:190
 #: includes/admin/views/global/navigation.php:194
+#: includes/admin/views/global/navigation.php:198
 msgid "Advanced Custom Fields logo"
 msgstr "Logotip de l'Advanced Custom Fields"
 
@@ -3017,8 +3018,8 @@ msgstr ""
 
 #: includes/admin/admin-options-pages-preview.php:37
 #: includes/admin/views/acf-field-group/pro-features.php:68
-#: includes/admin/views/global/navigation.php:96
-#: includes/admin/views/global/navigation.php:268
+#: includes/admin/views/global/navigation.php:99
+#: includes/admin/views/global/navigation.php:272
 msgid "Options Pages"
 msgstr "Pàgines d'opcions"
 
@@ -3042,7 +3043,7 @@ msgstr "Desa els valors personalitzats"
 msgid "Start a new group of tabs at this tab."
 msgstr "Comença un nou grup de pestanyes en aquesta pestanya."
 
-#: includes/admin/views/global/navigation.php:228
+#: includes/admin/views/global/navigation.php:232
 msgid "Unlock Extra Features with ACF PRO"
 msgstr "Desbloquegeu característiques addicionals amb l'ACF PRO"
 
@@ -3098,7 +3099,7 @@ msgid "Deactivate this item"
 msgstr "Desactiva aquest element"
 
 #. Author of the plugin
-#: acf.php includes/admin/views/global/navigation.php:250
+#: acf.php includes/admin/views/global/navigation.php:254
 msgid "WP Engine"
 msgstr "WP Engine"
 
@@ -3106,7 +3107,7 @@ msgstr "WP Engine"
 msgid "Activate this item"
 msgstr "Activa aquest element"
 
-#: acf.php:581 includes/admin/admin-internal-post-type-list.php:264
+#: acf.php:586 includes/admin/admin-internal-post-type-list.php:264
 #: includes/admin/post-types/admin-field-group.php:304
 #: includes/admin/post-types/admin-post-type.php:283
 #: includes/admin/post-types/admin-taxonomy.php:285
@@ -3132,7 +3133,7 @@ msgid_plural "%s field groups deactivated."
 msgstr[0] "S'ha desactivat el grup de camps."
 msgstr[1] "S'han desactivat %s grups de camps."
 
-#: acf.php:639
+#: acf.php:644
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields PRO."
@@ -3141,7 +3142,7 @@ msgstr ""
 "actius al mateix temps. Hem desactivat Advanced Custom Fields PRO "
 "automàticament."
 
-#: acf.php:637
+#: acf.php:642
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields."
@@ -3171,7 +3172,9 @@ msgid_plural "%1$s must have one of the following terms: %2$s"
 msgstr[0] "%1$s ha de tenir el terme %2$s."
 msgstr[1] "%1$s ha de tenir un dels següents termes: %2$s"
 
+#. translators: %s: field label
 #: includes/fields/class-acf-field-file.php:460
+#: includes/fields/class-acf-field-image.php:472
 msgid "%s requires a valid attachment ID."
 msgstr "%s requereix un identificador d'adjunt vàlid."
 
@@ -3250,6 +3253,7 @@ msgstr "Adjunts"
 #: includes/admin/views/acf-post-type/basic-settings.php:96
 #: includes/post-types/class-acf-taxonomy.php:99
 #: includes/post-types/class-acf-taxonomy.php:100
+#: src/Settings_Page/Settings_Page.php:514
 msgid "Taxonomies"
 msgstr "Taxonomies"
 
@@ -3287,15 +3291,15 @@ msgstr "S'està carregant el diff"
 msgid "Review local JSON changes"
 msgstr "Revisa els canvis JSON locals"
 
-#: includes/admin/admin.php:183
+#: includes/admin/admin.php:190
 msgid "Visit website"
 msgstr "Visiteu el lloc web"
 
-#: includes/admin/admin.php:180
+#: includes/admin/admin.php:187
 msgid "Information"
 msgstr "Informació"
 
-#: includes/admin/admin.php:157 includes/admin/admin.php:159
+#: includes/admin/admin.php:164 includes/admin/admin.php:166
 msgid "Help & Support"
 msgstr "Ajuda i suport"
 
@@ -3330,11 +3334,11 @@ msgstr "Darrera actualització: %s"
 msgid "Users"
 msgstr "Usuaris"
 
-#: includes/admin/admin.php:140 includes/admin/admin.php:142
+#: includes/admin/admin.php:147 includes/admin/admin.php:149
 msgid "Overview"
 msgstr "Resum"
 
-#: includes/admin/admin.php:181
+#: includes/admin/admin.php:188
 msgid "Version %s"
 msgstr "Versió %s"
 
@@ -3343,7 +3347,7 @@ msgstr "Versió %s"
 msgid "Import"
 msgstr "Importa"
 
-#: includes/admin/admin.php:171
+#: includes/admin/admin.php:178
 msgid ""
 "<a href=\"%s\" target=\"_blank\">Help Desk</a>. The support professionals on "
 "our Help Desk will assist with your more in depth, technical challenges."
@@ -3351,7 +3355,7 @@ msgstr ""
 "<a href=\"%s\" target=\"_blank\">Servei d'ajuda</a>. Els professionals de "
 "suport al servei d'ajuda us ajudaran amb els problemes tècnics més profunds."
 
-#: includes/admin/admin.php:163
+#: includes/admin/admin.php:170
 msgid ""
 "<a href=\"%s\" target=\"_blank\">Documentation</a>. Our extensive "
 "documentation contains references and guides for most situations you may "
@@ -3361,7 +3365,7 @@ msgstr ""
 "documentació conté referències i guies per a la majoria de situacions que "
 "podeu trobar."
 
-#: includes/admin/admin.php:167
+#: includes/admin/admin.php:174
 msgid ""
 "<a href=\"%s\" target=\"_blank\">Discussions</a>. We have an active and "
 "friendly community on our Community Forums who may be able to help you "
@@ -3371,7 +3375,7 @@ msgstr ""
 "amistosa als nostres fòrums comunitaris que pot ajudar-vos a descobrir com "
 "es fan les coses al món de l'ACF."
 
-#: includes/admin/admin.php:145
+#: includes/admin/admin.php:152
 msgid ""
 "Before creating your first Field Group, we recommend first reading our <a "
 "href=\"%s\" target=\"_blank\">Getting started</a> guide to familiarize "
@@ -3386,7 +3390,7 @@ msgstr ""
 msgid "Class \"%s\" does not exist."
 msgstr "La classe «%s» no existeix."
 
-#: includes/admin/admin.php:182
+#: includes/admin/admin.php:189
 msgid "View details"
 msgstr "Visualitza els detalls"
 
@@ -3407,7 +3411,7 @@ msgstr "Ubicat a: %s"
 msgid "Location type \"%s\" is already registered."
 msgstr "El tipus d'ubicació «%s» ja està registrat."
 
-#: includes/admin/admin.php:148
+#: includes/admin/admin.php:155
 msgid ""
 "Please use the Help & Support tab to get in touch should you find yourself "
 "requiring assistance."
@@ -3415,7 +3419,7 @@ msgstr ""
 "Utilitzeu la pestanya d'ajuda i suport per posar-vos en contacte amb "
 "nosaltres si necessiteu ajuda."
 
-#: includes/admin/admin.php:160
+#: includes/admin/admin.php:167
 msgid ""
 "We are fanatical about support, and want you to get the best out of your "
 "website with ACF. If you run into any difficulties, there are several places "
@@ -3425,7 +3429,7 @@ msgstr ""
 "web amb l'ACF. Si trobeu alguna dificultat, hi ha diversos llocs on podeu "
 "trobar ajuda:"
 
-#: includes/admin/admin.php:143
+#: includes/admin/admin.php:150
 msgid ""
 "The Advanced Custom Fields plugin provides a visual form builder to "
 "customize WordPress edit screens with extra fields, and an intuitive API to "
@@ -3442,6 +3446,8 @@ msgstr "Error en carregar el camp."
 
 #: includes/ajax/class-acf-ajax-query-users.php:52
 #: includes/ajax/class-acf-ajax.php:166 src/AI/GEO/FieldSettings.php:72
+#: src/Settings_Page/Settings_Page.php:338
+#: src/Settings_Page/Settings_Page.php:382
 msgid "Invalid nonce."
 msgstr "El nonce no és vàlid."
 
@@ -3653,7 +3659,7 @@ msgstr "Sincronització disponible"
 msgid "Upgrade Database"
 msgstr "Actualitza la base de dades"
 
-#: includes/admin/post-types/admin-field-group.php:610
+#: includes/admin/post-types/admin-field-group.php:612
 msgid "Move Field"
 msgstr "Mou el camp"
 
@@ -3669,8 +3675,8 @@ msgid "Location"
 msgstr "Ubicació"
 
 #: includes/admin/post-types/admin-field-group.php:97
-#: includes/class-acf-internal-post-type.php:736
-#: includes/post-types/class-acf-field-group.php:357
+#: includes/class-acf-internal-post-type.php:745
+#: includes/post-types/class-acf-field-group.php:361
 msgid "copy"
 msgstr "copia"
 
@@ -3765,7 +3771,7 @@ msgstr "Edita"
 #: includes/admin/views/acf-field-group/conditional-logic.php:191
 #: includes/admin/views/acf-field-group/location-group.php:14
 #: includes/admin/views/acf-field-group/locations.php:43
-#: includes/api/api-helpers.php:4203
+#: includes/api/api-helpers.php:4332
 msgid "or"
 msgstr "o"
 
@@ -3807,7 +3813,7 @@ msgstr "Selecció múltiple"
 msgid "Checkbox"
 msgstr "Casella de selecció"
 
-#: includes/admin/views/global/navigation.php:212
+#: includes/admin/views/global/navigation.php:216
 msgid "Other"
 msgstr "Altres"
 
@@ -3986,18 +3992,19 @@ msgstr "Opcions"
 msgid "Button Group"
 msgstr "Grup de botons"
 
-#: includes/fields/class-acf-field-icon_picker.php:273
+#: includes/fields/class-acf-field-icon_picker.php:275
 #: includes/fields/class-acf-field-wysiwyg.php:333
 msgid "Tabs"
 msgstr "Pestanyes"
 
-#: acf.php:506
+#: acf.php:511
 msgid "Field Group"
 msgstr "Grup de camps"
 
-#: acf.php:505 includes/admin/post-types/admin-field-groups.php:61
+#: acf.php:510 includes/admin/post-types/admin-field-groups.php:61
 #: includes/admin/post-types/admin-post-types.php:118
 #: includes/admin/post-types/admin-taxonomies.php:117
+#: src/Settings_Page/Settings_Page.php:512
 msgid "Field Groups"
 msgstr "Grups de camps"
 
@@ -4044,42 +4051,42 @@ msgid "Loading"
 msgstr "S'està carregant"
 
 #: includes/fields/class-acf-field-file.php:290
-#: includes/fields/class-acf-field-image.php:331
+#: includes/fields/class-acf-field-image.php:340
 msgid "Comma separated list. Leave blank for all types"
 msgstr "Llista separada per comes. Deixeu-ho en blanc per a tots els tipus"
 
 #: includes/fields/class-acf-field-file.php:289
-#: includes/fields/class-acf-field-image.php:330
+#: includes/fields/class-acf-field-image.php:339
 msgid "Allowed File Types"
 msgstr "Tipus de fitxers permesos"
 
 #: includes/fields/class-acf-field-file.php:277
-#: includes/fields/class-acf-field-image.php:294
+#: includes/fields/class-acf-field-image.php:303
 msgid "Maximum"
 msgstr "Màxim"
 
 #: includes/fields/class-acf-field-file.php:153
 #: includes/fields/class-acf-field-file.php:269
 #: includes/fields/class-acf-field-file.php:281
-#: includes/fields/class-acf-field-image.php:285
-#: includes/fields/class-acf-field-image.php:321
+#: includes/fields/class-acf-field-image.php:294
+#: includes/fields/class-acf-field-image.php:330
 msgid "File size"
 msgstr "Mida del fitxer"
 
 #: includes/fields/class-acf-field-file.php:265
-#: includes/fields/class-acf-field-image.php:258
+#: includes/fields/class-acf-field-image.php:267
 msgid "Minimum"
 msgstr "Mínim"
 
-#: includes/fields/class-acf-field-image.php:350
+#: includes/fields/class-acf-field-image.php:359
 msgid "Preview Size"
 msgstr "Mida de la vista prèvia"
 
-#: includes/fields/class-acf-field-image.php:209
+#: includes/fields/class-acf-field-image.php:218
 msgid "Image ID"
 msgstr "ID de la imatge"
 
-#: includes/fields/class-acf-field-image.php:207
+#: includes/fields/class-acf-field-image.php:216
 msgid "Image Array"
 msgstr "Matriu d'imatges"
 
@@ -4184,8 +4191,8 @@ msgstr "Neteja la ubicació"
 #: includes/fields/class-acf-field-color_picker.php:225
 #: includes/fields/class-acf-field-date_picker.php:211
 #: includes/fields/class-acf-field-date_time_picker.php:199
-#: includes/fields/class-acf-field-icon_picker.php:296
-#: includes/fields/class-acf-field-image.php:201
+#: includes/fields/class-acf-field-icon_picker.php:298
+#: includes/fields/class-acf-field-image.php:210
 #: includes/fields/class-acf-field-post_object.php:418
 #: includes/fields/class-acf-field-relationship.php:659
 #: includes/fields/class-acf-field-select.php:371
@@ -4194,49 +4201,49 @@ msgstr "Neteja la ubicació"
 msgid "Return Format"
 msgstr "Format de retorn"
 
-#: acf.php:548
+#: acf.php:553
 msgid "No Fields found in Trash"
 msgstr "No s'ha trobat cap camp a la paperera"
 
-#: acf.php:547
+#: acf.php:552
 msgid "No Fields found"
 msgstr "No s'ha trobat cap camp"
 
-#: acf.php:546
+#: acf.php:551
 msgid "Search Fields"
 msgstr "Cerca camps"
 
-#: acf.php:543
+#: acf.php:548
 msgid "Edit Field"
 msgstr "Edita el camp"
 
-#: acf.php:540
+#: acf.php:545
 msgid "Field"
 msgstr "Camp"
 
-#: acf.php:539 includes/admin/post-types/admin-field-group.php:179
+#: acf.php:544 includes/admin/post-types/admin-field-group.php:179
 #: includes/admin/post-types/admin-field-groups.php:98
 #: includes/admin/views/acf-field-group/fields.php:42
 msgid "Fields"
 msgstr "Camps"
 
-#: acf.php:514
+#: acf.php:519
 msgid "No Field Groups found in Trash"
 msgstr "No s'ha trobat cap grup de camps a la paperera"
 
-#: acf.php:513
+#: acf.php:518
 msgid "No Field Groups found"
 msgstr "No s'ha trobat cap grup de camps"
 
-#: acf.php:512
+#: acf.php:517
 msgid "Search Field Groups"
 msgstr "Cerca grups de camps"
 
-#: acf.php:511
+#: acf.php:516
 msgid "View Field Group"
 msgstr "Visualitza el grup de camps"
 
-#: acf.php:509
+#: acf.php:514
 msgid "Edit Field Group"
 msgstr "Edita el grup de camps"
 
@@ -4302,12 +4309,12 @@ msgstr "Taxonomia"
 msgid "No file selected"
 msgstr "No s'ha seleccionat cap fitxer"
 
-#: includes/fields/class-acf-field-image.php:179
+#: includes/fields/class-acf-field-image.php:188
 msgid "No image selected"
 msgstr "No s'ha seleccionat cap imatge"
 
 #: includes/admin/admin-tools.php:121
-#: includes/admin/views/global/navigation.php:264
+#: includes/admin/views/global/navigation.php:268
 #: includes/admin/views/tools/tools.php:18
 msgid "Tools"
 msgstr "Eines"
@@ -4333,7 +4340,7 @@ msgstr "Estil"
 msgid "Table"
 msgstr "Taula"
 
-#: includes/api/api-helpers.php:760
+#: includes/api/api-helpers.php:858
 msgid "Large"
 msgstr "Gran"
 
@@ -4349,7 +4356,7 @@ msgid "Text"
 msgstr "Text"
 
 #: includes/assets.php:358 includes/fields/class-acf-field-file.php:161
-#: includes/fields/class-acf-field-image.php:145
+#: includes/fields/class-acf-field-image.php:154
 #: includes/fields/class-acf-field-link.php:133
 msgid "Remove"
 msgstr "Suprimeix"
@@ -4392,7 +4399,7 @@ msgid "Text"
 msgstr "Text"
 
 #: includes/fields/class-acf-field-file.php:234
-#: includes/fields/class-acf-field-image.php:223
+#: includes/fields/class-acf-field-image.php:232
 #: includes/locations/class-acf-location-attachment.php:83
 #: includes/locations/class-acf-location-comment.php:70
 #: includes/locations/class-acf-location-nav-menu.php:84
@@ -4404,8 +4411,8 @@ msgid "All"
 msgstr "Tots"
 
 #: includes/fields/class-acf-field-google-map.php:230
-#: includes/fields/class-acf-field-image.php:273
-#: includes/fields/class-acf-field-image.php:309
+#: includes/fields/class-acf-field-image.php:282
+#: includes/fields/class-acf-field-image.php:318
 #: includes/fields/class-acf-field-oembed.php:294
 msgid "Height"
 msgstr "Alçada"
@@ -4420,13 +4427,13 @@ msgstr "Correu electrònic"
 msgid "Yes"
 msgstr "Sí"
 
-#: includes/fields/class-acf-field-image.php:262
-#: includes/fields/class-acf-field-image.php:298
+#: includes/fields/class-acf-field-image.php:271
+#: includes/fields/class-acf-field-image.php:307
 #: includes/fields/class-acf-field-oembed.php:282
 msgid "Width"
 msgstr "Amplada"
 
-#: includes/api/api-helpers.php:1689 includes/api/api-term.php:149
+#: includes/api/api-helpers.php:1787 includes/api/api-term.php:149
 msgid "(no title)"
 msgstr "(sense títol)"
 
@@ -4444,11 +4451,11 @@ msgstr "Afegeix"
 msgid "Update"
 msgstr "Actualitza"
 
-#: includes/api/api-helpers.php:759
+#: includes/api/api-helpers.php:857
 msgid "Medium"
 msgstr "Mitjana"
 
-#: includes/api/api-helpers.php:758
+#: includes/api/api-helpers.php:856
 msgid "Thumbnail"
 msgstr "Miniatura"
 
@@ -4514,7 +4521,7 @@ msgstr "Comentaris"
 
 #: includes/admin/views/acf-field-group/field.php:99
 #: includes/fields/class-acf-field-file.php:159
-#: includes/fields/class-acf-field-image.php:143
+#: includes/fields/class-acf-field-image.php:152
 #: includes/fields/class-acf-field-link.php:133
 msgid "Edit"
 msgstr "Edita"
@@ -4584,7 +4591,7 @@ msgid "Appearance"
 msgstr "Aparença"
 
 #: includes/fields/class-acf-field-file.php:228
-#: includes/fields/class-acf-field-image.php:217
+#: includes/fields/class-acf-field-image.php:226
 msgid "Library"
 msgstr "Mediateca"
 
@@ -4649,7 +4656,7 @@ msgstr "Cerca l'adreça…"
 msgid "Escape HTML"
 msgstr "Escapa l’HTML"
 
-#: includes/fields/class-acf-field-image.php:179
+#: includes/fields/class-acf-field-image.php:188
 msgid "Add Image"
 msgstr "Afegeix imatge"
 
@@ -4662,19 +4669,19 @@ msgstr "Cerca…"
 msgid "Value must not exceed %d characters"
 msgstr "El valor no ha de superar els %d caràcters"
 
-#: acf.php:508
+#: acf.php:513
 msgid "Add New Field Group"
 msgstr "Afegeix un nou grup de camps"
 
-#: acf.php:510
+#: acf.php:515
 msgid "New Field Group"
 msgstr "Nou grup de camps"
 
-#: acf.php:542
+#: acf.php:547
 msgid "Add New Field"
 msgstr "Afegeix un nou camp"
 
-#: acf.php:544 includes/admin/views/acf-field-group/fields.php:124
+#: acf.php:549 includes/admin/views/acf-field-group/fields.php:124
 msgid "New Field"
 msgstr "Nou camp"
 
@@ -4694,7 +4701,7 @@ msgstr "Nul"
 msgid "Field Keys"
 msgstr "Claus dels camps"
 
-#: includes/admin/post-types/admin-field-group.php:566
+#: includes/admin/post-types/admin-field-group.php:568
 msgid "Move Complete."
 msgstr "S’ha completat el moviment."
 
@@ -4745,19 +4752,19 @@ msgstr ""
 "Comproveu que tots els complements prèmium (%s) estan actualitzats a la "
 "darrera versió."
 
-#: includes/api/api-helpers.php:795
+#: includes/api/api-helpers.php:893
 msgid "Full Size"
 msgstr "Mida completa"
 
-#: includes/api/api-helpers.php:4175
+#: includes/api/api-helpers.php:4304
 msgid "File size must be at least %s."
 msgstr "La mida del fitxer ha de ser almenys %s."
 
-#: includes/api/api-helpers.php:4206
+#: includes/api/api-helpers.php:4335
 msgid "File type must be %s."
 msgstr "El tipus de fitxer ha de ser %s."
 
-#: includes/assets.php:369
+#: includes/assets.php:369 src/Settings_Page/Settings_Page.php:532
 msgid "The changes you made will be lost if you navigate away from this page"
 msgstr "Perdreu els canvis que heu fet si abandoneu aquesta pàgina"
 
@@ -4917,7 +4924,7 @@ msgstr "Mapa de Google"
 msgid "Sub Fields"
 msgstr "Sub camps"
 
-#: includes/fields/class-acf-field-image.php:208
+#: includes/fields/class-acf-field-image.php:217
 msgid "Image URL"
 msgstr "URL de la imatge"
 
@@ -4930,14 +4937,6 @@ msgstr "Noves línies"
 #: includes/fields/class-acf-field-textarea.php:170
 msgid "Automatically add &lt;br&gt;"
 msgstr "Afegeix &lt;br&gt; automàticament"
-
-#: includes/fields/class-acf-field-number.php:244
-msgid "Value must be equal to or higher than %d"
-msgstr "El valor ha de ser igual o superior a %d"
-
-#: includes/fields/class-acf-field-number.php:249
-msgid "Value must be equal to or lower than %d"
-msgstr "El valor ha de ser igual o inferior a %d"
 
 #: includes/fields/class-acf-field-oembed.php:239
 msgid "Enter URL"
@@ -5130,7 +5129,7 @@ msgstr "Afegeix l'opció «altres» per permetre valors personalitzats"
 msgid "Title"
 msgstr "Títol"
 
-#: includes/api/api-helpers.php:4179
+#: includes/api/api-helpers.php:4308
 msgid "File size must not exceed %s."
 msgstr "La mida del fitxer no ha de superar %s."
 
@@ -5141,7 +5140,7 @@ msgstr "Gràcies per actualitzar a %1$s v%2$s!"
 
 #. translators: Confirmation message once a field has been moved to a different
 #. field group.
-#: includes/admin/post-types/admin-field-group.php:569
+#: includes/admin/post-types/admin-field-group.php:571
 msgid "The %1$s field can now be found in the %2$s field group"
 msgstr "El camp %1$s ara es pot trobar al grup de camps %2$s"
 
@@ -5203,19 +5202,19 @@ msgstr[1] "S'han sincronitzat %s grups de camps."
 msgid "Logged in"
 msgstr "Connectat"
 
-#: includes/api/api-helpers.php:4158
+#: includes/api/api-helpers.php:4287
 msgid "Image height must be at least %dpx."
 msgstr "L'alçada de la imatge ha de ser almenys de %dpx."
 
-#: includes/api/api-helpers.php:4162
+#: includes/api/api-helpers.php:4291
 msgid "Image height must not exceed %dpx."
 msgstr "L'alçada de la imatge no pot ser superior a %dpx."
 
-#: includes/api/api-helpers.php:4142
+#: includes/api/api-helpers.php:4271
 msgid "Image width must be at least %dpx."
 msgstr "L'amplada de la imatge ha de ser almenys de %dpx."
 
-#: includes/api/api-helpers.php:4146
+#: includes/api/api-helpers.php:4275
 msgid "Image width must not exceed %dpx."
 msgstr "L'amplada de la imatge no pot ser superior a %dpx."
 
@@ -5386,13 +5385,13 @@ msgid "Spam Detected"
 msgstr "S'ha detectat brossa"
 
 #. translators: counts for inactive field groups
-#: acf.php:587
+#: acf.php:592
 msgid "Inactive <span class=\"count\">(%s)</span>"
 msgid_plural "Inactive <span class=\"count\">(%s)</span>"
 msgstr[0] "Inactiu <span class=\"count\">(%s)</span>"
 msgstr[1] "Inactius <span class=\"count\">(%s)</span>"
 
-#: includes/fields/class-acf-field.php:373
+#: includes/fields/class-acf-field.php:372
 msgid "Required"
 msgstr "Obligatori"
 
@@ -5469,7 +5468,7 @@ msgstr "Seleccioneu l'aparença d'aquest camp"
 msgid "Top Level Page (no parent)"
 msgstr "Pàgina de primer nivell (no té mare)"
 
-#: acf.php:545
+#: acf.php:550
 msgid "View Field"
 msgstr "Visualitza el camp"
 
@@ -5488,7 +5487,7 @@ msgstr ""
 "d'aquesta manera:"
 
 #: includes/fields/class-acf-field-file.php:229
-#: includes/fields/class-acf-field-image.php:218
+#: includes/fields/class-acf-field-image.php:227
 msgid "Limit the media library choice"
 msgstr "Limita l'elecció d'elements de la mediateca"
 
@@ -5501,6 +5500,8 @@ msgid "Value must be a number"
 msgstr "El valor ha de ser un nombre"
 
 #: includes/admin/post-types/admin-field-group.php:180
+#: src/Settings_Page/Settings_Page.php:127
+#: src/Settings_Page/Settings_Page.php:515
 msgid "Settings"
 msgstr "Configuració"
 
@@ -5526,8 +5527,8 @@ msgid "Prepend an extra checkbox to toggle all choices"
 msgstr ""
 "Afegeix una casella de selecció addicional per commutar totes les opcions"
 
-#: includes/admin/post-types/admin-field-group.php:603
-#: includes/admin/post-types/admin-field-group.php:607
+#: includes/admin/post-types/admin-field-group.php:605
+#: includes/admin/post-types/admin-field-group.php:609
 msgid "Please select the destination for this field"
 msgstr "Seleccioneu la destinació d'aquest camp"
 
@@ -5811,12 +5812,12 @@ msgstr "Atributs del contenidor"
 msgid "Supports"
 msgstr "Suports"
 
-#: includes/admin/admin.php:392
+#: includes/admin/admin.php:399
 #: includes/admin/views/browse-fields-modal.php:112
 msgid "Documentation"
 msgstr "Documentació"
 
-#: acf.php:507 acf.php:541
+#: acf.php:512 acf.php:546
 #: includes/admin/views/acf-post-type/advanced-settings.php:244
 #: includes/post-types/class-acf-post-type.php:102
 #: includes/post-types/class-acf-taxonomy.php:101
@@ -5833,18 +5834,18 @@ msgstr "S'ha pujat a aquesta entrada"
 msgid "Restrict which files can be uploaded"
 msgstr "Restringeix quins fitxers es poden pujar"
 
-#: includes/fields/class-acf-field-image.php:259
-#: includes/fields/class-acf-field-image.php:295
+#: includes/fields/class-acf-field-image.php:268
+#: includes/fields/class-acf-field-image.php:304
 msgid "Restrict which images can be uploaded"
 msgstr "Restringeix quines imatges es poden pujar"
 
 #: includes/fields/class-acf-field-file.php:235
-#: includes/fields/class-acf-field-image.php:224
+#: includes/fields/class-acf-field-image.php:233
 msgid "Uploaded to post"
 msgstr "S'ha pujat a l'entrada"
 
 #. Plugin Name of the plugin
-#: acf.php acf.php:348
+#: acf.php acf.php:353
 msgid "Advanced Custom Fields"
 msgstr "Advanced Custom Fields"
 

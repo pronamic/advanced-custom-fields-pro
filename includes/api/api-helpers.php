@@ -1445,9 +1445,10 @@ function acf_get_grouped_posts( $args ) {
 		$args['acf_restrict_unreadable_posts'] = true;
 	}
 
-	// find array of post_type
-	$post_types          = acf_get_array( $args['post_type'] );
+	// find array of post_type, deduplicated so each type is only queried and grouped once
+	$post_types          = array_values( array_unique( acf_get_array( $args['post_type'] ) ) );
 	$is_single_post_type = ( count( $post_types ) === 1 );
+	$args['post_type']   = $post_types;
 
 	// WordPress 6.8+ sorts post_type arrays for cache key generation
 	// We need to use the same sorted order when processing results
@@ -1979,10 +1980,27 @@ function _acf_is_checking_submitted_post_ids() {
 }
 
 /**
+ * The internal ACF function to return whether the IDs a field stores are recorded before a user-submitted
+ * save: Relationship, Post Object and Page Link fields, and Taxonomy fields with Save Terms enabled.
+ *
+ * @since 6.8.13
+ *
+ * @param array $field The field array.
+ * @return boolean
+ */
+function _acf_is_stored_ids_snapshot_field( $field ) {
+	$type = $field['type'] ?? '';
+
+	return in_array( $type, array( 'relationship', 'post_object', 'page_link' ), true ) || ( 'taxonomy' === $type && ! empty( $field['save_terms'] ) );
+}
+
+/**
  * The internal ACF function to return whether a field is, or contains, a Relationship, Post Object or
- * Page Link field, at any depth inside Repeater, Group, Clone and Flexible Content fields.
+ * Page Link field, or a Taxonomy field with Save Terms enabled, at any depth inside Repeater, Group, Clone
+ * and Flexible Content fields.
  *
  * @since 6.8.11
+ * @since 6.8.13 Also returns true for Taxonomy fields with Save Terms enabled.
  *
  * @param array $field The field array.
  * @return boolean
@@ -1996,7 +2014,7 @@ function _acf_field_has_relational_fields( $field ) {
 		return $cache[ $key ];
 	}
 
-	$has_relational = in_array( $field['type'] ?? '', array( 'relationship', 'post_object', 'page_link' ), true );
+	$has_relational = _acf_is_stored_ids_snapshot_field( $field );
 	$children       = acf_get_array( $field['sub_fields'] ?? array() );
 
 	foreach ( acf_get_array( $field['layouts'] ?? array() ) as $layout ) {
@@ -2019,8 +2037,8 @@ function _acf_field_has_relational_fields( $field ) {
 }
 
 /**
- * The internal ACF function to return the post IDs stored in an object's relational fields before the
- * current user-submitted save changed them.
+ * The internal ACF function to return the post IDs stored in an object's relational fields, and the term
+ * IDs stored in its Taxonomy fields with Save Terms enabled, before the current user-submitted save changed them.
  *
  * Repeater and Flexible Content rows are saved one at a time, and can be moved, added or removed, so a
  * selection may be saved to a different row than it was stored in, after that row was already updated.
@@ -2028,6 +2046,7 @@ function _acf_field_has_relational_fields( $field ) {
  * save finishes. A sub field has the same key in every row, so this covers moved rows at any depth.
  *
  * @since 6.8.11
+ * @since 6.8.13 Also records Taxonomy fields with Save Terms enabled.
  *
  * @param integer|string $post_id The ACF post ID being saved.
  * @return array An array with `ids`, the sets of post IDs stored in each relational field, keyed by field
@@ -2062,7 +2081,7 @@ function _acf_get_stored_post_ids_snapshot( $post_id ) {
 
 			if ( ! isset( $relational[ $field_key ] ) ) {
 				$field                    = acf_get_field( $field_key );
-				$relational[ $field_key ] = $field && in_array( $field['type'], array( 'relationship', 'post_object', 'page_link' ), true );
+				$relational[ $field_key ] = $field && _acf_is_stored_ids_snapshot_field( $field );
 			}
 
 			if ( ! $relational[ $field_key ] ) {
@@ -2081,6 +2100,36 @@ function _acf_get_stored_post_ids_snapshot( $post_id ) {
 	}
 
 	return $snapshots[ $post_id ];
+}
+
+/**
+ * The internal ACF function to return the IDs a field had stored on an object before the current
+ * user-submitted save changed any rows, whichever row they were stored in.
+ *
+ * @since 6.8.13
+ *
+ * @param integer|string $post_id The ACF post ID being saved.
+ * @param array          $field   The field array.
+ * @return array The stored IDs as strings, used as keys with a value of true.
+ */
+function _acf_get_stored_ids_for_field( $post_id, $field ) {
+	$snapshot   = _acf_get_stored_post_ids_snapshot( $post_id );
+	$stored_ids = isset( $snapshot['ids'][ $field['key'] ] ) ? $snapshot['ids'][ $field['key'] ] : array();
+
+	// A seamless Clone saved by a form references the cloned field's key, but the REST API saves it under the
+	// Clone's prefixed key.
+	if ( ! empty( $field['__key'] ) && isset( $snapshot['ids'][ $field['__key'] ] ) ) {
+		$stored_ids = $stored_ids + $snapshot['ids'][ $field['__key'] ];
+	}
+
+	// Values saved without a field key reference, such as by an import, can only be found by name. This reads
+	// the stored value directly, before this field is updated, so `acf/load_value` filters can't add to it.
+	if ( ! isset( $snapshot['names'][ $field['name'] ] ) ) {
+		$legacy_ids = acf_get_array( acf_get_metadata_by_field( _acf_get_stored_values_post_id( $post_id ), $field ) );
+		$stored_ids = $stored_ids + array_fill_keys( array_map( 'strval', array_filter( $legacy_ids, 'is_numeric' ) ), true );
+	}
+
+	return $stored_ids;
 }
 
 /**
@@ -2172,21 +2221,7 @@ function acf_remove_disallowed_post_ids( $value, $post_id, $field ) {
 		return $value;
 	}
 
-	$snapshot   = _acf_get_stored_post_ids_snapshot( $post_id );
-	$stored_ids = isset( $snapshot['ids'][ $field['key'] ] ) ? $snapshot['ids'][ $field['key'] ] : array();
-
-	// A seamless Clone saved by a form references the cloned field's key, but the REST API saves it under the
-	// Clone's prefixed key.
-	if ( ! empty( $field['__key'] ) && isset( $snapshot['ids'][ $field['__key'] ] ) ) {
-		$stored_ids = $stored_ids + $snapshot['ids'][ $field['__key'] ];
-	}
-
-	// Values saved without a field key reference, such as by an import, can only be found by name. This reads
-	// the stored value directly, before this field is updated, so `acf/load_value` filters can't add to it.
-	if ( ! isset( $snapshot['names'][ $field['name'] ] ) ) {
-		$legacy_ids = acf_get_array( acf_get_metadata_by_field( _acf_get_stored_values_post_id( $post_id ), $field ) );
-		$stored_ids = $stored_ids + array_fill_keys( array_map( 'strval', array_filter( $legacy_ids, 'is_numeric' ) ), true );
-	}
+	$stored_ids = _acf_get_stored_ids_for_field( $post_id, $field );
 
 	$is_allowed = function ( $id ) use ( $stored_ids, $field ) {
 		// Page Link URLs aren't post IDs, so they're kept. Other fields only store post IDs, and other code,
@@ -3732,6 +3767,9 @@ function acf_current_user_can_edit_post( int $post_id ): bool {
  *
  * Handles post, user, term, comment, woo_order, block, and option contexts returned by acf_decode_post_id().
  *
+ * For option contexts, the options page's capability replaces the default `manage_options` check, so
+ * `$options_page_slug` must come from server state, never from the request unverified.
+ *
  * @since 6.7.2
  *
  * @param array  $post_id_info      The result of acf_decode_post_id(), containing 'type' and 'id'.
@@ -3756,7 +3794,17 @@ function acf_current_user_can_edit_in_context( array $post_id_info, string $opti
 			return current_user_can( 'edit_comment', (int) $id );
 
 		case 'woo_order':
-			return current_user_can( 'edit_shop_orders' ); // phpcs:ignore
+			// The same check as WooCommerce's order edit screen, so multi-vendor plugins that restrict orders through map_meta_cap apply here too.
+			$order          = function_exists( 'wc_get_order' ) ? wc_get_order( (int) $id ) : false;
+			$order_type_obj = $order ? get_post_type_object( $order->get_type() ) : null;
+
+			// WooCommerce's order screens also require the order type's edit_posts cap. Without it, users with edit_others_posts could
+			// pass the edit_post check below on HPOS placeholder posts, which WooCommerce before 10.7 doesn't map to order caps.
+			if ( ! $order_type_obj || ! current_user_can( $order_type_obj->cap->edit_posts ) ) {
+				return false;
+			}
+
+			return current_user_can( $order_type_obj->cap->edit_post, $order->get_id() ) || current_user_can( 'manage_woocommerce' ); // phpcs:ignore WordPress.WP.Capabilities.Unknown
 
 		case 'block':
 			return current_user_can( 'edit_posts' );

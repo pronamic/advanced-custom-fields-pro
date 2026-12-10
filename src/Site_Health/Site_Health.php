@@ -350,6 +350,8 @@ class Site_Health {
 			'field_groups_with_blocks_and_other_rules',
 			'all_location_rules',
 			'field_groups_by_post_type',
+			'settings_changed_in_ui',
+			'settings_managed_in_code',
 		);
 
 		foreach ( $fields_to_unset as $field ) {
@@ -702,7 +704,7 @@ class Site_Health {
 
 		$fields['post_types_enabled'] = array(
 			'label' => __( 'Post Types and Taxonomies Enabled', 'acf' ),
-			'value' => $enable_post_types ? $yes : $no,
+			'value' => $enable_post_types ? $enabled : $disabled,
 			'debug' => $enable_post_types,
 		);
 
@@ -759,7 +761,7 @@ class Site_Health {
 
 			$fields['ui_options_pages_enabled'] = array(
 				'label' => __( 'Options Pages UI Enabled', 'acf' ),
-				'value' => $enable_options_pages_ui ? $yes : $no,
+				'value' => $enable_options_pages_ui ? $enabled : $disabled,
 				'debug' => $enable_options_pages_ui,
 			);
 
@@ -886,7 +888,7 @@ class Site_Health {
 
 			$fields['preload_blocks'] = array(
 				'label' => __( 'Block Preloading Enabled', 'acf' ),
-				'value' => ! empty( $preload_blocks ) ? $yes : $no,
+				'value' => ! empty( $preload_blocks ) ? $enabled : $disabled,
 				'debug' => $preload_blocks,
 			);
 		}
@@ -895,7 +897,7 @@ class Site_Health {
 
 		$fields['admin_ui_enabled'] = array(
 			'label' => __( 'Admin UI Enabled', 'acf' ),
-			'value' => $show_admin ? $yes : $no,
+			'value' => $show_admin ? $enabled : $disabled,
 			'debug' => $show_admin,
 		);
 
@@ -903,7 +905,7 @@ class Site_Health {
 
 		$fields['field_type-modal_enabled'] = array(
 			'label' => __( 'Field Type Modal Enabled', 'acf' ),
-			'value' => ! empty( $field_type_modal_enabled ) ? $yes : $no,
+			'value' => ! empty( $field_type_modal_enabled ) ? $enabled : $disabled,
 			'debug' => $field_type_modal_enabled,
 		);
 
@@ -911,7 +913,7 @@ class Site_Health {
 
 		$fields['field_settings_tabs_enabled'] = array(
 			'label' => __( 'Field Settings Tabs Enabled', 'acf' ),
-			'value' => empty( $field_settings_tabs_enabled ) ? $yes : $no,
+			'value' => empty( $field_settings_tabs_enabled ) ? $enabled : $disabled,
 			'debug' => $field_settings_tabs_enabled,
 		);
 
@@ -919,7 +921,7 @@ class Site_Health {
 
 		$fields['shortcode_enabled'] = array(
 			'label' => __( 'Shortcode Enabled', 'acf' ),
-			'value' => ! empty( $shortcode_enabled ) ? $yes : $no,
+			'value' => ! empty( $shortcode_enabled ) ? $enabled : $disabled,
 			'debug' => $shortcode_enabled,
 		);
 
@@ -1033,6 +1035,88 @@ class Site_Health {
 			);
 		}
 
+		$settings_page_enabled = (bool) acf_get_setting( 'show_settings' );
+
+		$fields['settings_page_enabled'] = array(
+			'label' => __( 'Settings Page Enabled', 'acf' ),
+			'value' => $settings_page_enabled ? $enabled : $disabled,
+			'debug' => $settings_page_enabled,
+		);
+
+		$settings_usage = $this->get_settings_page_usage();
+
+		$fields['settings_changed_in_ui'] = array(
+			'label' => __( 'Settings Changed in the Settings Page', 'acf' ),
+			'value' => ! empty( $settings_usage['changed'] ) ? implode( ', ', $settings_usage['changed'] ) : __( 'None', 'acf' ),
+			'debug' => $settings_usage['changed'],
+		);
+
+		$fields['settings_managed_in_code'] = array(
+			'label' => __( 'Settings Managed via Code', 'acf' ),
+			'value' => ! empty( $settings_usage['managed'] ) ? implode( ', ', $settings_usage['managed'] ) : __( 'None', 'acf' ),
+			'debug' => $settings_usage['managed'],
+		);
+
 		return $fields;
+	}
+
+	/**
+	 * Gets which database-backed settings have been changed on the Settings page and which are managed in code.
+	 *
+	 * Only setting names are returned, never values, as some settings (such as the Google Maps API key) are secrets.
+	 *
+	 * A setting counts as changed on the Settings page when its saved value differs from ACF's default and it isn't
+	 * managed in code. Saving the page can store settings the user didn't change, so a stored option alone isn't enough.
+	 *
+	 * @since 6.8.13
+	 *
+	 * @return array{changed: string[], managed: string[]}
+	 */
+	public function get_settings_page_usage(): array {
+		$usage = array(
+			'changed' => array(),
+			'managed' => array(),
+		);
+
+		foreach ( acf_get_allowed_db_settings() as $name => $config ) {
+			$name = (string) $name;
+
+			// A setting registered by another plugin may have a sanitizer that throws. Skip that setting rather
+			// than break the Site Health screen and the scheduled site health update.
+			try {
+				if ( acf_is_setting_managed( $name ) ) {
+					$usage['managed'][] = $name;
+					continue;
+				}
+
+				$stored = get_option( 'acf_' . $name, null );
+
+				if ( null === $stored ) {
+					continue;
+				}
+
+				// Compare with the default ACF loaded with, not acf_raw_setting(): saving a setting also changes it in
+				// memory, so in the same request that would compare the saved value with itself. Settings with no
+				// default (such as "enable_datastore") are off or empty unless saved.
+				$default   = acf()->get_default_setting( $name ) ?? '';
+				$sanitizer = $config['sanitize_callback'] ?? null;
+
+				if ( is_callable( $sanitizer ) ) {
+					$stored  = call_user_func( $sanitizer, $stored );
+					$default = call_user_func( $sanitizer, $default );
+				}
+
+				if ( $stored !== $default ) {
+					$usage['changed'][] = $name;
+				}
+			} catch ( \Throwable $e ) {
+				continue;
+			}
+		}
+
+		sort( $usage['changed'] );
+		sort( $usage['managed'] );
+
+		return $usage;
 	}
 }

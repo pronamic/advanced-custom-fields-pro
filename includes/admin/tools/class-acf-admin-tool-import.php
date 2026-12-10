@@ -197,6 +197,9 @@ if ( ! class_exists( 'ACF_Admin_Tool_Import' ) ) :
 				$post_type = acf_determine_internal_post_type( $to_import['key'] );
 				$post      = acf_get_internal_post_type_post( $to_import['key'], $post_type );
 
+				// Never trust an ID from the imported JSON, it may point to an unrelated post.
+				unset( $to_import['ID'] );
+
 				if ( $post ) {
 					$to_import['ID'] = $post->ID;
 				}

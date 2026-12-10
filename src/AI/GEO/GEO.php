@@ -421,4 +421,154 @@ class GEO {
 
 		return $formatted_value;
 	}
+
+	/**
+	 * Gets a sub field's value from a set of stored values.
+	 *
+	 * Tries the field key, then the original field name, then the field name.
+	 *
+	 * @since 6.8.13
+	 *
+	 * @param array $values    The stored values, for example a group value or a repeater row.
+	 * @param array $sub_field The sub field array.
+	 * @return mixed The value, or null if there is none.
+	 */
+	public static function get_sub_field_value( $values, $sub_field ) {
+		foreach ( array( 'key', '_name', 'name' ) as $index ) {
+			if ( isset( $sub_field[ $index ], $values[ $sub_field[ $index ] ] ) ) {
+				return $values[ $sub_field[ $index ] ];
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * Checks whether a schema property is a Schema.org type (for example HowToStep) rather than a property.
+	 *
+	 * @since 6.8.13
+	 *
+	 * @param string $schema_property The mapped schema property.
+	 * @return boolean
+	 */
+	public static function is_schema_type( $schema_property ) {
+		return 'Thing' === $schema_property || isset( SchemaData::get_type_hierarchy()[ $schema_property ] );
+	}
+
+	/**
+	 * Gets the JSON-LD output format of a field, falling back to the default for its type and property.
+	 *
+	 * @since 6.8.13
+	 *
+	 * @param array  $field      The field array.
+	 * @param string $field_type The field type name.
+	 * @return string The output format, empty if there is none.
+	 */
+	public static function get_field_output_format( $field, $field_type ) {
+		$output_format = $field['schema_output_format'] ?? '';
+
+		if ( empty( $output_format ) ) {
+			$output_format = Schema::get_default_output_format( $field_type, $field['schema_property'] ?? '' );
+		}
+
+		return $output_format;
+	}
+
+	/**
+	 * Formats the mapped sub fields of a set of values for JSON-LD.
+	 *
+	 * Sub fields with no schema property are never output.
+	 *
+	 * @since 6.8.13
+	 *
+	 * @param array   $values           The stored values, keyed by sub field key or name.
+	 * @param array   $sub_fields       The sub field arrays.
+	 * @param boolean $types_as_markers Whether a sub field mapped to a Schema.org type sets the @type, instead of being output as a property.
+	 * @return array An array with the 'type' (string or null) and the formatted 'data' keyed by property name.
+	 */
+	public static function format_sub_fields_for_jsonld( $values, $sub_fields, $types_as_markers = false ) {
+		$type = null;
+		$data = array();
+
+		foreach ( $sub_fields as $sub_field ) {
+			$sub_value       = self::get_sub_field_value( $values, $sub_field );
+			$schema_property = $sub_field['schema_property'] ?? '';
+
+			if ( null === $sub_value || empty( $schema_property ) ) {
+				continue;
+			}
+
+			if ( $types_as_markers && self::is_schema_type( $schema_property ) ) {
+				$type = $schema_property;
+				continue;
+			}
+
+			$formatted_value = self::format_field_value_for_jsonld( $sub_value, $sub_field );
+
+			if ( null !== $formatted_value ) {
+				// Parse qualified property (e.g., "Thing.name" -> "name") to strip type prefix.
+				$data[ Schema::get_property_name( $schema_property ) ] = $formatted_value;
+			}
+		}
+
+		return array(
+			'type' => $type,
+			'data' => $data,
+		);
+	}
+
+	/**
+	 * Formats a field holding a single set of sub fields (Group, Clone) for JSON-LD.
+	 *
+	 * @since 6.8.13
+	 *
+	 * @param mixed  $value      The field value.
+	 * @param array  $field      The field array.
+	 * @param string $field_type The field type name.
+	 * @return array|null The JSON-LD object, or null if there is nothing to output.
+	 */
+	public static function format_object_for_jsonld( $value, $field, $field_type ) {
+		if ( empty( $value ) || ! is_array( $value ) || empty( $field['sub_fields'] ) ) {
+			return null;
+		}
+
+		$data = self::format_sub_fields_for_jsonld( $value, $field['sub_fields'] )['data'];
+
+		if ( empty( $data ) ) {
+			return null;
+		}
+
+		$output_format = self::get_field_output_format( $field, $field_type );
+
+		return $output_format ? array_merge( array( '@type' => $output_format ), $data ) : $data;
+	}
+
+	/**
+	 * Formats one row of a field holding repeated sets of sub fields (Repeater, Flexible Content) for JSON-LD.
+	 *
+	 * A sub field mapped to a Schema.org type sets the row's @type. A row with a single property and no @type
+	 * collapses to that property's value.
+	 *
+	 * @since 6.8.13
+	 *
+	 * @param array       $row        The stored row values.
+	 * @param array       $sub_fields The sub field arrays of the row.
+	 * @param string|null $row_type   The @type to use unless a sub field sets one.
+	 * @return mixed The JSON-LD for the row, or null if there is nothing to output.
+	 */
+	public static function format_row_for_jsonld( $row, $sub_fields, $row_type = null ) {
+		$formatted = self::format_sub_fields_for_jsonld( $row, $sub_fields, true );
+		$row_type  = $formatted['type'] ?? $row_type;
+		$row_data  = $formatted['data'];
+
+		if ( $row_type ) {
+			$row_data = array_merge( array( '@type' => $row_type ), $row_data );
+		}
+
+		if ( count( $row_data ) === 1 && ! isset( $row_data['@type'] ) ) {
+			return reset( $row_data );
+		}
+
+		return empty( $row_data ) ? null : $row_data;
+	}
 }

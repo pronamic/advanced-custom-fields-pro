@@ -150,7 +150,7 @@ class REST_Save {
 		$values = $this->current_acf_values;
 
 		if ( ! acf_allow_unfiltered_html() ) {
-			$values = wp_kses_post_deep( $values );
+			$values = acf_kses_post_deep( $values );
 		}
 
 		// The values were submitted by the user, so check them as the post's save did. Otherwise

@@ -42,6 +42,15 @@ if ( ! class_exists( 'ACF_UI_Options_Page' ) ) {
 		public $cache_key_plural = 'acf_get_ui_options_page_posts';
 
 		/**
+		 * The ID of the site the options pages were registered for, or null before they are registered.
+		 *
+		 * @since 6.8.12
+		 *
+		 * @var integer|null
+		 */
+		private $registered_blog_id = null;
+
+		/**
 		 * The hook name for a singular post.
 		 *
 		 * @var string
@@ -84,6 +93,12 @@ if ( ! class_exists( 'ACF_UI_Options_Page' ) ) {
 
 			add_action( 'acf/init', array( $this, 'register_ui_options_pages' ), 6 );
 			add_action( 'acf/include_options_pages', array( $this, 'include_json_options_pages' ) );
+
+			// Keep the registry in sync when a page is removed or restored after acf/init.
+			// Removal runs last so other code on these hooks can still find the page in the registry.
+			add_action( 'acf/delete_ui_options_page', array( $this, 'unregister_ui_options_page' ), PHP_INT_MAX );
+			add_action( 'acf/trash_ui_options_page', array( $this, 'unregister_ui_options_page' ), PHP_INT_MAX );
+			add_action( 'acf/untrash_ui_options_page', array( $this, 'register_restored_ui_options_page' ) );
 		}
 
 		/**
@@ -134,7 +149,8 @@ if ( ! class_exists( 'ACF_UI_Options_Page' ) ) {
 		 * @since 6.2
 		 */
 		public function register_ui_options_pages() {
-			$child_pages = array();
+			$this->registered_blog_id = get_current_blog_id();
+			$child_pages              = array();
 
 			// Register parent pages first so that child pages can be registered properly.
 			foreach ( $this->get_posts( array( 'active' => true ) ) as $options_page ) {
@@ -150,6 +166,90 @@ if ( ! class_exists( 'ACF_UI_Options_Page' ) ) {
 
 			foreach ( $child_pages as $child_page ) {
 				acf_add_options_sub_page( $child_page );
+			}
+		}
+
+		/**
+		 * Checks whether the current site is not the one the options pages were registered for.
+		 *
+		 * Post IDs are per site, so a page changed on another site (inside switch_to_blog()) must not touch this site's
+		 * registry. ms_is_switched() is not enough: it is also true after switching to the site already in use.
+		 *
+		 * @return boolean
+		 */
+		private function is_on_another_site() {
+			return is_multisite() && null !== $this->registered_blog_id && get_current_blog_id() !== $this->registered_blog_id;
+		}
+
+		/**
+		 * Removes a deleted or trashed UI options page from the registry.
+		 *
+		 * @since 6.8.12
+		 *
+		 * @param array $options_page The UI options page, as it was before it was removed.
+		 * @return void
+		 */
+		public function unregister_ui_options_page( $options_page ) {
+			global $wpdb;
+
+			if ( $this->is_on_another_site() ) {
+				return;
+			}
+
+			// The delete and trash hooks fire even when another plugin blocks the operation (pre_delete_post or
+			// pre_trash_post), so only unregister the page once it is really gone or in the trash. Read the status
+			// from the database: the admin list runs this from deleted_post, before WordPress clears the post cache.
+			$post_status = $wpdb->get_var( $wpdb->prepare( "SELECT post_status FROM {$wpdb->posts} WHERE ID = %d", $options_page['ID'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The post cache is stale during deleted_post.
+			if ( in_array( $post_status, array( 'publish', 'acf-disabled' ), true ) ) {
+				return;
+			}
+
+			// Find the entry by ID, not by the slug or active setting passed in: those are the database values, and
+			// Local JSON or the acf/ui_options_page/registration_args filter can change them at registration.
+			// Pages added by other code have no ID, so they are never removed.
+			foreach ( acf_options_page()->get_pages() as $slug => $registered ) {
+				if ( isset( $registered['ID'] ) && (int) $registered['ID'] === (int) $options_page['ID'] ) {
+					acf_options_page()->remove_page( $slug );
+				}
+			}
+		}
+
+		/**
+		 * Registers a UI options page again after it is restored from the trash, if it is active.
+		 *
+		 * A restored page is added at the end of the registry; its original order returns on the next request.
+		 *
+		 * @since 6.8.12
+		 *
+		 * @param array $options_page The UI options page, as it was before it was restored.
+		 * @return void
+		 */
+		public function register_restored_ui_options_page( $options_page ) {
+			if ( $this->is_on_another_site() ) {
+				return;
+			}
+
+			// The page passed in is still the trashed version, and untrash_post() has switched off ACF's filters,
+			// which hides Local JSON. Load the active pages with the filters back on, so the restored page has the
+			// same settings as on acf/init, then put the filters back as they were.
+			$filters      = acf_enable_filters();
+			$active_pages = $this->get_posts( array( 'active' => true ) );
+			acf_enable_filters( $filters );
+
+			foreach ( $active_pages as $active_page ) {
+				if ( (int) $active_page['ID'] !== (int) $options_page['ID'] ) {
+					continue;
+				}
+
+				// Treat a "none" parent as top-level, as register_ui_options_pages() does.
+				$args = $this->get_options_page_args( $active_page );
+				if ( empty( $args['parent_slug'] ) || 'none' === $args['parent_slug'] ) {
+					$args['parent_slug'] = '';
+					acf_add_options_page( $args );
+				} else {
+					acf_add_options_sub_page( $args );
+				}
+				return;
 			}
 		}
 

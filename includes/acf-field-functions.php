@@ -1175,6 +1175,11 @@ function acf_update_field( $field, $specific = array() ) {
 
 	// Reduce save data if specific key list is provided.
 	if ( $specific ) {
+		// The partial save has no post type to check, so never update a post that isn't a field.
+		if ( $field['ID'] && get_post_type( (int) $field['ID'] ) !== 'acf-field' ) {
+			return $field;
+		}
+
 		$specific[] = 'ID';
 		$save       = acf_get_sub_array( $save, $specific );
 	}
@@ -1185,7 +1190,7 @@ function acf_update_field( $field, $specific = array() ) {
 
 	// Update or Insert, storing the serialized settings exactly as given.
 	$post_id = acf_insert_or_update_internal_post( $save );
-	if ( ! $field['ID'] ) {
+	if ( ! $field['ID'] || ( $post_id && ! is_wp_error( $post_id ) ) ) {
 		$field['ID'] = $post_id;
 	}
 

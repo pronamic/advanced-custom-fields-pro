@@ -330,7 +330,9 @@ if ( ! class_exists( 'acf_field_repeater' ) ) :
 			$value  = (int) $value;
 			$rows   = array();
 			$offset = 0;
-			$paged  = isset( $_POST['paged'] ) ? intval( $_POST['paged'] ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified elsewhere.
+
+			// Pages start at 1. A lower page would give a negative offset, loading rows that aren't stored.
+			$paged = max( 1, isset( $_POST['paged'] ) ? intval( $_POST['paged'] ) : 1 ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified elsewhere.
 
 			// Ensure pagination is disabled inside blocks.
 			if ( acf_get_data( 'acf_inside_rest_call' ) || doing_action( 'wp_ajax_acf/ajax/fetch-block' ) ) {
@@ -345,7 +347,8 @@ if ( ! class_exists( 'acf_field_repeater' ) ) :
 				}
 
 				if ( doing_action( 'wp_ajax_acf/ajax/query_repeater' ) ) {
-					$offset = ( $paged - 1 ) * $rows_per_page; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified elsewhere.
+					// Never start before the first row, so no more than the stored rows are loaded.
+					$offset = max( 0, ( $paged - 1 ) * $rows_per_page );
 					$value  = min( $value, $offset + $rows_per_page );
 				} else {
 					$value = min( $value, $rows_per_page );
@@ -1079,38 +1082,44 @@ if ( ! class_exists( 'acf_field_repeater' ) ) :
 		public function ajax_get_rows() {
 			$args = acf_request_args(
 				array(
-					'field_name'        => '',
-					'field_key'         => '',
-					'field_prefix'      => '',
-					'post_id'           => 0,
-					'rows_per_page'     => 0,
-					'refresh'           => false,
-					'nonce'             => '',
-					'options_page_slug' => '',
+					'post_id'       => 0,
+					'rows_per_page' => 0,
+					'refresh'       => false,
+					'nonce'         => '',
 				)
 			);
 
-			if ( ! acf_verify_ajax( $args['nonce'], $args['field_key'], true, 'repeater' ) ) {
+			// The nonce signs the field key, name, prefix and options page slug as rendered, so check the raw values,
+			// not acf_request_args()' wp_kses() output. See ACF_Repeater_Table::get_query_nonce_action().
+			$signed = array();
+			foreach ( array( 'field_key', 'field_name', 'field_prefix', 'options_page_slug' ) as $arg ) {
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Verified as part of the nonce below.
+				$signed[ $arg ] = isset( $_REQUEST[ $arg ] ) && is_string( $_REQUEST[ $arg ] ) ? wp_unslash( $_REQUEST[ $arg ] ) : '';
+			}
+
+			$field        = acf_is_field_key( $signed['field_key'] ) ? acf_get_field( $signed['field_key'] ) : false;
+			$nonce_action = ACF_Repeater_Table::get_query_nonce_action( $signed['field_key'], $signed['field_name'], $signed['field_prefix'], $signed['options_page_slug'] );
+
+			if ( empty( $field['type'] ) || 'repeater' !== $field['type'] || ! acf_verify_ajax( $args['nonce'], $nonce_action ) ) {
 				$error = array( 'error' => __( 'Invalid nonce.', 'acf' ) );
 				wp_send_json_error( $error, 401 );
 			}
 
 			$post_id_info = acf_decode_post_id( acf_get_valid_post_id( $args['post_id'] ) );
-			if ( ! acf_current_user_can_edit_in_context( $post_id_info, sanitize_text_field( $args['options_page_slug'] ) ) ) {
+			if ( ! acf_current_user_can_edit_in_context( $post_id_info, $signed['options_page_slug'] ) ) {
 				$error = array( 'error' => __( 'Sorry, you do not have permission to do that.', 'acf' ) );
 				wp_send_json_error( $error, 403 );
 			}
 
-			if ( '' === $args['field_name'] || '' === $args['field_key'] ) {
+			if ( '' === $signed['field_name'] ) {
 				$error = array( 'error' => __( 'Invalid field key or name.', 'acf' ) );
 				wp_send_json_error( $error, 404 );
 			}
 
-			$field    = acf_get_field( $args['field_key'] );
 			$post_id  = acf_get_valid_post_id( $args['post_id'] );
 			$response = array();
 
-			if ( ! $field || ! $post_id ) {
+			if ( ! $post_id ) {
 				$error = array( 'error' => __( 'There was an error retrieving the field.', 'acf' ) );
 				wp_send_json_error( $error, 404 );
 			}
@@ -1136,8 +1145,8 @@ if ( ! class_exists( 'acf_field_repeater' ) ) :
 			 * We have to swap out the field name and prefix with the ones sent via JS,
 			 * as the repeater could be inside a subfield.
 			 */
-			$field['name']   = $args['field_name'];
-			$field['prefix'] = $args['field_prefix'];
+			$field['name']   = $signed['field_name'];
+			$field['prefix'] = $signed['field_prefix'];
 			$field['value']  = acf_get_value( $post_id, $field );
 
 			if ( $args['refresh'] ) {
@@ -1148,6 +1157,8 @@ if ( ! class_exists( 'acf_field_repeater' ) ) :
 			// that sign themselves for it (such as basic uploader nonces) verify when the form is saved.
 			$field          = acf_prepare_field( $field );
 			$repeater_table = new ACF_Repeater_Table( $field );
+
+			$args['options_page_slug'] = $signed['options_page_slug'];
 
 			_acf_in_field_render(
 				$this->get_ajax_render_id( $args ),
@@ -1210,80 +1221,22 @@ if ( ! class_exists( 'acf_field_repeater' ) ) :
 				return null;
 			}
 
-			// Get output format with fallback.
-			$output_format = $field['schema_output_format'] ?? '';
-			if ( empty( $output_format ) ) {
-				$property      = $field['schema_property'] ?? '';
-				$output_format = \ACF\AI\GEO\Schema::get_default_output_format( $this->name, $property );
-			}
+			$output_format = \ACF\AI\GEO\GEO::get_field_output_format( $field, $this->name );
 
-			// Get all Schema.org types for type detection.
-			$all_types   = array_keys( \ACF\AI\GEO\SchemaData::get_type_hierarchy() );
-			$all_types[] = 'Thing';
+			// Rows get the output format as their @type. For ItemList, items don't get the @type directly (they get wrapped in ListItem).
+			$row_type = ( ! empty( $output_format ) && 'ItemList' !== $output_format ) ? $output_format : null;
 
 			$items = array();
 
-			// Process each row.
 			foreach ( $value as $row ) {
 				if ( ! is_array( $row ) ) {
 					continue;
 				}
 
-				$row_data = array();
-				$row_type = null;
+				$item = \ACF\AI\GEO\GEO::format_row_for_jsonld( $row, $field['sub_fields'], $row_type );
 
-				// Add @type to each row item if we have a specific output format.
-				// For ItemList, items don't get the @type directly (they get wrapped in ListItem).
-				if ( ! empty( $output_format ) && 'ItemList' !== $output_format ) {
-					$row_type = $output_format;
-				}
-
-				// Process each sub field in the row.
-				foreach ( $field['sub_fields'] as $sub_field ) {
-					// Get the sub field value - try both key and name.
-					$sub_value = $row[ $sub_field['key'] ] ?? $row[ $sub_field['_name'] ] ?? $row[ $sub_field['name'] ] ?? null;
-
-					if ( null === $sub_value ) {
-						continue;
-					}
-
-					// Check if sub field has a schema property mapping.
-					$schema_property = $sub_field['schema_property'] ?? '';
-
-					if ( empty( $schema_property ) ) {
-						// No schema property - skip this field for JSON-LD output.
-						continue;
-					}
-
-					// Check if schema_property is actually a Schema.org type (e.g., HowToStep).
-					// If so, use it as the row's @type instead of as a property.
-					if ( in_array( $schema_property, $all_types, true ) ) {
-						$row_type = $schema_property;
-						continue;
-					}
-
-					// Parse qualified property (e.g., "Thing.name" -> "name") to strip type prefix.
-					$property_name = \ACF\AI\GEO\Schema::get_property_name( $schema_property );
-
-					// Format the sub field value for JSON-LD.
-					$formatted_value = \ACF\AI\GEO\GEO::format_field_value_for_jsonld( $sub_value, $sub_field );
-
-					if ( null !== $formatted_value ) {
-						$row_data[ $property_name ] = $formatted_value;
-					}
-				}
-
-				// Add @type if we determined one.
-				if ( $row_type ) {
-					$row_data = array_merge( array( '@type' => $row_type ), $row_data );
-				}
-
-				// If row has only one property and no @type, extract just the value for cleaner output.
-				if ( count( $row_data ) === 1 && ! isset( $row_data['@type'] ) ) {
-					$items[] = reset( $row_data );
-				} elseif ( ! empty( $row_data ) ) {
-					// Only add row if it has content.
-					$items[] = $row_data;
+				if ( null !== $item ) {
+					$items[] = $item;
 				}
 			}
 

@@ -33,7 +33,7 @@ if ( ! class_exists( 'ACF_Form_Gutenberg' ) ) :
 			// Add actions.
 			add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_block_editor_assets' ) );
 
-			// Ignore validation during meta-box-loader AJAX request.
+			// Ignore validation during the block editor meta-box-loader request.
 			add_action( 'acf/validate_save_post', array( $this, 'acf_validate_save_post' ), 999 );
 		}
 
@@ -175,21 +175,58 @@ if ( ! class_exists( 'ACF_Form_Gutenberg' ) ) :
 		/**
 		 * acf_validate_save_post
 		 *
-		 * Ignore errors during the Gutenberg "save metaboxes" AJAX request.
+		 * Ignore errors during the Gutenberg "save metaboxes" request.
 		 * Allows data to save and prevent UX issues.
+		 *
+		 * When the block editor saves a post with classic metaboxes, it submits the
+		 * metabox forms in a separate POST to `post.php?post=X&action=edit&meta-box-loader=1&meta-box-loader-nonce=N`.
+		 * ACF has already validated the fields via AJAX before the block editor sends
+		 * that request, so the errors can be cleared here.
+		 *
+		 * This callback runs wherever `acf/validate_save_post` fires (front-end forms,
+		 * user, term, comment, options page and AJAX validation), so the `meta-box-loader`
+		 * query arg alone must not clear errors, or anyone could skip validation by
+		 * adding it to a URL. Errors are only cleared for an admin `post.php` request
+		 * that carries a valid `meta-box-loader` nonce (created by WordPress core for
+		 * the block editor) from a user who can edit the post being saved.
 		 *
 		 * @date    16/12/18
 		 * @since   5.8.0
+		 * @since   6.8.13 Requires an admin post.php request, a valid meta-box-loader nonce and permission to edit the post.
 		 *
 		 * @param   void
 		 * @return  void
 		 */
 		function acf_validate_save_post() {
+			// phpcs:disable WordPress.Security.NonceVerification -- The meta-box-loader nonce is verified below.
+			if ( ! is_admin() || ! isset( $GLOBALS['pagenow'] ) || 'post.php' !== $GLOBALS['pagenow'] ) {
+				return;
+			}
 
 			// Check if current request came from Gutenberg.
-			if ( isset( $_GET['meta-box-loader'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Verified elsewhere.
-				acf_reset_validation_errors();
+			if ( ! isset( $_GET['meta-box-loader'] ) ) {
+				return;
 			}
+
+			$nonce = isset( $_GET['meta-box-loader-nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['meta-box-loader-nonce'] ) ) : '';
+			if ( ! wp_verify_nonce( $nonce, 'meta-box-loader' ) ) {
+				return;
+			}
+
+			// The block editor sends post_ID in the metabox form body and post in the URL.
+			$post_id = 0;
+			if ( isset( $_POST['post_ID'] ) ) {
+				$post_id = absint( $_POST['post_ID'] );
+			} elseif ( isset( $_GET['post'] ) ) {
+				$post_id = absint( $_GET['post'] );
+			}
+			// phpcs:enable WordPress.Security.NonceVerification
+
+			if ( ! $post_id || ! acf_current_user_can_edit_post( $post_id ) ) {
+				return;
+			}
+
+			acf_reset_validation_errors();
 		}
 	}
 

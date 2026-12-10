@@ -117,6 +117,80 @@ function acf_rest_sanitize_user_sub_fields( $formatted_value, $raw_value, $sub_f
 }
 
 /**
+ * Applies a sub-field sanitizer to each Flexible Content row.
+ *
+ * Formatted rows are paired with raw rows by index, and either side's layout
+ * name can be wrong: an `acf/format_value` filter that removes and reindexes
+ * rows pairs a formatted row with another row's raw data, and a sub-field
+ * named `acf_fc_layout` overwrites the formatted name. The formatted name is
+ * used unless it doesn't match a layout, or the raw row's layout has such a
+ * sub-field and the formatted row has every one of that layout's sub-fields.
+ * Names resolve as in format_value(), so the last layout wins when names
+ * repeat.
+ *
+ * @since ACF 6.8.13
+ *
+ * @param array    $formatted_value     The formatted Flexible Content value.
+ * @param mixed    $raw_value           The raw Flexible Content value.
+ * @param array    $field               The Flexible Content field.
+ * @param callable $sanitize_sub_fields Called with ( $formatted_row, $raw_row, $sub_fields, '_name' ).
+ * @return array
+ */
+function acf_rest_sanitize_flexible_content_rows( $formatted_value, $raw_value, $field, $sanitize_sub_fields ) {
+	$raw_value = is_array( $raw_value ) ? $raw_value : array();
+	$layouts   = array_filter( array_column( $field['layouts'] ?? array(), 'sub_fields', 'name' ), 'is_array' );
+
+	// For layouts with a sub-field that overwrites `acf_fc_layout`, the keys format_value() writes to their rows.
+	$overwriting_layouts = array();
+	foreach ( $layouts as $layout_name => $sub_fields ) {
+		$keys = array();
+		foreach ( $sub_fields as $sub_field ) {
+			if ( is_array( $sub_field ) && ! acf_is_empty( $sub_field['name'] ?? '' ) ) {
+				$keys[ $sub_field['_name'] ?? $sub_field['name'] ] = true;
+			}
+		}
+
+		if ( isset( $keys['acf_fc_layout'] ) ) {
+			$overwriting_layouts[ $layout_name ] = $keys;
+		}
+	}
+
+	$is_layout = static function ( $layout_name ) use ( $layouts ) {
+		return ( is_string( $layout_name ) || is_int( $layout_name ) ) && isset( $layouts[ $layout_name ] );
+	};
+
+	foreach ( $formatted_value as $row_index => $formatted_row ) {
+		if ( ! is_array( $formatted_row ) ) {
+			continue;
+		}
+
+		$raw_row = array_key_exists( $row_index, $raw_value ) && is_array( $raw_value[ $row_index ] )
+			? $raw_value[ $row_index ]
+			: array();
+
+		$layout_name     = $formatted_row['acf_fc_layout'] ?? null;
+		$raw_layout_name = $raw_row['acf_fc_layout'] ?? null;
+
+		if ( $raw_layout_name !== $layout_name && $is_layout( $raw_layout_name ) ) {
+			$raw_layout_keys = $overwriting_layouts[ $raw_layout_name ] ?? null;
+			$is_overwritten  = null !== $raw_layout_keys && ! array_diff_key( $raw_layout_keys, $formatted_row );
+
+			if ( $is_overwritten || ! $is_layout( $layout_name ) ) {
+				$layout_name = $raw_layout_name;
+			}
+		}
+
+		if ( ! $is_layout( $layout_name ) ) {
+			continue;
+		}
+
+		$formatted_value[ $row_index ] = $sanitize_sub_fields( $formatted_row, $raw_row, $layouts[ $layout_name ], '_name' );
+	}
+
+	return $formatted_value;
+}
+
+/**
  * Replaces formatted User field data with REST-safe values based on the field definition.
  *
  * Recurses into Group, Clone, Repeater, and Flexible Content containers so
@@ -187,32 +261,12 @@ function acf_rest_sanitize_user_data( $formatted_value, $raw_value, $field ) {
 	}
 
 	if ( 'flexible_content' === $field['type'] ) {
-		$raw_value = is_array( $raw_value ) ? $raw_value : array();
-
-		foreach ( $formatted_value as $row_index => $formatted_row ) {
-			if ( ! is_array( $formatted_row ) ) {
-				continue;
-			}
-
-			$raw_row     = array_key_exists( $row_index, $raw_value ) && is_array( $raw_value[ $row_index ] )
-				? $raw_value[ $row_index ]
-				: array();
-			$layout_name = $formatted_row['acf_fc_layout'] ?? $raw_row['acf_fc_layout'] ?? '';
-
-			foreach ( $field['layouts'] ?? array() as $layout ) {
-				if ( ! isset( $layout['name'] ) || $layout_name !== $layout['name'] ) {
-					continue;
-				}
-
-				$formatted_value[ $row_index ] = acf_rest_sanitize_user_sub_fields(
-					$formatted_row,
-					$raw_row,
-					$layout['sub_fields'] ?? array(),
-					'_name'
-				);
-				break;
-			}
-		}
+		return acf_rest_sanitize_flexible_content_rows(
+			$formatted_value,
+			$raw_value,
+			$field,
+			'acf_rest_sanitize_user_sub_fields'
+		);
 	}
 
 	return $formatted_value;
@@ -250,9 +304,65 @@ function acf_format_value_for_rest( $value, $post_id, $field, $format = 'light' 
 acf_add_filter_variations( 'acf/rest/format_value_for_rest', array( 'type', 'name', 'key' ), 2 );
 
 /**
- * Reduces User field REST responses to IDs for requesters without the
- * `list_users` capability. Hooked into acf/rest/format_value_for_rest so
- * the sanitizer only runs for field types that can carry user data.
+ * Checks whether a value is, or contains in nested arrays, a `WP_User` object.
+ *
+ * @since ACF 6.8.13
+ *
+ * @param mixed $value The value to check.
+ * @return boolean
+ */
+function acf_rest_contains_user_object( $value ) {
+	if ( $value instanceof WP_User ) {
+		return true;
+	}
+
+	if ( is_array( $value ) ) {
+		foreach ( $value as $item ) {
+			if ( $item instanceof WP_User || ( is_array( $item ) && acf_rest_contains_user_object( $item ) ) ) {
+				return true;
+			}
+		}
+	}
+
+	return false;
+}
+
+/**
+ * Replaces any `WP_User` object in a formatted value with the user's ID.
+ *
+ * A backstop for values the field-definition walk in
+ * {@see acf_rest_sanitize_user_data()} doesn't model, such as third-party
+ * field types or filters that return user objects. Recurses into arrays only.
+ *
+ * @since ACF 6.8.13
+ *
+ * @param mixed $value_formatted The formatted field value.
+ * @return mixed
+ */
+function acf_rest_reduce_user_objects( $value_formatted ) {
+	if ( $value_formatted instanceof WP_User ) {
+		return (int) $value_formatted->ID;
+	}
+
+	// Scan first, so values without user objects aren't copied.
+	if ( is_array( $value_formatted ) && acf_rest_contains_user_object( $value_formatted ) ) {
+		array_walk_recursive(
+			$value_formatted,
+			static function ( &$item ) {
+				if ( $item instanceof WP_User ) {
+					$item = (int) $item->ID;
+				}
+			}
+		);
+	}
+
+	return $value_formatted;
+}
+
+/**
+ * Reduces user data in `standard` format REST responses to IDs for
+ * requesters without the `list_users` capability. Hooked into
+ * acf/rest/format_value_for_rest.
  *
  * @since ACF 6.8.7
  *
@@ -268,7 +378,11 @@ function acf_rest_apply_user_data_sanitizer( $value_formatted, $post_id, $field,
 		return $value_formatted;
 	}
 
-	if ( ! in_array( $field['type'], array( 'user', 'group', 'clone', 'repeater', 'flexible_content' ), true ) ) {
+	$user_data_types        = array( 'user', 'group', 'clone', 'repeater', 'flexible_content' );
+	$sanitize_by_definition = in_array( $field['type'], $user_data_types, true );
+
+	// Other field types only need work if a user object made it into the value.
+	if ( ! $sanitize_by_definition && ! acf_rest_contains_user_object( $value_formatted ) ) {
 		return $value_formatted;
 	}
 
@@ -277,7 +391,11 @@ function acf_rest_apply_user_data_sanitizer( $value_formatted, $post_id, $field,
 		return $value_formatted;
 	}
 
-	return acf_rest_sanitize_user_data( $value_formatted, $value, $field );
+	if ( $sanitize_by_definition ) {
+		$value_formatted = acf_rest_sanitize_user_data( $value_formatted, $value, $field );
+	}
+
+	return acf_rest_reduce_user_objects( $value_formatted );
 }
 add_filter( 'acf/rest/format_value_for_rest', 'acf_rest_apply_user_data_sanitizer', 10, 5 );
 
@@ -408,32 +526,12 @@ function acf_rest_sanitize_reference_data( $formatted_value, $raw_value, $field 
 	}
 
 	if ( 'flexible_content' === $field['type'] ) {
-		$raw_value = is_array( $raw_value ) ? $raw_value : array();
-
-		foreach ( $formatted_value as $row_index => $formatted_row ) {
-			if ( ! is_array( $formatted_row ) ) {
-				continue;
-			}
-
-			$raw_row     = array_key_exists( $row_index, $raw_value ) && is_array( $raw_value[ $row_index ] )
-				? $raw_value[ $row_index ]
-				: array();
-			$layout_name = $formatted_row['acf_fc_layout'] ?? $raw_row['acf_fc_layout'] ?? '';
-
-			foreach ( $field['layouts'] ?? array() as $layout ) {
-				if ( ! isset( $layout['name'] ) || $layout_name !== $layout['name'] ) {
-					continue;
-				}
-
-				$formatted_value[ $row_index ] = acf_rest_sanitize_reference_sub_fields(
-					$formatted_row,
-					$raw_row,
-					$layout['sub_fields'] ?? array(),
-					'_name'
-				);
-				break;
-			}
-		}
+		return acf_rest_sanitize_flexible_content_rows(
+			$formatted_value,
+			$raw_value,
+			$field,
+			'acf_rest_sanitize_reference_sub_fields'
+		);
 	}
 
 	return $formatted_value;

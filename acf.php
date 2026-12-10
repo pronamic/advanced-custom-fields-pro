@@ -9,7 +9,7 @@
  * Plugin Name:       Advanced Custom Fields PRO
  * Plugin URI:        https://www.advancedcustomfields.com
  * Description:       Customize WordPress with powerful, professional and intuitive fields.
- * Version:           6.8.12
+ * Version:           6.8.13
  * Author:            WP Engine
  * Author URI:        https://wpengine.com/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=advanced_custom_fields
  * Update URI:        https://www.advancedcustomfields.com/pro
@@ -45,7 +45,7 @@ if ( ! class_exists( 'ACF' ) ) {
 		 *
 		 * @var string
 		 */
-		public $version = '6.8.12';
+		public $version = '6.8.13';
 
 		/**
 		 * The plugin settings array.
@@ -53,6 +53,14 @@ if ( ! class_exists( 'ACF' ) ) {
 		 * @var array
 		 */
 		public $settings = array();
+
+		/**
+		 * The default settings, kept once ACF has set them up so they can be told apart from
+		 * values changed later in the request (acf_update_setting() changes $settings in place).
+		 *
+		 * @var array
+		 */
+		public $default_settings = array();
 
 		/**
 		 * The plugin data array.
@@ -243,6 +251,10 @@ if ( ! class_exists( 'ACF' ) ) {
 			if ( $first_activated_version && version_compare( $first_activated_version, '6.3', '>=' ) ) {
 				$this->settings['enable_shortcode'] = false;
 			}
+
+			// Keep the defaults now they're final (including the shortcode default above), before themes, plugins or the
+			// Settings page change any setting in memory.
+			$this->default_settings = $this->settings;
 
 			// Include core.
 			acf_include( 'includes/fields.php' );
@@ -756,6 +768,20 @@ if ( ! class_exists( 'ACF' ) ) {
 		public function update_setting( $name, $value ) {
 			$this->settings[ $name ] = $value;
 			return true;
+		}
+
+		/**
+		 * Returns a setting's default value, or null if it has no default.
+		 *
+		 * Unlike get_setting(), this isn't affected by acf_update_setting() calls made after ACF has loaded.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @param string $name The setting name.
+		 * @return mixed
+		 */
+		public function get_default_setting( $name ) {
+			return $this->default_settings[ $name ] ?? null;
 		}
 
 		/**

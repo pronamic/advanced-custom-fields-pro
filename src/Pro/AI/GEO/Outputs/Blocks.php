@@ -133,6 +133,14 @@ class Blocks {
 		 */
 		$debug = apply_filters( 'acf/schema/debug', false );
 
+		// Don't output if schema output is disabled. Checked at render time so a filter that turns it on after load still works.
+		if ( ! acf_get_setting( 'enable_schema' ) ) {
+			if ( $debug ) {
+				echo "<!-- ACF AI Block JSON-LD: Skipped (schema output disabled) -->\n";
+			}
+			return;
+		}
+
 		// Don't output JSON-LD in the block editor preview.
 		if ( $is_preview ) {
 			if ( $debug ) {
@@ -224,9 +232,10 @@ class Blocks {
 
 		// If no custom field objects were provided, get them from the block.
 		if ( null === $field_objects ) {
-			// Get all ACF field objects with values for this block.
-			// Use get_field_objects() to get both field metadata and values in a single call.
-			$field_objects = get_field_objects( $block['id'], false );
+			// Get the block's field objects with their values. Unlike get_field_objects(), this only follows
+			// references to the block's own fields and local fields, so stored block data can't make it
+			// look up a field per reference.
+			$field_objects = _acf_get_block_meta_field_objects( $block );
 		}
 
 		if ( ! $field_objects || ! is_array( $field_objects ) ) {

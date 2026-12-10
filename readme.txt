@@ -2,9 +2,9 @@
 Contributors: deliciousbrains, wpengine, elliotcondon, mattshaw, lgladdy, antpb, johnstonphilip, dalewilliams, polevaultweb
 Tags: acf, fields, custom fields, meta, repeater
 Requires at least: 6.2
-Tested up to: 7.1.5
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 6.8.12
+Stable tag: 6.8.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,16 +101,58 @@ ACF includes an optional email signup to receive plugin updates and news. No dat
 
 == Changelog ==
 
+= 6.8.13 =
+* Release Date 9th December 2026*
+
+* Security - Improved HTML escaping and DOM handling in ACF's field JavaScript to prevent potential stored XSS vulnerabilities
+* Security - Hardened JavaScript form serialization, Link fields, Flexible Content fields, and ACF Blocks V3 to prevent client-side prototype pollution
+* Security - Hardened WYSIWYG field markup rendering to prevent potential HTML attribute injection and PHP 8 errors from special characters in field names
+* Security - Front-end forms registered with `acf_register_form()` now require a valid render token (controlled by `acf/form/primary_ttl`) matching the form's ID and target `post_id`. Allowing a registered form's target to change between render and submit can be enabled with the new `acf/form/allow_registered_target_change` filter. Thanks to Michael Kim (@seslo82) for the responsible disclosure
+* Security - Front-end `acf_form()` tokens are now bound to the current site on multisite networks and enforce stricter validation. Setting `acf/form/meta_ttl` to `0` or less now disables sibling-form token merging without affecting the primary form. Sites that cache pages containing front-end forms should clear their page cache after updating
+* Security - Front-end `acf_form()` submissions and AJAX field validation now scope validation to fields granted by the rendered form or editable by the current user, with consistent capability and field group checks across form contexts. Custom forms that call `acf/validate_save_post` without an `acf_form()` token can opt out with the new `acf/form/skip_ajax_grant_check` filter
+* Security - AJAX field validation now enforces a default limit of 100 unlisted top-level field keys per request (customizable with the new `acf/validate_save_post/max_keys` filter; server-signed form keys do not count toward the limit). In ACF PRO, ACF Blocks now validate, save, and generate JSON-LD only for fields belonging to the block's field groups or local fields, customizable with the `acf/form/block/allowed_field_keys` filter
+* Security - Block editor metabox validation handling now verifies request nonces and post edit permissions, ensuring field validation cannot be bypassed
+* Security - `acf_form()` now validates the request host when building its default post-submission `return` URL, falling back to `home_url()` unless the host is permitted by WordPress's `allowed_redirect_hosts` filter
+* Security - When the `[acf]` shortcode displays fields outside a post or term (such as options pages, users, comments, or sites), ACF now verifies that the content's author has `edit_others_posts` (or `edit_user` for their own profile), and restricts `[acf]` shortcode execution in untrusted contexts and nested field values. Terms in non-public taxonomies are also blocked, and comment and site fields now require `allow_in_bindings` to be explicitly enabled. Behavior can be customized with the new `acf/shortcode/cross_object_capability`, `acf/shortcode/prevent_access_to_non_public_fields`, and `acf/shortcode/prevent_access_in_field_values` filters
+* Security - Password fields can no longer be displayed through the `[acf]` shortcode or ACF block bindings. Both the `[acf]` shortcode and ACF block bindings now verify field ownership and visibility before formatting values, and fields created through the `acf/register-field-group` Ability now default `allow_in_bindings` to `false`
+* Security - The `[acf]` shortcode no longer displays fields from WooCommerce orders. The `acf/shortcode/prevent_access_to_fields_on_non_public_posts` filter now receives the decoded post ID array as a second argument so sites opting out for non-public posts can still keep WooCommerce orders blocked
+* Security - Added recursion protection to the `[acf]` shortcode to prevent infinite loops when rendering nested field values. In previews, a notice is shown instead and can be customized with the new `acf/shortcode/recursion_message` filter
+* Security - Taxonomy fields with "Save Terms" enabled now enforce the taxonomy's `assign_terms` capability on posts and WooCommerce orders (except in front-end `acf_form()` submissions) and restrict saving post-attached taxonomies from user, comment, and term screens unless the user can edit posts of those post types (use a dedicated taxonomy not attached to post types for user, comment, or term fields). Saves made with `update_field()`, WP-CLI, or cron are not checked, and the new `acf/fields/taxonomy/allow_save_terms` filter can override this behavior
+* Security - User fields no longer read, write, or delete protected WordPress user meta keys used for roles, capabilities, and authentication (such as `capabilities`, `user_level`, `session_tokens`, and `_application_passwords`). Sites that previously mapped an ACF field to one of these keys will no longer be able to read or update it through ACF
+* Security - Saving ACF fields during user profile updates now requires the current user to have the `edit_user` capability for the user being updated. Custom roles or plugins that update other users via `wp_update_user()` must grant `edit_user` for ACF fields to save
+* Security - Hardened REST API response sanitization for `acf_format=standard` so Flexible Content rows consistently enforce user and reference visibility rules, and any `WP_User` object returned by a field type or filter is reduced to a user ID for requesters without the `list_users` capability
+* Security - File upload validation now consistently uses the server-determined target field so configured file type, size, and image dimension limits cannot be bypassed
+* Security - Gallery field AJAX endpoints now require authentication and verify attachment read permissions via `acf_current_user_can_read_post()`. Attachment ACF fields in the Media Modal and Gallery sidebar are now only shown to users who can edit the attachment
+* Security - Hardened paginated Repeater AJAX requests by binding request nonces to the field and options page context and validating pagination bounds
+* Security - ACF Blocks registered with a `post_types` restriction now enforce that restriction server-side during block editor AJAX and REST rendering (while continuing to allow synced patterns). This can be customized with the new `acf/blocks/allow_block_type_on_post` filter, and rendering restricted blocks outside a post context now requires `acf/blocks/render_capability`
+* Security - ACF now checks object-level edit permissions for the specific WooCommerce order (requiring order edit capabilities or `manage_woocommerce`), rather than checking only the role-level `edit_shop_orders` capability
+* Security - Importing field groups, post types, taxonomies, or options pages via the Admin Import tool or WP-CLI now ignores raw IDs in imported JSON, and internal post updates and field group duplication now verify the target post type
+* Security - "Export as PHP" now consistently escapes exported post type and taxonomy strings in the generated PHP code
+* Security - User field AJAX queries now enforce pagination bounds and cap client-requested page sizes at 100 (customizable via the new `acf/ajax/query/per_page_max` filter; server-side query arg filters remain unrestricted)
+* Security - Relationship field AJAX queries and `acf_get_grouped_posts()` now sanitize and deduplicate requested post types
+* Enhancement - The ACF Site Health info section now reports whether the Settings page is enabled and displays "Enabled" or "Disabled" consistently for ACF feature toggles
+* Fix - Multi-selecting ACF Blocks V3 in the block editor no longer causes blocks to overwrite each other's attributes and field values
+* Fix - Moving an ACF Block V3 form between the sidebar and the Expanded Editor no longer clears saved field values that the re-rendered form cannot resolve, such as relational fields pointing to trashed posts
+* Fix - The WordPress media modal in the block editor no longer breaks when an ACF Block triggers a nested REST request during editor preload
+* Fix - Checkbox fields with "Allow Custom" enabled now save and sync custom values properly instead of saving `"on"` when using the ACF PRO datastore, and keep custom inputs disabled while hidden by conditional logic
+* Fix - ACF Block JSON-LD output now respects the `enable_schema` setting, and Clone and Flexible Content fields now output only sub fields mapped to a Schema.org property in JSON-LD
+* Fix - Post previews now load ACF field values from the current user's autosave when it has ACF data and is at least as recent as the post, falling back to the post's saved values instead of loading another user's autosave or an empty revision
+* Fix - Deleting or trashing a UI Options Page now removes it from the options page registry for the remainder of the request, and restoring one re-registers it
+* Fix - The Conditional Logic picker for User fields now loads additional pages of users when scrolling instead of repeating the first page
+* Fix - Ampersands in field values and ACF Block data are no longer corrupted by `wp_kses()` on WordPress 7.2 and later
+* Fix - Taxonomy fields in ACF Blocks with "Load Terms" or "Save Terms" enabled no longer overwrite the block's saved term selections or write orphaned term relationships to object ID 0
+* Fix - WYSIWYG fields in block editor meta boxes no longer appear blank and uneditable in the Visual tab when the block editor moves or remounts the meta box
+
 = 6.8.12 =
 *Release Date 19th November 2026*
 
-* Security - `<script>` tags in ACF Block preview HTML, including ones that load an external file, no longer run in the block editor unless the block opts in with `allowDangerousPreviewScripts` in `block.json` (or `allow_dangerous_preview_scripts` in `acf_register_block_type()`), or the site opts in with the new `acf/blocks/allow_dangerous_preview_scripts` filter
+* Security - `script` tags in ACF Block preview HTML, including ones that load an external file, no longer run in the block editor unless the block opts in with `allowDangerousPreviewScripts` in `block.json` (or `allow_dangerous_preview_scripts` in `acf_register_block_type()`), or the site opts in with the new `acf/blocks/allow_dangerous_preview_scripts` filter
 * Security - The `[acf]` shortcode no longer shows fields from draft or private posts referenced by a prefixed ID such as `post_123` when used inside an ACF Block, or outside the loop such as in a widget on a 404 or search page
 * Security - Icon Picker fields set to return an icon string no longer reveal the URLs of private Media Library images in the REST API
 * New - ACF now has a new Settings page with a Features tab for turning ACF features on and off without code. In ACF PRO, the License and Updates screens are now tabs on this page. Settings defined in code are shown as "Managed via code" and can't be changed in the UI
-* New - Developers can add their own tabs, sections and fields to the Settings page with the new `acf/settings_page/tabs`, `acf/settings_page/general/sections` and `acf/settings_page/general/{$section}/fields` filters. The Features tab can be hidden with the new acf/settings/show_settings filter
+* New - Developers can add their own tabs, sections and fields to the Settings page with the new `acf/settings_page/tabs`, `acf/settings_page/general/sections` and `acf/settings_page/general/{$section}/fields` filters. The Features tab can be hidden with the new `acf/settings/show_settings` filter
 * New - ACF Abilities are now enabled by default for all field groups, post types and taxonomies on WordPress 6.9 and later. They can be turned off for each object, or for the whole site from the Settings page. The `enable_acf_ai` setting has been renamed to `enable_abilities`, and existing `allow_ai_access` values are not carried over
-* Enhancement - The "Edit Block" button text on ACF Blocks V3 that turn off the preview with "renderPreview": false can now be changed with acf.placeholderButtonText in block.json or the new acf/blocks/default_placeholder_button_text filter
+* Enhancement - The "Edit Block" button text on ACF Blocks V3 that turn off the preview with "renderPreview": false can now be changed with acf.placeholderButtonText in block.json or the new `acf/blocks/default_placeholder_button_text` filter
 * New - ACF Blocks registered with `acf_register_block_type()` can now set the InnerBlocks `default_block` and `direct_insert` options
 * Enhancement - ACF Abilities now publish valid JSON Schema, so MCP clients such as ChatGPT can discover and use them. Schemas now describe conditional logic, Repeater and Group sub fields, and Flexible Content layouts
 * Enhancement - Breaking change: generated post type and taxonomy ability names now include the object type, so they no longer collide. For example, `acf/create-book` is now `acf/create-book-post` and `acf/books` is now `acf/list-book-posts`. Agent prompts and MCP configurations that use the old names need updating

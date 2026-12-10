@@ -596,7 +596,7 @@ class ACF_Rest_Api {
 
 			// Sanitize field data for users without unfiltered_html capability.
 			if ( ! acf_allow_unfiltered_html() ) {
-				$data = wp_kses_post_deep( $data );
+				$data = acf_kses_post_deep( $data );
 			}
 
 			_acf_save_submitted_values(

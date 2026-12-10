@@ -282,7 +282,7 @@ if ( ! class_exists( 'acf_form_comment' ) ) :
 					return $comment_id;
 				}
 
-				$_POST['acf'] = wp_kses_post_deep( $_POST['acf'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized with wp_kses_post_deep().
+				$_POST['acf'] = acf_kses_post_deep( $_POST['acf'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Unslashed downstream by update handlers.
 			}
 
 			// validate and save

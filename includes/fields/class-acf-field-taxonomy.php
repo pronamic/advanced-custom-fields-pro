@@ -303,38 +303,38 @@ if ( ! class_exists( 'acf_field_taxonomy' ) ) :
 				$type    = $decoded['type'];
 				$id      = $decoded['id'];
 
-				if ( $type === 'block' ) {
-					// Get parent block...
-				}
+				// Blocks have no terms, so keep the block's saved value.
+				if ( $type !== 'block' ) {
 
-				// get terms
-				$term_ids = wp_get_object_terms(
-					$id,
-					$field['taxonomy'],
-					array(
-						'fields'  => 'ids',
-						'orderby' => 'none',
-					)
-				);
+					// get terms
+					$term_ids = wp_get_object_terms(
+						$id,
+						$field['taxonomy'],
+						array(
+							'fields'  => 'ids',
+							'orderby' => 'none',
+						)
+					);
 
-				// bail early if no terms
-				if ( empty( $term_ids ) || is_wp_error( $term_ids ) ) {
-					return false;
-				}
-
-				// sort
-				if ( ! empty( $value ) ) {
-					$order = array();
-
-					foreach ( $term_ids as $i => $v ) {
-						$order[ $i ] = array_search( $v, $value );
+					// bail early if no terms
+					if ( empty( $term_ids ) || is_wp_error( $term_ids ) ) {
+						return false;
 					}
 
-					array_multisort( $order, $term_ids );
-				}
+					// sort
+					if ( ! empty( $value ) ) {
+						$order = array();
 
-				// update value
-				$value = $term_ids;
+						foreach ( $term_ids as $i => $v ) {
+							$order[ $i ] = array_search( $v, $value );
+						}
+
+						array_multisort( $order, $term_ids );
+					}
+
+					// update value
+					$value = $term_ids;
+				}
 			}
 
 			// convert back from array if neccessary
@@ -351,6 +351,9 @@ if ( ! class_exists( 'acf_field_taxonomy' ) ) :
 		 * Filters the field value before it is saved into the database.
 		 *
 		 * @since 3.6
+		 * @since 6.8.13 When the current user may not save terms, the object's terms don't change, and the field
+		 *               keeps its stored value, or in a Repeater or Flexible Content row, only terms it already had in
+		 *               any row.
 		 *
 		 * @param  mixed   $value   The value which will be saved in the database.
 		 * @param  integer $post_id The post_id of which the value will be saved.
@@ -358,6 +361,23 @@ if ( ! class_exists( 'acf_field_taxonomy' ) ) :
 		 * @return mixed $value The modified value.
 		 */
 		public function update_value( $value, $post_id, $field ) {
+			$is_submitted   = (bool) acf_get_data( 'acf_saving_submitted_values' );
+			$can_save_terms = ! $field['save_terms'] || $this->is_save_terms_allowed( $post_id, $field, $is_submitted, (bool) acf_get_data( 'acf_saving_front_end_form' ) );
+
+			if ( ! $can_save_terms ) {
+				// Keep the stored value when a filter blocked a value saved by code, and for submitted values that aren't
+				// in a row. Rows can move, so they keep the selections they already had instead.
+				if ( ! $is_submitted || ! $this->is_in_row( $field ) ) {
+					return acf_get_metadata_by_field( _acf_get_stored_values_post_id( $post_id ), $field );
+				}
+
+				$selected = $this->get_selected_term_ids( $post_id, $field );
+				$is_kept  = function ( $id ) use ( $selected ) {
+					return is_numeric( $id ) && in_array( (int) $id, $selected, true );
+				};
+
+				$value = is_array( $value ) ? array_values( array_filter( $value, $is_kept ) ) : ( $is_kept( $value ) ? $value : '' );
+			}
 
 			if ( is_array( $value ) ) {
 				$value = array_filter( $value );
@@ -365,8 +385,8 @@ if ( ! class_exists( 'acf_field_taxonomy' ) ) :
 
 			acf_update_bidirectional_values( acf_get_array( $value ), $post_id, $field, 'term' );
 
-			// save_terms if enabled.
-			if ( $field['save_terms'] ) {
+			// save_terms if enabled, and the current user may save terms to this object.
+			if ( $field['save_terms'] && $can_save_terms && acf_decode_post_id( $post_id )['type'] !== 'block' ) {
 
 				// vars
 				$taxonomy = $field['taxonomy'];
@@ -409,13 +429,17 @@ if ( ! class_exists( 'acf_field_taxonomy' ) ) :
 				 * Although not fully supported by WordPress, non "post" objects may use the term relationships table.
 				 * Sharing taxonomies across object types is discouraged, but unique taxonomies work well.
 				 * Note: Do not attempt to restrict to "post" only. This has been attempted in 5.8.9 and later reverted.
+				 * Submitted values are permission checked in update_value() before they're added to $save_post_terms,
+				 * see is_save_terms_allowed().
 				 */
 				$decoded = acf_decode_post_id( $post_id );
 				$type    = $decoded['type'];
 				$id      = $decoded['id'];
 
+				// Blocks have no terms. Post meta blocks save with their post.
 				if ( $type === 'block' ) {
-					// Get parent block...
+					$this->save_post_terms = array();
+					return;
 				}
 
 				// Loop over taxonomies and save terms.
@@ -426,6 +450,217 @@ if ( ! class_exists( 'acf_field_taxonomy' ) ) :
 				// Reset storage.
 				$this->save_post_terms = array();
 			}
+		}
+
+		/**
+		 * Checks whether a Save Terms field may save its value, and its terms, to an object.
+		 *
+		 * Only form and REST API saves are checked, not update_field(), WP-CLI or cron. Users, comments and terms
+		 * share the term relationships table with posts, so when a post type uses the taxonomy, they need edit access
+		 * to every post type that uses it, and its assign_terms capability. Posts and orders need the taxonomy's
+		 * assign_terms capability, except in front-end acf_form() submissions. Other objects aren't checked.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @param integer|string $post_id The ACF post ID being saved.
+		 * @param array          $field   The field array.
+		 * @param boolean        $check   Whether the value was submitted and should be checked.
+		 * @param boolean        $is_form Whether the value was submitted through a front-end acf_form().
+		 * @return boolean
+		 */
+		private function is_save_terms_allowed( $post_id, $field, $check, $is_form ) {
+			$taxonomy = (string) $field['taxonomy'];
+			$tax      = get_taxonomy( $taxonomy );
+			$allowed  = true;
+
+			// Terms in a taxonomy that doesn't exist can't be saved anyway.
+			if ( $check && $tax ) {
+				$decoded = acf_decode_post_id( $post_id );
+
+				switch ( $decoded['type'] ) {
+					case 'user':
+					case 'comment':
+					case 'term':
+						$allowed = $this->current_user_can_save_terms_to_shared_object( $tax );
+						break;
+					case 'post':
+					case 'woo_order':
+						$allowed = $is_form || current_user_can( $tax->cap->assign_terms );
+						break;
+					default:
+						// Options pages, blocks and other objects aren't checked.
+						break;
+				}
+			}
+
+			/**
+			 * Filters whether a Taxonomy field with Save Terms enabled may save its value, and its terms, to an object.
+			 *
+			 * When false, the object's terms aren't changed and the field keeps its stored value. Saves that
+			 * aren't checked are passed as allowed.
+			 *
+			 * @since 6.8.13
+			 *
+			 * @param boolean        $allowed  Whether the field may save its terms.
+			 * @param integer|string $post_id  The ACF post ID being saved, such as 123, "user_2" or "term_3".
+			 * @param string         $taxonomy The field's taxonomy.
+			 * @param array          $field    The field array.
+			 */
+			return (bool) apply_filters( 'acf/fields/taxonomy/allow_save_terms', $allowed, $post_id, $taxonomy, $field );
+		}
+
+		/**
+		 * Checks whether the current user may save terms in a taxonomy to a user, comment or term.
+		 *
+		 * Those terms are also assigned to the post with the same ID, so when a post type uses the taxonomy, the
+		 * current user needs to be able to edit every post of every post type that uses it, and to assign its terms.
+		 * Post types without map_meta_cap don't have the published and private capabilities, so their
+		 * edit_post capability is checked as a primitive capability, as WordPress does.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @param WP_Taxonomy $tax The taxonomy.
+		 * @return boolean
+		 */
+		private function current_user_can_save_terms_to_shared_object( $tax ) {
+			$uses_post_type = false;
+
+			foreach ( (array) $tax->object_type as $object_type ) {
+				// Attachment taxonomies can be registered for a MIME type, such as "attachment:image".
+				$post_type = strtok( (string) $object_type, ':' );
+
+				if ( ! $post_type || ! post_type_exists( $post_type ) ) {
+					continue;
+				}
+
+				$uses_post_type   = true;
+				$post_type_object = get_post_type_object( $post_type );
+				$cap              = $post_type_object->cap;
+
+				if ( ! $post_type_object->map_meta_cap ) {
+					if ( ! $this->current_user_has_primitive_cap( $cap->edit_post ) ) {
+						return false;
+					}
+
+					continue;
+				}
+
+				foreach ( array( 'edit_others_posts', 'edit_published_posts', 'edit_private_posts' ) as $name ) {
+					if ( ! current_user_can( $cap->$name ) ) {
+						return false;
+					}
+				}
+			}
+
+			// No post can have terms in a taxonomy no post type uses, so assign_terms isn't needed. Its default,
+			// edit_posts, would block subscribers and registrants.
+			return ! $uses_post_type || current_user_can( $tax->cap->assign_terms );
+		}
+
+		/**
+		 * Checks whether the current user has a primitive capability, as WP_User::has_cap() does after mapping.
+		 *
+		 * current_user_can() treats a default-named edit_post capability as a meta capability that needs a post ID.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @param string $cap The primitive capability.
+		 * @return boolean
+		 */
+		private function current_user_has_primitive_cap( $cap ) {
+			$user = wp_get_current_user();
+
+			if ( ! $user->exists() || '' === (string) $cap || 'do_not_allow' === $cap ) {
+				return false;
+			}
+
+			if ( is_multisite() && is_super_admin( $user->ID ) ) {
+				return true;
+			}
+
+			/** This filter is documented in wp-includes/class-wp-user.php */
+			$capabilities = apply_filters( 'user_has_cap', $user->allcaps, array( $cap ), array( $cap, $user->ID ), $user );
+
+			return ! empty( $capabilities[ $cap ] );
+		}
+
+		/**
+		 * Checks whether a field is saved in a Repeater or Flexible Content row, at any depth.
+		 *
+		 * Rows add their index to the names of their sub fields, as in "rows_0_terms", while Group and Clone sub
+		 * fields only add their parent's name. Names that can't be told apart, such as one under a Group whose own
+		 * name has a number segment, count as rows.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @param array $field The field array.
+		 * @return boolean
+		 */
+		private function is_in_row( $field ) {
+			$name  = (string) ( $field['name'] ?? '' );
+			$_name = (string) ( $field['_name'] ?? '' );
+
+			if ( '' === $_name ) {
+				return true;
+			}
+
+			if ( $name === $_name ) {
+				return false;
+			}
+
+			$suffix = '_' . $_name;
+			$prefix = (string) substr( $name, 0, -strlen( $suffix ) );
+
+			// A name that doesn't end with the field's own name was changed by other code.
+			if ( '' === $prefix || $prefix . $suffix !== $name ) {
+				return true;
+			}
+
+			return (bool) preg_match( '/(^|_)\d+(_|$)/', $prefix );
+		}
+
+		/**
+		 * Returns the term IDs in a submitted or stored value.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @param mixed $value A term ID, or an array of term IDs.
+		 * @return integer[]
+		 */
+		private function get_term_ids( $value ) {
+			$ids = array();
+
+			foreach ( acf_get_array( $value ) as $id ) {
+				if ( is_numeric( $id ) && (int) $id > 0 ) {
+					$ids[] = (int) $id;
+				}
+			}
+
+			return $ids;
+		}
+
+		/**
+		 * Returns the term IDs a field had selected on an object before the current save, in any row, plus the
+		 * terms it loads from the object when Load Terms is enabled.
+		 *
+		 * @since 6.8.13
+		 *
+		 * @param integer|string $post_id The ACF post ID being saved.
+		 * @param array          $field   The field array.
+		 * @return integer[]
+		 */
+		private function get_selected_term_ids( $post_id, $field ) {
+			$ids = array_keys( _acf_get_stored_ids_for_field( $post_id, $field ) );
+
+			// Users, comments and terms share the term relationships table with posts, so only posts and orders have terms of their own to load.
+			$decoded = acf_decode_post_id( _acf_get_stored_values_post_id( $post_id ) );
+
+			if ( $field['load_terms'] && in_array( $decoded['type'], array( 'post', 'woo_order' ), true ) && is_numeric( $decoded['id'] ) && $decoded['id'] ) {
+				$term_ids = wp_get_object_terms( (int) $decoded['id'], $field['taxonomy'], array( 'fields' => 'ids' ) );
+				$ids      = is_array( $term_ids ) ? array_merge( $ids, $term_ids ) : $ids;
+			}
+
+			return $this->get_term_ids( $ids );
 		}
 
 		/**

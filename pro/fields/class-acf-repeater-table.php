@@ -155,6 +155,50 @@ class ACF_Repeater_Table {
 	}
 
 	/**
+	 * Returns the nonce action for loading a paginated repeater's rows over AJAX.
+	 *
+	 * Signs the values a repeater's rows are loaded with, so a request can only load the value the repeater
+	 * was rendered with, and only claim the capability of the options page it was rendered on.
+	 *
+	 * @since 6.8.13
+	 *
+	 * @param string $field_key         The repeater's field key.
+	 * @param string $field_name        The name the repeater's value is loaded with.
+	 * @param string $field_prefix      The repeater's input prefix, such as `acf` or `acf[field_123]`.
+	 * @param string $options_page_slug The menu slug of the options page the repeater was rendered on, or an empty string.
+	 * @return string
+	 */
+	public static function get_query_nonce_action( $field_key, $field_name, $field_prefix, $options_page_slug = '' ) {
+		$parts = array( (string) $field_key, (string) $field_name, (string) $field_prefix, (string) $options_page_slug );
+
+		// Prefix each part with its length, so different parts can't produce the same action.
+		$parts = array_map(
+			function ( $part ) {
+				return strlen( $part ) . ':' . $part;
+			},
+			$parts
+		);
+
+		return 'acf_field_repeater_query_' . implode( '|', $parts );
+	}
+
+	/**
+	 * Returns the menu slug of the options page being displayed, or an empty string.
+	 *
+	 * Options pages localize their slug for the Repeater's JS, which sends it with each row query, so the
+	 * nonce is signed for exactly that slug.
+	 *
+	 * @since 6.8.13
+	 *
+	 * @return string
+	 */
+	private static function get_rendering_options_page_slug() {
+		$data = acf_get_instance( 'ACF_Assets' )->data;
+
+		return isset( $data['options_page_slug'] ) && is_string( $data['options_page_slug'] ) ? $data['options_page_slug'] : '';
+	}
+
+	/**
 	 * Renders the full repeater table.
 	 *
 	 * @since 6.0.0
@@ -175,7 +219,7 @@ class ACF_Repeater_Table {
 			$div['data-per_page']   = $this->field['rows_per_page'];
 			$div['data-total_rows'] = $this->field['total_rows'];
 			$div['data-orig_name']  = $this->field['orig_name'];
-			$div['data-nonce']      = wp_create_nonce( 'acf_field_' . $this->field['type'] . '_' . $this->field['key'] );
+			$div['data-nonce']      = wp_create_nonce( self::get_query_nonce_action( $this->field['key'], $this->field['orig_name'], $this->field['prefix'], self::get_rendering_options_page_slug() ) );
 		}
 
 		if ( empty( $this->value ) ) {

@@ -54,13 +54,8 @@ if ( ! class_exists( 'acf_field_gallery' ) ) :
 
 			// actions
 			add_action( 'wp_ajax_acf/fields/gallery/get_attachment', array( $this, 'ajax_get_attachment' ) );
-			add_action( 'wp_ajax_nopriv_acf/fields/gallery/get_attachment', array( $this, 'ajax_get_attachment' ) );
-
 			add_action( 'wp_ajax_acf/fields/gallery/update_attachment', array( $this, 'ajax_update_attachment' ) );
-			add_action( 'wp_ajax_nopriv_acf/fields/gallery/update_attachment', array( $this, 'ajax_update_attachment' ) );
-
 			add_action( 'wp_ajax_acf/fields/gallery/get_sort_order', array( $this, 'ajax_get_sort_order' ) );
-			add_action( 'wp_ajax_nopriv_acf/fields/gallery/get_sort_order', array( $this, 'ajax_get_sort_order' ) );
 
 			add_filter( 'acf/validate_attachment/type=gallery', 'acf_validate_is_image_attachment', 10, 5 );
 		}
@@ -80,8 +75,10 @@ if ( ! class_exists( 'acf_field_gallery' ) ) :
 			// localize
 			acf_localize_text(
 				array(
-					'Add Image to Gallery'      => __( 'Add Image to Gallery', 'acf' ),
-					'Maximum selection reached' => __( 'Maximum selection reached', 'acf' ),
+					'Add Image to Gallery'            => __( 'Add Image to Gallery', 'acf' ),
+					'Maximum selection reached'       => __( 'Maximum selection reached', 'acf' ),
+					'Unable to load this attachment.' => __( 'Unable to load this attachment.', 'acf' ),
+					'Unable to sort the gallery.'     => __( 'Unable to sort the gallery.', 'acf' ),
 				)
 			);
 		}
@@ -105,7 +102,7 @@ if ( ! class_exists( 'acf_field_gallery' ) ) :
 
 			// Validate request.
 			if ( ! acf_verify_ajax( $args['nonce'], $args['field_key'], true, 'gallery' ) ) {
-				die();
+				wp_die();
 			}
 
 			// Cast args.
@@ -113,18 +110,33 @@ if ( ! class_exists( 'acf_field_gallery' ) ) :
 
 			// Bail early if no id.
 			if ( ! $args['id'] ) {
-				die();
+				wp_die();
 			}
 
 			// Load field.
 			$field = acf_get_field( $args['field_key'] );
 			if ( ! $field ) {
-				die();
+				wp_die();
+			}
+
+			// Require the upload_files capability, as WP core's wp_ajax_get_attachment() does, or edit access to the
+			// attachment, so users without upload_files can still edit attachments they own. Unlike core, also
+			// require read access, so attachments of posts the user can't read aren't shown.
+			if ( 'attachment' !== get_post_type( $args['id'] ) ) {
+				wp_die();
+			}
+
+			if ( ! current_user_can( 'upload_files' ) && ! current_user_can( 'edit_post', $args['id'] ) ) {
+				wp_die();
+			}
+
+			if ( ! acf_current_user_can_read_post( $args['id'], $field ) ) {
+				wp_die();
 			}
 
 			// Render.
 			$this->render_attachment( $args['id'], $field );
-			die;
+			wp_die();
 		}
 
 		/**
@@ -266,35 +278,69 @@ if ( ! class_exists( 'acf_field_gallery' ) ) :
 				wp_send_json_error();
 			}
 
-			// Reverse order.
-			if ( $args['sort'] === 'reverse' ) {
-				$ids = array_reverse( $args['ids'] );
-				wp_send_json_success( $ids );
+			$field = acf_get_field( $args['field_key'] );
+			if ( ! $field ) {
+				wp_send_json_error();
 			}
 
-			// Ascending order.
-			if ( $args['sort'] === 'title' ) {
-				$order = 'ASC';
-			}
+			$ids = array_map( 'intval', (array) $args['ids'] );
 
-			// Find attachments (DISTINCT POSTS).
-			$ids = get_posts(
-				array(
-					'post_type'   => 'attachment',
-					'numberposts' => -1,
-					'post_status' => 'any',
-					'post__in'    => $args['ids'],
-					'order'       => $order,
-					'orderby'     => $args['sort'],
-					'fields'      => 'ids',
+			// Prime the attachments and their parents, which read checks on inherited attachments load.
+			_prime_post_caches( $ids, false, false );
+			_prime_post_caches( array_filter( array_map( 'wp_get_post_parent_id', $ids ) ), false, false );
+
+			// Only sort attachments the user can read.
+			$readable = array_values(
+				array_filter(
+					$ids,
+					function ( $id ) use ( $field ) {
+						return acf_current_user_can_read_post( $id, $field );
+					}
 				)
 			);
 
-			if ( ! empty( $ids ) ) {
-				wp_send_json_success( $ids );
+			if ( empty( $readable ) ) {
+				wp_send_json_error();
 			}
 
-			wp_send_json_error();
+			if ( $args['sort'] === 'reverse' ) {
+				// Reverse order.
+				$sorted = array_reverse( $readable );
+			} else {
+				// Ascending order.
+				if ( $args['sort'] === 'title' ) {
+					$order = 'ASC';
+				}
+
+				// Find attachments (DISTINCT POSTS).
+				$sorted = get_posts(
+					array(
+						'post_type'   => 'attachment',
+						'numberposts' => -1,
+						'post_status' => 'any',
+						'post__in'    => $readable,
+						'order'       => $order,
+						'orderby'     => $args['sort'],
+						'fields'      => 'ids',
+					)
+				);
+			}
+
+			if ( empty( $sorted ) ) {
+				wp_send_json_error();
+			}
+
+			// Sort into the slots of the sorted attachments, leaving any others where they were.
+			$sorted = array_map( 'intval', $sorted );
+			$queue  = $sorted;
+			$ids    = array_map(
+				function ( $id ) use ( $sorted, &$queue ) {
+					return in_array( $id, $sorted, true ) ? array_shift( $queue ) : $id;
+				},
+				$ids
+			);
+
+			wp_send_json_success( $ids );
 		}
 
 		/**
@@ -310,7 +356,8 @@ if ( ! class_exists( 'acf_field_gallery' ) ) :
 		function render_attachment( $id, $field ) {
 			// Load attachmenet data.
 			$attachment = wp_prepare_attachment_for_js( $id );
-			$compat     = get_compat_media_markup( $id );
+			// Only render the attachment edit fields (including ACF attachment fields) for users who can edit it.
+			$compat = current_user_can( 'edit_post', $id ) ? get_compat_media_markup( $id ) : array( 'item' => '' );
 
 			// Get attachment thumbnail (video).
 			if ( isset( $attachment['thumb']['src'] ) ) {

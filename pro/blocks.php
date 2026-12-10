@@ -30,6 +30,7 @@ add_action( 'acf_block_render_template', 'acf_block_render_template', 10, 6 );
 add_filter( 'register_block_type_args', '_acf_track_synced_pattern', 10, 2 );
 add_filter( 'rest_request_before_callbacks', '_acf_start_rest_block_render', 10, 1 );
 add_filter( 'rest_request_after_callbacks', '_acf_end_rest_block_render', 10, 1 );
+add_filter( 'rest_dispatch_request', '_acf_check_rest_block_renderer_post_type', 10, 3 );
 
 // Warn when legacy (V2 or earlier) blocks are registered on WordPress 7.1+.
 add_action( 'admin_notices', 'acf_maybe_show_legacy_block_version_notice' );
@@ -914,8 +915,124 @@ function acf_prepare_block( $block ) {
 	// Add backward compatibility attributes.
 	$block = acf_add_back_compat_attributes( $block );
 
+	// Block data from a request can hold any keys; drop those that aren't the block's fields before acf_setup_meta() looks them up.
+	if ( isset( $block['data'] ) ) {
+		$block['data'] = _acf_restrict_block_field_key_data( $block['data'], $block );
+	}
+
 	// Return block.
 	return $block;
+}
+
+/**
+ * Checks whether a block type may be rendered for the block editor of a post, based on its `post_types` setting.
+ *
+ * `post_types` decides where a block is offered in the block editor. This applies the same rule on the server to
+ * requests that render a block for the editor, so they can't render a block on a post type it isn't available on.
+ * Blocks already saved in post content still render on the front end, so changing a post's type or a block's
+ * `post_types` doesn't remove them from published content.
+ *
+ * As in the block editor, a block is always available when editing a synced pattern (`wp_block`). Requests that
+ * aren't for a post, such as from the site editor or widgets, are allowed here; their capability is checked
+ * where they're handled.
+ *
+ * @since 6.8.13
+ *
+ * @param array|null     $block_type The block type, from acf_get_block_type().
+ * @param integer|string $post_id    The ID of the post being edited, or a non-numeric ID for other editors.
+ * @return boolean True if the block type may be rendered for the post.
+ */
+function acf_is_block_type_allowed_on_post( $block_type, $post_id ) {
+	$allowed = true;
+
+	if ( ! empty( $block_type['post_types'] ) && is_numeric( $post_id ) && (int) $post_id > 0 ) {
+		$post_types = array_merge( (array) $block_type['post_types'], array( 'wp_block' ) );
+		$allowed    = in_array( get_post_type( (int) $post_id ), $post_types, true );
+	}
+
+	/**
+	 * Filters whether a block type may be rendered for the block editor of a post.
+	 *
+	 * @since 6.8.13
+	 *
+	 * @param boolean        $allowed    Whether the block type may be rendered.
+	 * @param array|null     $block_type The block type.
+	 * @param integer|string $post_id    The ID of the post being edited, or a non-numeric ID for other editors.
+	 */
+	return (bool) apply_filters( 'acf/blocks/allow_block_type_on_post', $allowed, $block_type, $post_id );
+}
+
+/**
+ * Restricts block data keyed by field key to fields ACF can find without a database query per key.
+ *
+ * The block editor posts a block's form values keyed by field key. acf_setup_meta() converts data
+ * in that form by looking up every key, and a key with no field costs a database query, so other
+ * keys are dropped first (see _acf_filter_block_field_values()). Stored data, keyed by field name,
+ * is returned unchanged.
+ *
+ * @since 6.8.13
+ * @access private
+ *
+ * @param mixed $data  The block's data.
+ * @param array $block The block or its attributes. Its `name` selects the fields.
+ * @return mixed The restricted data, or the data unchanged when it isn't keyed by field key.
+ */
+function _acf_restrict_block_field_key_data( $data, $block ) {
+	// The same check ACF_Local_Meta uses to decide whether data needs converting.
+	if ( empty( $data ) || ! is_array( $data ) || ! acf_is_field_key( (string) key( $data ) ) ) {
+		return $data;
+	}
+
+	return _acf_filter_block_field_values( $data, $block );
+}
+
+/**
+ * Returns the block data values whose keys are the block's fields, or local fields.
+ *
+ * Keeps keys that are the top-level fields of a field group located on the block (as block meta
+ * saves do), and keys of local fields, registered in PHP or loaded from local JSON, which ACF finds
+ * without a database query. Other keys are dropped, and logged when WP_DEBUG is on. Use the `block`
+ * context of `acf/form/{$context}/allowed_field_keys` to allow other fields.
+ *
+ * @since 6.8.13
+ * @access private
+ *
+ * @param mixed $data  The block's data.
+ * @param array $block The block or its attributes. Its `name` selects the fields.
+ * @return array
+ */
+function _acf_filter_block_field_values( $data, $block ) {
+	if ( ! is_array( $data ) ) {
+		return array();
+	}
+
+	$local = array();
+	$other = array();
+	foreach ( $data as $key => $value ) {
+		if ( acf_is_local_field( (string) $key ) ) {
+			$local[ $key ] = $value;
+		} else {
+			$other[ $key ] = $value;
+		}
+	}
+
+	$located = array();
+	if ( $other ) {
+		// The block form's field lists aren't posted with the block, so location matching is the only check.
+		$screen = empty( $block['name'] ) ? array() : array( 'block' => $block['name'] );
+
+		$located = acf_filter_save_values(
+			$other,
+			array(
+				'context'    => 'block',
+				'screen'     => $screen,
+				'filter_arg' => $block,
+			)
+		);
+	}
+
+	// Keep the submitted order, so data that started with a field key still does.
+	return array_intersect_key( $data, $local + $located );
 }
 
 /**
@@ -1436,6 +1553,48 @@ function _acf_end_rest_block_render( $response ) {
 }
 
 /**
+ * The internal ACF function to stop the REST API's block renderer rendering an ACF block where its `post_types`
+ * setting doesn't make it available, as acf_ajax_fetch_block() does.
+ *
+ * This runs after the endpoint's permission check, so its result reveals nothing about posts the user can't edit.
+ *
+ * The endpoint is identified by the route pattern the request matched, not the requested path: routes match
+ * case-insensitively, so a path such as `/wp/v2/Block-Renderer/...` still reaches the block renderer.
+ *
+ * @since 6.8.13
+ *
+ * @param mixed           $result  The dispatch result, or null to let the endpoint handle the request.
+ * @param WP_REST_Request $request The request.
+ * @param string          $route   The route pattern the request matched.
+ * @return mixed The unchanged result, or an error if the block isn't available.
+ */
+function _acf_check_rest_block_renderer_post_type( $result, $request, $route = '' ) {
+	if ( null !== $result || ! $request instanceof WP_REST_Request || 0 !== strpos( (string) $route, '/wp/v2/block-renderer/' ) ) {
+		return $result;
+	}
+
+	$block_type = acf_get_block_type( (string) $request->get_param( 'name' ) );
+	if ( ! $block_type ) {
+		return $result;
+	}
+
+	$post_id = $request->get_param( 'post_id' );
+	$allowed = acf_is_block_type_allowed_on_post( $block_type, $post_id );
+
+	// Without a post, the endpoint only checks that the user can edit posts. Require what fetch-block requires.
+	// The endpoint treats any post_id below 1 as no post, so check for that rather than an empty value.
+	if ( $allowed && ! empty( $block_type['post_types'] ) && (int) $post_id <= 0 ) {
+		$allowed = current_user_can( apply_filters( 'acf/blocks/render_capability', 'edit_theme_options', $post_id ) );
+	}
+
+	if ( ! $allowed ) {
+		return new WP_Error( 'acf_block_not_allowed', __( 'This block is not available here.', 'acf' ), array( 'status' => 403 ) );
+	}
+
+	return $result;
+}
+
+/**
  * The internal ACF function to record that blocks rendered by a synced pattern are saved in the pattern,
  * by wrapping the render callback of the `core/block` block type.
  *
@@ -1807,11 +1966,17 @@ function acf_ajax_fetch_block() {
 
 	// Prepare block ensuring all settings and attributes exist.
 	$block = acf_prepare_block( $block );
-	$block = acf_add_block_meta_values( $block, $post_id );
 
 	if ( ! $block ) {
 		wp_send_json_error();
 	}
+
+	// Check the block is available on the post being edited. In a Query Loop, $post_id is the looped post instead.
+	if ( ! acf_is_block_type_allowed_on_post( acf_get_block_type( $block['name'] ), $args['post_id'] ) ) {
+		wp_send_json_error( null, 403 );
+	}
+
+	$block = acf_add_block_meta_values( $block, $post_id );
 
 	// Load field defaults when first previewing a block.
 	$first_preview = false;
@@ -1993,7 +2158,7 @@ function acf_parse_save_blocks_callback( $matches ) {
 		} else {
 			// Convert "data" to "meta".
 			// No need to check if already in meta format. Local Meta will do this for us.
-			$attrs['data'] = acf_setup_meta( $attrs['data'], $block_id );
+			$attrs['data'] = acf_setup_meta( _acf_restrict_block_field_key_data( $attrs['data'], $attrs ), $block_id );
 		}
 	}
 
@@ -2010,6 +2175,69 @@ function acf_parse_save_blocks_callback( $matches ) {
 	$attrs = acf_serialize_block_attributes( $attrs );
 
 	return '<!-- wp:' . $name . ' ' . $attrs . ' ' . $void . '-->';
+}
+
+/**
+ * Encodes bare ampersands in ACF block data before kses filters block attributes.
+ *
+ * WordPress 7.2's kses corrupts bare ampersands like "&region=" in block attribute values.
+ * Hooked to `pre_kses` before core's wp_pre_kses_block_attributes(), so it covers every
+ * wp_kses() call on block content, such as post content and block widgets.
+ *
+ * @since 6.8.13
+ *
+ * @param string $content Content to be run through kses.
+ * @return string
+ */
+function acf_pre_kses_normalize_block_data( $content ) {
+	static $running = false;
+
+	if ( $running || ! is_string( $content ) || strpos( $content, '<!--' ) === false || strpos( $content, 'wp:' ) === false ) {
+		return $content;
+	}
+
+	$running = true;
+
+	try {
+		$normalized = preg_replace_callback(
+			'/<!--\s+wp:(?P<name>[\S]+)\s+(?P<attrs>{[\S\s]+?})\s+(?P<void>\/)?-->/',
+			'acf_pre_kses_normalize_block_data_callback',
+			$content
+		);
+	} finally {
+		$running = false;
+	}
+
+	return null === $normalized ? $content : $normalized;
+}
+add_filter( 'pre_kses', 'acf_pre_kses_normalize_block_data', 9 );
+
+/**
+ * Callback used in preg_replace to encode bare ampersands in an ACF Block comment's data.
+ *
+ * @since 6.8.13
+ *
+ * @param array $matches The preg matches.
+ * @return string
+ */
+function acf_pre_kses_normalize_block_data_callback( $matches ) {
+	$attrs = json_decode( $matches['attrs'], true );
+
+	if ( ! is_array( $attrs ) || empty( $attrs['data'] ) || ! acf_has_block_type( $matches['name'] ) ) {
+		return $matches[0];
+	}
+
+	$data = map_deep( $attrs['data'], 'acf_normalize_kses_ampersands' );
+
+	// Leave comments without bare ampersands exactly as they were.
+	if ( $data === $attrs['data'] ) {
+		return $matches[0];
+	}
+
+	$attrs['data'] = $data;
+	$void          = isset( $matches['void'] ) ? $matches['void'] : '';
+
+	return '<!-- wp:' . $matches['name'] . ' ' . acf_serialize_block_attributes( $attrs ) . ' ' . $void . '-->';
 }
 
 /**
@@ -2122,7 +2350,7 @@ function acf_get_block_validation_state( $block, $using_defaults = false, $use_p
 			$errors = acf_validate_block_from_local_meta( $block_id, acf_get_block_fields( $block ), true );
 		}
 	} else {
-		$errors = acf_validate_block_from_local_meta( $block_id, get_field_objects( $block_id, false ), false );
+		$errors = acf_validate_block_from_local_meta( $block_id, _acf_get_block_meta_field_objects( $block ), false );
 	}
 
 	return array(
@@ -2132,16 +2360,97 @@ function acf_get_block_validation_state( $block, $using_defaults = false, $use_p
 }
 
 /**
+ * Returns the field objects of a block's loaded meta, with their values, for validation and JSON-LD output.
+ *
+ * Like get_field_objects( $block_id, false ), but only follows `_{name}` references that are local
+ * fields, or that the block's field-key data would keep: the top-level fields of field groups located
+ * on the block (including the original keys seamless clones save their fields under), and keys the
+ * `block` context of `acf/form/{$context}/allowed_field_keys` adds. get_field_objects() looks up every
+ * reference in the meta, and block data comes from the request or from post content, so a reference
+ * to anything else would cost a database query per key.
+ *
+ * References are field keys or names. Unlike get_field_objects(), a field's post ID isn't followed:
+ * ACF never stores one as a reference, and looking up each ID would cost a query per reference.
+ *
+ * @since 6.8.13
+ * @access private
+ *
+ * @param array $block The prepared block, with its meta set up by acf_setup_meta().
+ * @return array|false The field objects keyed by name, or false when the block has no meta.
+ */
+function _acf_get_block_meta_field_objects( $block ) {
+	$meta = acf_get_meta( $block['id'] );
+	if ( empty( $meta ) ) {
+		return false;
+	}
+
+	$references = array();
+	foreach ( $meta as $name => $value ) {
+		$reference = $meta[ "_{$name}" ] ?? null;
+		if ( is_string( $reference ) ) {
+			$references[ $name ] = $reference;
+		}
+	}
+
+	// Local fields need no query, so only the other references are matched against the block's fields.
+	$candidates = array_values(
+		array_unique(
+			array_filter(
+				$references,
+				function ( $reference ) {
+					return ! acf_is_local_field( $reference );
+				}
+			)
+		)
+	);
+
+	$trusted = array();
+	if ( $candidates ) {
+		$screen  = empty( $block['name'] ) ? array() : array( 'block' => $block['name'] );
+		$trusted = _acf_get_located_field_keys( $candidates, $screen, true );
+
+		/** This filter is documented in includes/acf-form-functions.php */
+		$trusted = apply_filters( 'acf/form/block/allowed_field_keys', $trusted, $block );
+		$trusted = array_flip( acf_normalize_field_keys( $trusted ) );
+	}
+
+	$fields = array();
+	foreach ( $references as $name => $reference ) {
+		if ( ! isset( $trusted[ $reference ] ) && ! acf_is_local_field( $reference ) ) {
+			continue;
+		}
+
+		// As in get_field_objects(), a reference whose field has another name is a sub field or a prefixed clone.
+		$field = acf_get_field( $reference );
+		if ( ! $field || $field['name'] !== $name ) {
+			continue;
+		}
+
+		$field['value']  = acf_get_value( $block['id'], $field );
+		$fields[ $name ] = $field;
+	}
+
+	return $fields;
+}
+
+/**
  * Handle the specific validation for a block from POSTed values.
  *
+ * Only the block's own top-level fields and local fields are validated. acf_validate_values() looks
+ * up every key it is given, and a key with no field costs a database query, so other keys in the
+ * posted data are dropped first (see _acf_filter_block_field_values()).
+ *
  * @since 6.3.1
+ * @since 6.8.13 Validates only the block's own fields and local fields.
  *
  * @param array $block The block object containing the POSTed values and other block data
  * @return array|boolean An array containing the validation errors, or false if there are no errors.
  */
 function acf_validate_block_from_post_data( $block ) {
+	$data = _acf_filter_block_field_values( $block['data'], $block );
+
 	acf_reset_validation_errors();
-	acf_validate_values( $block['data'], "acf-{$block['id']}" );
+	acf_validate_values( $data, "acf-{$block['id']}" );
 	$errors = acf_get_validation_errors();
 	return $errors;
 }
@@ -2214,6 +2523,13 @@ function acf_validate_block_from_local_meta( $block_id, $field_objects, $using_d
 function acf_set_after_rest_media_enqueue_reset_flag( $response ) {
 	global $wp_actions;
 
+	// Skip nested requests so they don't overwrite the outer request's state.
+	$depth = (int) acf_get_data( 'acf_rest_media_reset_depth' );
+	acf_set_data( 'acf_rest_media_reset_depth', $depth + 1 );
+	if ( $depth > 0 ) {
+		return $response;
+	}
+
 	acf_set_data( 'acf_inside_rest_call', true );
 	acf_set_data( 'acf_should_reset_media_enqueue', empty( $wp_actions['wp_enqueue_media'] ) );
 	acf_set_data( 'acf_did_render_block_form', false );
@@ -2232,6 +2548,13 @@ add_filter( 'rest_request_before_callbacks', 'acf_set_after_rest_media_enqueue_r
  * @return  mixed
  */
 function acf_reset_media_enqueue_after_rest( $response ) {
+	// Only the outermost request resets.
+	$depth = max( 0, (int) acf_get_data( 'acf_rest_media_reset_depth' ) - 1 );
+	acf_set_data( 'acf_rest_media_reset_depth', $depth );
+	if ( $depth > 0 ) {
+		return $response;
+	}
+
 	acf_set_data( 'acf_inside_rest_call', false );
 	if ( acf_get_data( 'acf_should_reset_media_enqueue' ) && acf_get_data( 'acf_did_render_block_form' ) ) {
 		global $wp_actions;

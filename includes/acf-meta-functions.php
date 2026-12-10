@@ -10,6 +10,118 @@
  */
 
 /**
+ * Checks whether a user meta key holds data WordPress uses for roles, capabilities or sign-in.
+ *
+ * Protected keys are `session_tokens`, `_application_passwords`, `{base_prefix}capabilities`,
+ * `{base_prefix}user_level`, and the per-site `{base_prefix}{site_id}_capabilities` and
+ * `{base_prefix}{site_id}_user_level`. ACF never reads, writes or deletes these for a field.
+ *
+ * When a user ID is given, the key is also refused if the database would match it to a protected key.
+ * `update_metadata()` and `delete_metadata()` find rows with the column's collation, which can match a key
+ * spelled with different case or accents (such as `WP_Capabilities`). Pass the user ID for writes and
+ * deletes. Reads compare keys exactly, so leave it out for those.
+ *
+ * @since 6.8.13
+ *
+ * @param string  $meta_key The user meta key.
+ * @param integer $user_id  Optional. The user the key is written to or deleted from. Default 0.
+ * @return boolean
+ */
+function acf_is_protected_user_meta_key( $meta_key, $user_id = 0 ) {
+	$meta_key = (string) $meta_key;
+
+	// Reads use the key as given, while writes and deletes unslash it first.
+	$unslashed = wp_unslash( $meta_key );
+	if ( _acf_is_protected_user_meta_name( $meta_key ) || _acf_is_protected_user_meta_name( $unslashed ) ) {
+		return true;
+	}
+
+	// The metadata functions write to absint( $user_id ), so check the same user.
+	$user_id = absint( $user_id );
+	if ( ! $user_id ) {
+		return false;
+	}
+
+	return _acf_user_meta_rows_hold_protected_key( $user_id, $unslashed );
+}
+
+/**
+ * Checks a user meta key, compared exactly, against the keys WordPress uses for roles, capabilities or sign-in.
+ *
+ * @since 6.8.13
+ * @access private
+ *
+ * @param string $key The user meta key.
+ * @return boolean
+ */
+function _acf_is_protected_user_meta_name( $key ) {
+	global $wpdb;
+
+	$base_prefix = (string) $wpdb->base_prefix;
+
+	if ( 'session_tokens' === $key || '_application_passwords' === $key ) {
+		return true;
+	}
+
+	foreach ( array( 'capabilities', 'user_level' ) as $suffix ) {
+		if ( $base_prefix . $suffix === $key ) {
+			return true;
+		}
+
+		if ( ! str_ends_with( $key, '_' . $suffix ) || ( '' !== $base_prefix && ! str_starts_with( $key, $base_prefix ) ) ) {
+			continue;
+		}
+
+		// The key WordPress stores a site's roles under, `{base_prefix}{site_id}_{suffix}`.
+		$site_id = substr( $key, strlen( $base_prefix ), -strlen( '_' . $suffix ) );
+		if ( is_numeric( $site_id ) ) {
+			return true;
+		}
+
+		// The looser parsing get_blogs_of_user() uses to find a user's sites.
+		$site_id = str_replace( array( $base_prefix, '_' . $suffix ), '', $key );
+		if ( is_numeric( $site_id ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
+ * Checks whether a write or delete for a user would change a row holding a protected key.
+ *
+ * Runs the same lookup as `update_metadata()` and `delete_metadata()`, so the database's collation decides
+ * which rows match.
+ *
+ * @since 6.8.13
+ * @access private
+ *
+ * @param integer $user_id  The user ID.
+ * @param string  $meta_key The user meta key, unslashed.
+ * @return boolean
+ */
+function _acf_user_meta_rows_hold_protected_key( $user_id, $meta_key ) {
+	global $wpdb;
+
+	$table = _get_meta_table( 'user' );
+	if ( ! $table ) {
+		return false;
+	}
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The same uncached lookup update_metadata() runs.
+	$keys = (array) $wpdb->get_col( $wpdb->prepare( "SELECT meta_key FROM $table WHERE meta_key = %s AND user_id = %d", $meta_key, $user_id ) );
+
+	foreach ( $keys as $key ) {
+		if ( _acf_is_protected_user_meta_name( (string) $key ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
  * Returns an array of "ACF only" meta for the given post_id.
  *
  * @date    9/10/18
@@ -123,6 +235,11 @@ function acf_get_metadata( $post_id = 0, $name = '', $hidden = false ) {
 		return null;
 	}
 
+	// Never read user meta WordPress uses for roles, capabilities or sign-in.
+	if ( 'user' === $type && acf_is_protected_user_meta_key( "{$prefix}{$name}" ) ) {
+		return null;
+	}
+
 	// Determine CRUD function.
 	// - Relies on decoded post_id result to identify option or meta types.
 	// - Uses xxx_metadata(type) instead of xxx_type_meta() to bypass additional logic that could alter the ID.
@@ -167,6 +284,11 @@ function acf_update_metadata( $post_id = 0, $name = '', $value = '', $hidden = f
 		return false;
 	}
 
+	// Never change user meta WordPress uses for roles, capabilities or sign-in.
+	if ( 'user' === $type && acf_is_protected_user_meta_key( "{$prefix}{$name}", $id ) ) {
+		return false;
+	}
+
 	// Determine CRUD function.
 	// - Relies on decoded post_id result to identify option or meta types.
 	// - Uses xxx_metadata(type) instead of xxx_type_meta() to bypass additional logic that could alter the ID.
@@ -208,6 +330,11 @@ function acf_delete_metadata( $post_id = 0, $name = '', $hidden = false ) {
 
 	// Bail early if no $id (possible during new acf_form).
 	if ( ! $id ) {
+		return false;
+	}
+
+	// Never change user meta WordPress uses for roles, capabilities or sign-in.
+	if ( 'user' === $type && acf_is_protected_user_meta_key( "{$prefix}{$name}", $id ) ) {
 		return false;
 	}
 

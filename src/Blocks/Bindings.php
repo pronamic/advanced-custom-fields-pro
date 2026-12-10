@@ -66,7 +66,8 @@ class Bindings {
 				return '';
 			}
 
-			$field = get_field_object( $source_attrs['key'], $post_id, true, true, true );
+			// Check support, access, and field-key ownership before loading/formatting the value.
+			$field = acf_maybe_get_field( $source_attrs['key'], $post_id );
 
 			if ( ! $field ) {
 				return '';
@@ -80,7 +81,15 @@ class Bindings {
 				}
 			}
 
-			if ( isset( $field['allow_in_bindings'] ) && ! $field['allow_in_bindings'] ) {
+			$field_not_allowed = isset( $field['allow_in_bindings'] ) && ! $field['allow_in_bindings'];
+
+			if ( ! $field_not_allowed && acf_is_field_key( $source_attrs['key'] ) ) {
+				$decoded_post_id   = acf_decode_post_id( $post_id );
+				$is_cross_object   = _acf_shortcode_reads_cross_object( false, $decoded_post_id );
+				$field_not_allowed = ! acf_shortcode_value_belongs_to_field( $post_id, $field, $is_cross_object );
+			}
+
+			if ( $field_not_allowed ) {
 				if ( is_preview() ) {
 					return apply_filters( 'acf/bindings/field_not_allowed_message', '[' . esc_html__( 'The requested ACF field is not allowed to be output in bindings or the ACF Shortcode.', 'acf' ) . ']' );
 				} else {
@@ -88,7 +97,8 @@ class Bindings {
 				}
 			}
 
-			$value = $field['value'];
+			$field = get_field_object( $source_attrs['key'], $post_id, true, true, true );
+			$value = $field ? $field['value'] : '';
 
 			// Reduce User data to IDs. The escaped value is rebuilt from the reduced value, as escaping turns user objects into false.
 			if ( acf_bindings_should_reduce_user_data( $field, $post_id, 'bindings' ) ) {
