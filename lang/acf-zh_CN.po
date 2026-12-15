@@ -12,7 +12,7 @@
 # This file is distributed under the same license as Advanced Custom Fields.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-09T18:41:37+00:00\n"
+"PO-Revision-Date: 2026-12-14T18:45:29+00:00\n"
 "Report-Msgid-Bugs-To: http://support.advancedcustomfields.com\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Project-Id-Version: Advanced Custom Fields\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/Site_Health/Site_Health.php:411
+#: src/Site_Health/Site_Health.php:413
 msgid "Update Source"
 msgstr "更新来源"
 
@@ -58,23 +58,23 @@ msgstr ""
 "用于处理分类法中元框内容的 PHP 函数名称。为了安全起见，该回调将在一个特殊的上"
 "下文中执行，不能访问任何超级全局变量，如 $_POST 或 $_GET。"
 
-#: src/Site_Health/Site_Health.php:412
+#: src/Site_Health/Site_Health.php:414
 msgid "wordpress.org"
 msgstr "wordpress.org"
 
-#: includes/api/api-template.php:1099
+#: includes/api/api-template.php:1124
 msgid ""
 "The requested ACF field type does not support output in bindings or the ACF "
 "Shortcode."
 msgstr "请求的 ACF 字段类型不支持在绑定或 ACF 简码中输出。"
 
-#: includes/api/api-template.php:1107 src/Blocks/Bindings.php:85
+#: includes/api/api-template.php:1153 src/Blocks/Bindings.php:94
 msgid ""
 "The requested ACF field is not allowed to be output in bindings or the ACF "
 "Shortcode."
 msgstr "所请求的 ACF 字段不允许在绑定或 ACF 简码中输出。"
 
-#: src/Blocks/Bindings.php:77
+#: src/Blocks/Bindings.php:78
 msgid ""
 "The requested ACF field type does not support output in Block Bindings or "
 "the ACF shortcode."
@@ -100,7 +100,7 @@ msgstr "允许访问编辑器用户界面中的值"
 msgid "[The ACF shortcode is disabled on this site]"
 msgstr "[本网站已禁用 ACF 简码］"
 
-#: includes/api/api-template.php:1076
+#: includes/api/api-template.php:1092
 msgid "[The ACF shortcode cannot display fields from non-public posts]"
 msgstr "[ACF 简码无法显示非公开文章中的字段］"
 
@@ -788,7 +788,7 @@ msgstr "很抱歉，您没有权限来这样做。"
 msgid "Invalid request args."
 msgstr "无效请求参数。"
 
-#: src/Site_Health/Site_Health.php:876
+#: src/Site_Health/Site_Health.php:878
 msgid "Blocks Using Post Meta"
 msgstr "使用文章元数据的块"
 
@@ -983,143 +983,143 @@ msgstr "内容编辑器的说明。提交数据时显示。"
 msgid "An ACF Block on this page requires attention before you can save."
 msgstr "在您保存之前，需要注意此页面上的一个 ACF 字段。"
 
-#: src/Site_Health/Site_Health.php:400
+#: src/Site_Health/Site_Health.php:402
 msgid "Plugin Version"
 msgstr "插件版本"
 
-#: src/Site_Health/Site_Health.php:405
+#: src/Site_Health/Site_Health.php:407
 msgid "Plugin Type"
 msgstr "插件类型"
 
-#: src/Site_Health/Site_Health.php:448
+#: src/Site_Health/Site_Health.php:450
 msgid "WordPress Version"
 msgstr "WordPress 版本"
 
-#: src/Site_Health/Site_Health.php:453
+#: src/Site_Health/Site_Health.php:455
 msgid "MySQL Version"
 msgstr "MySQL 版本"
 
-#: src/Site_Health/Site_Health.php:458
+#: src/Site_Health/Site_Health.php:460
 msgid "Is Multisite"
 msgstr "是否多站点"
 
-#: src/Site_Health/Site_Health.php:467
+#: src/Site_Health/Site_Health.php:469
 msgid "Active Theme"
 msgstr "活动主题"
 
-#: src/Site_Health/Site_Health.php:478
+#: src/Site_Health/Site_Health.php:480
 msgid "Parent Theme"
 msgstr "父主题"
 
-#: src/Site_Health/Site_Health.php:504
+#: src/Site_Health/Site_Health.php:506
 msgid "Active Plugins"
 msgstr "活动插件"
 
-#: src/Site_Health/Site_Health.php:516
+#: src/Site_Health/Site_Health.php:518
 msgid "Registered Field Groups (UI)"
 msgstr "已注册字段组（UI）"
 
-#: src/Site_Health/Site_Health.php:528
+#: src/Site_Health/Site_Health.php:530
 msgid "Registered Field Groups (PHP)"
 msgstr "注册字段组（PHP）"
 
-#: src/Site_Health/Site_Health.php:540
+#: src/Site_Health/Site_Health.php:542
 msgid "Registered Field Groups (JSON)"
 msgstr "注册字段组（JSON）"
 
-#: src/Site_Health/Site_Health.php:552
+#: src/Site_Health/Site_Health.php:554
 msgid "Field Groups Enabled for REST API"
 msgstr "为 REST API 启用的字段组"
 
-#: src/Site_Health/Site_Health.php:565
+#: src/Site_Health/Site_Health.php:567
 msgid "Field Groups Enabled for GraphQL"
 msgstr "为 GraphQL 启用的字段组"
 
-#: src/Site_Health/Site_Health.php:692
+#: src/Site_Health/Site_Health.php:694
 msgid "Number of Fields by Field Type"
 msgstr "按字段类型划分的字段数量"
 
-#: src/Site_Health/Site_Health.php:697
+#: src/Site_Health/Site_Health.php:699
 msgid "Number of Third Party Fields by Field Type"
 msgstr "按字段类型划分的第三方字段数量"
 
-#: src/Site_Health/Site_Health.php:704
+#: src/Site_Health/Site_Health.php:706
 msgid "Post Types and Taxonomies Enabled"
 msgstr "已启用的文章类型和分类法"
 
-#: src/Site_Health/Site_Health.php:717
+#: src/Site_Health/Site_Health.php:719
 msgid "Registered Post Types (UI)"
 msgstr "已注册文章类型（UI）"
 
-#: src/Site_Health/Site_Health.php:729
+#: src/Site_Health/Site_Health.php:731
 msgid "Registered Post Types (JSON)"
 msgstr "已注册文章类型（JSON）"
 
-#: src/Site_Health/Site_Health.php:741
+#: src/Site_Health/Site_Health.php:743
 msgid "Registered Taxonomies (UI)"
 msgstr "注册分类法（用户界面）"
 
-#: src/Site_Health/Site_Health.php:753
+#: src/Site_Health/Site_Health.php:755
 msgid "Registered Taxonomies (JSON)"
 msgstr "注册分类法（JSON）"
 
-#: src/Site_Health/Site_Health.php:761
+#: src/Site_Health/Site_Health.php:763
 msgid "Options Pages UI Enabled"
 msgstr "已启用用户界面的选项页"
 
-#: src/Site_Health/Site_Health.php:791
+#: src/Site_Health/Site_Health.php:793
 msgid "Registered Options Pages (UI)"
 msgstr "注册选项页面（用户界面）"
 
-#: src/Site_Health/Site_Health.php:796
+#: src/Site_Health/Site_Health.php:798
 msgid "Registered Options Pages (JSON)"
 msgstr "注册选项页面（JSON）"
 
-#: src/Site_Health/Site_Health.php:810
+#: src/Site_Health/Site_Health.php:812
 msgid "Registered Options Pages (PHP)"
 msgstr "注册选项页（PHP）"
 
-#: src/Settings_Page/Settings_Page.php:651 src/Site_Health/Site_Health.php:818
+#: src/Settings_Page/Settings_Page.php:651 src/Site_Health/Site_Health.php:820
 msgid "REST API Format"
 msgstr "REST API 格式"
 
-#: src/Settings_Page/Settings_Page.php:660 src/Site_Health/Site_Health.php:819
+#: src/Settings_Page/Settings_Page.php:660 src/Site_Health/Site_Health.php:821
 msgid "Standard"
 msgstr "标准"
 
-#: src/Settings_Page/Settings_Page.php:655 src/Site_Health/Site_Health.php:819
+#: src/Settings_Page/Settings_Page.php:655 src/Site_Health/Site_Health.php:821
 msgid "Light"
 msgstr "轻型"
 
-#: src/Site_Health/Site_Health.php:866
+#: src/Site_Health/Site_Health.php:868
 msgid "Blocks Per API Version"
 msgstr "每个 API 版本的区块"
 
-#: src/Site_Health/Site_Health.php:888
+#: src/Site_Health/Site_Health.php:890
 msgid "Block Preloading Enabled"
 msgstr "启用块预载"
 
-#: src/Site_Health/Site_Health.php:897
+#: src/Site_Health/Site_Health.php:899
 msgid "Admin UI Enabled"
 msgstr "已启用管理用户界面"
 
-#: src/Site_Health/Site_Health.php:905
+#: src/Site_Health/Site_Health.php:907
 msgid "Field Type Modal Enabled"
 msgstr "已启用字段类型模式"
 
-#: src/Site_Health/Site_Health.php:913
+#: src/Site_Health/Site_Health.php:915
 msgid "Field Settings Tabs Enabled"
 msgstr "已启用字段设置选项卡"
 
-#: src/Site_Health/Site_Health.php:921
+#: src/Site_Health/Site_Health.php:923
 msgid "Shortcode Enabled"
 msgstr "已启用简码"
 
-#: src/Site_Health/Site_Health.php:936
+#: src/Site_Health/Site_Health.php:938
 msgid "JSON Save Paths"
 msgstr "JSON 保存路径"
 
-#: src/Site_Health/Site_Health.php:942
+#: src/Site_Health/Site_Health.php:944
 msgid "JSON Load Paths"
 msgstr "JSON 加载路径"
 
@@ -1817,45 +1817,45 @@ msgstr ""
 msgid "Dismiss permanently"
 msgstr "永久关闭"
 
-#: src/Site_Health/Site_Health.php:406
+#: src/Site_Health/Site_Health.php:408
 msgid "Free"
 msgstr "免费"
 
-#: src/Site_Health/Site_Health.php:927
+#: src/Site_Health/Site_Health.php:929
 msgid "Registered ACF Forms"
 msgstr "已注册的 ACF 表单"
 
-#: src/Site_Health/Site_Health.php:871
+#: src/Site_Health/Site_Health.php:873
 msgid "Blocks Per ACF Block Version"
 msgstr "每个 ACF 块版本的块"
 
-#: src/Site_Health/Site_Health.php:830
+#: src/Site_Health/Site_Health.php:832
 msgid "Registered ACF Blocks"
 msgstr "已注册的 ACF 块"
 
-#: src/Site_Health/Site_Health.php:369
+#: src/Site_Health/Site_Health.php:371
 msgid ""
 "This section contains debug information about your ACF configuration which "
 "can be useful to provide to support."
 msgstr "本节包含有关 ACF 配置的调试信息，这些信息可以提供给技术支持。"
 
-#: src/Site_Health/Site_Health.php:441
+#: src/Site_Health/Site_Health.php:443
 msgid "Subscription Expiry Date"
 msgstr "订阅到期日期"
 
-#: src/Site_Health/Site_Health.php:433
+#: src/Site_Health/Site_Health.php:435
 msgid "License Status"
 msgstr "许可证状态"
 
-#: src/Site_Health/Site_Health.php:428
+#: src/Site_Health/Site_Health.php:430
 msgid "License Type"
 msgstr "许可证类型"
 
-#: src/Site_Health/Site_Health.php:423
+#: src/Site_Health/Site_Health.php:425
 msgid "Licensed URL"
 msgstr "授权 URL"
 
-#: src/Site_Health/Site_Health.php:417
+#: src/Site_Health/Site_Health.php:419
 msgid "License Activated"
 msgstr "许可证已激活"
 
@@ -2214,7 +2214,7 @@ msgstr "无术语"
 
 #: includes/fields/class-acf-field-page_link.php:484
 #: includes/fields/class-acf-field-post_object.php:396
-#: includes/fields/class-acf-field-relationship.php:622
+#: includes/fields/class-acf-field-relationship.php:627
 msgid "Any post status"
 msgstr "任何文章状态"
 
@@ -2364,7 +2364,7 @@ msgstr ""
 
 #: includes/fields/class-acf-field-page_link.php:476
 #: includes/fields/class-acf-field-post_object.php:388
-#: includes/fields/class-acf-field-relationship.php:614
+#: includes/fields/class-acf-field-relationship.php:619
 msgid "Filter by Post Status"
 msgstr "按文章状态筛选"
 
@@ -3123,20 +3123,20 @@ msgid "Browse Fields"
 msgstr "浏览字段"
 
 #. translators: %d - number of items imported from CPTUI
-#: includes/admin/tools/class-acf-admin-tool-import.php:284
+#: includes/admin/tools/class-acf-admin-tool-import.php:287
 msgid "Imported %d item from Custom Post Type UI -"
 msgid_plural "Imported %d items from Custom Post Type UI -"
 msgstr[0] "已从自定义文章类型 UI 导入 %d 项 -"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:268
+#: includes/admin/tools/class-acf-admin-tool-import.php:271
 msgid "Failed to import taxonomies."
 msgstr "导入分类法失败。"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:250
+#: includes/admin/tools/class-acf-admin-tool-import.php:253
 msgid "Failed to import post types."
 msgstr "导入文章类型失败。"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:215
+#: includes/admin/tools/class-acf-admin-tool-import.php:218
 msgid "Imported 1 item"
 msgid_plural "Imported %s items"
 msgstr[0] "已导入 %s 个项目"
@@ -3247,7 +3247,7 @@ msgid "Post type submitted."
 msgstr "已提交文章类型。"
 
 #: includes/admin/admin.php:56 includes/admin/admin.php:405
-#: src/Site_Health/Site_Health.php:368
+#: src/Site_Health/Site_Health.php:370
 msgid "ACF"
 msgstr "ACF"
 
@@ -3460,15 +3460,15 @@ msgstr ""
 "导入与已存在的文章类型或分类标准具有相同关键字的文章类型或分类标准时，导入的"
 "文章类型或分类标准将覆盖现有文章类型或分类标准的设置。"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:239
+#: includes/admin/tools/class-acf-admin-tool-import.php:242
 msgid "Nothing from Custom Post Type UI plugin selected for import."
 msgstr "没有从自定义文章类型 UI 插件选择导入。"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:293
+#: includes/admin/tools/class-acf-admin-tool-import.php:296
 msgid ". The Custom Post Type UI plugin can be deactivated."
 msgstr ".自定义文章类型 UI 插件可以停用。"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:298
+#: includes/admin/tools/class-acf-admin-tool-import.php:301
 msgid "Nothing to import"
 msgstr "无须导入"
 
@@ -4454,7 +4454,7 @@ msgstr ""
 "字段显示为一组子字段。"
 
 #: includes/admin/views/global/navigation.php:99 includes/fields.php:341
-#: src/Settings_Page/Settings_Page.php:525 src/Site_Health/Site_Health.php:406
+#: src/Settings_Page/Settings_Page.php:525 src/Site_Health/Site_Health.php:408
 msgid "PRO"
 msgstr "专业版"
 
@@ -4740,7 +4740,7 @@ msgstr "激活此项目"
 msgid "WP Engine"
 msgstr "WP Engine"
 
-#: acf.php:586 includes/admin/admin-internal-post-type-list.php:264
+#: acf.php:598 includes/admin/admin-internal-post-type-list.php:264
 #: includes/admin/post-types/admin-field-group.php:304
 #: includes/admin/post-types/admin-post-type.php:283
 #: includes/admin/post-types/admin-taxonomy.php:285
@@ -4763,7 +4763,7 @@ msgid "Field group deactivated."
 msgid_plural "%s field groups deactivated."
 msgstr[0] "%s 个字段组已停用。"
 
-#: acf.php:644
+#: acf.php:656
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields PRO."
@@ -4771,7 +4771,7 @@ msgstr ""
 "高级自定义字段和高级自定义字段 PRO 不应同时处于活动状态。我们已自动停用高级自"
 "定义字段 PRO。"
 
-#: acf.php:642
+#: acf.php:654
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields."
@@ -5069,56 +5069,56 @@ msgstr "无效 nonce。"
 msgid "Error loading field."
 msgstr "加载字段出错。"
 
-#: includes/forms/form-user.php:404
+#: includes/forms/form-user.php:430
 msgid "<strong>Error</strong>: %s"
 msgstr "<strong>错误</strong>: %s"
 
-#: acf.php:510 includes/admin/post-types/admin-field-groups.php:61
+#: acf.php:522 includes/admin/post-types/admin-field-groups.php:61
 #: includes/admin/post-types/admin-post-types.php:118
 #: includes/admin/post-types/admin-taxonomies.php:117
 #: src/Settings_Page/Settings_Page.php:512
 msgid "Field Groups"
 msgstr "字段组"
 
-#: acf.php:511
+#: acf.php:523
 msgid "Field Group"
 msgstr "字段组"
 
-#: acf.php:514
+#: acf.php:526
 msgid "Edit Field Group"
 msgstr "编辑字段组"
 
-#: acf.php:515
+#: acf.php:527
 msgid "New Field Group"
 msgstr "新建字段组"
 
-#: acf.php:516
+#: acf.php:528
 msgid "View Field Group"
 msgstr "查看字段组"
 
-#: acf.php:517
+#: acf.php:529
 msgid "Search Field Groups"
 msgstr "搜索字段组"
 
-#: acf.php:544 includes/admin/post-types/admin-field-group.php:179
+#: acf.php:556 includes/admin/post-types/admin-field-group.php:179
 #: includes/admin/post-types/admin-field-groups.php:98
 #: includes/admin/views/acf-field-group/fields.php:42
 msgid "Fields"
 msgstr "字段"
 
-#: acf.php:545
+#: acf.php:557
 msgid "Field"
 msgstr "字段"
 
-#: acf.php:547
+#: acf.php:559
 msgid "Add New Field"
 msgstr "添加新字段"
 
-#: acf.php:548
+#: acf.php:560
 msgid "Edit Field"
 msgstr "编辑字段"
 
-#: acf.php:551
+#: acf.php:563
 msgid "Search Fields"
 msgstr "搜索字段"
 
@@ -5143,7 +5143,7 @@ msgstr "自定义："
 #: includes/fields/class-acf-field-icon_picker.php:298
 #: includes/fields/class-acf-field-image.php:210
 #: includes/fields/class-acf-field-post_object.php:418
-#: includes/fields/class-acf-field-relationship.php:659
+#: includes/fields/class-acf-field-relationship.php:664
 #: includes/fields/class-acf-field-select.php:371
 #: includes/fields/class-acf-field-time_picker.php:130
 #: includes/fields/class-acf-field-user.php:104
@@ -5161,7 +5161,7 @@ msgid "Google Map"
 msgstr "谷歌地图"
 
 #: includes/fields/class-acf-field-google-map.php:159
-#: includes/fields/class-acf-field-relationship.php:649
+#: includes/fields/class-acf-field-relationship.php:654
 msgid "Search"
 msgstr "搜索"
 
@@ -5221,7 +5221,7 @@ msgstr "在复选框旁边显示文本"
 #: includes/fields/class-acf-field-textarea.php:102
 #: includes/fields/class-acf-field-true_false.php:144
 #: includes/fields/class-acf-field-url.php:93
-#: includes/fields/class-acf-field-wysiwyg.php:300
+#: includes/fields/class-acf-field-wysiwyg.php:296
 msgid "Default Value"
 msgstr "默认值"
 
@@ -5269,7 +5269,7 @@ msgstr "编辑图片"
 #: includes/admin/views/acf-field-group/field.php:99
 #: includes/fields/class-acf-field-file.php:159
 #: includes/fields/class-acf-field-image.php:152
-#: includes/fields/class-acf-field-link.php:133
+#: includes/fields/class-acf-field-link.php:137
 msgid "Edit"
 msgstr "编辑"
 
@@ -5284,9 +5284,9 @@ msgstr "添加图片"
 #: includes/fields/class-acf-field-button-group.php:184
 #: includes/fields/class-acf-field-checkbox.php:370
 #: includes/fields/class-acf-field-file.php:212
-#: includes/fields/class-acf-field-link.php:155
+#: includes/fields/class-acf-field-link.php:159
 #: includes/fields/class-acf-field-radio.php:217
-#: includes/fields/class-acf-field-taxonomy.php:690
+#: includes/fields/class-acf-field-taxonomy.php:925
 msgid "Return Value"
 msgstr "返回值"
 
@@ -5294,24 +5294,24 @@ msgstr "返回值"
 msgid "Relationship"
 msgstr "关系"
 
-#: includes/fields/class-acf-field-relationship.php:499
+#: includes/fields/class-acf-field-relationship.php:504
 msgid "Search..."
 msgstr "搜索..."
 
 #: includes/fields/class-acf-field-page_link.php:499
 #: includes/fields/class-acf-field-post_object.php:411
-#: includes/fields/class-acf-field-relationship.php:637
+#: includes/fields/class-acf-field-relationship.php:642
 msgid "All taxonomies"
 msgstr "所有分类法"
 
-#: includes/fields/class-acf-field-relationship.php:651
+#: includes/fields/class-acf-field-relationship.php:656
 #: includes/fields/class-acf-field-taxonomy.php:29
-#: includes/fields/class-acf-field-taxonomy.php:646
+#: includes/fields/class-acf-field-taxonomy.php:881
 #: includes/locations/class-acf-location-taxonomy.php:31
 msgid "Taxonomy"
 msgstr "分类法"
 
-#: includes/fields/class-acf-field-relationship.php:717
+#: includes/fields/class-acf-field-relationship.php:722
 msgid "Elements"
 msgstr "元素"
 
@@ -5324,13 +5324,13 @@ msgstr "文本"
 msgid "Character Limit"
 msgstr "字符限制"
 
-#: includes/fields/class-acf-field-wysiwyg.php:271
+#: includes/fields/class-acf-field-wysiwyg.php:267
 msgctxt "Name for the Text editor tab (formerly HTML)"
 msgid "Text"
 msgstr "文本"
 
 #: includes/fields/class-acf-field-icon_picker.php:275
-#: includes/fields/class-acf-field-wysiwyg.php:333
+#: includes/fields/class-acf-field-wysiwyg.php:329
 msgid "Tabs"
 msgstr "标签"
 
@@ -5384,11 +5384,11 @@ msgstr "步长"
 msgid "Link"
 msgstr "链接"
 
-#: includes/fields/class-acf-field-link.php:128
+#: includes/fields/class-acf-field-link.php:132
 msgid "Select Link"
 msgstr "选择链接"
 
-#: includes/fields/class-acf-field-link.php:162
+#: includes/fields/class-acf-field-link.php:166
 msgid "Link URL"
 msgstr "链接 URL"
 
@@ -5568,28 +5568,28 @@ msgstr "其他"
 msgid "Value must be a number"
 msgstr "值必须是数字"
 
-#: includes/fields/class-acf-field-taxonomy.php:705
+#: includes/fields/class-acf-field-taxonomy.php:940
 msgid "Appearance"
 msgstr "外观"
 
 #: includes/fields/class-acf-field-checkbox.php:44
-#: includes/fields/class-acf-field-taxonomy.php:712
+#: includes/fields/class-acf-field-taxonomy.php:947
 msgid "Checkbox"
 msgstr "复选框"
 
-#: includes/fields/class-acf-field-taxonomy.php:713
+#: includes/fields/class-acf-field-taxonomy.php:948
 msgid "Multi Select"
 msgstr "多选"
 
-#: includes/fields/class-acf-field-taxonomy.php:809
+#: includes/fields/class-acf-field-taxonomy.php:1044
 msgid "User unable to add new %s"
 msgstr "用户无法添加新的 %s"
 
-#: includes/fields/class-acf-field-taxonomy.php:821
+#: includes/fields/class-acf-field-taxonomy.php:1056
 msgid "%s already exists"
 msgstr "%s 已存在"
 
-#: includes/fields/class-acf-field-taxonomy.php:902
+#: includes/fields/class-acf-field-taxonomy.php:1137
 #: includes/locations/class-acf-location-user-form.php:81
 msgid "Add"
 msgstr "添加"
@@ -5611,7 +5611,7 @@ msgstr "缩略图"
 #: includes/admin/views/acf-field-group/conditional-logic.php:191
 #: includes/admin/views/acf-field-group/location-group.php:14
 #: includes/admin/views/acf-field-group/locations.php:43
-#: includes/api/api-helpers.php:4332
+#: includes/api/api-helpers.php:4380
 msgid "or"
 msgstr "或"
 
@@ -5629,8 +5629,8 @@ msgstr "更新"
 msgid "Validation successful"
 msgstr "验证成功"
 
-#: includes/assets.php:376 includes/validation.php:269
-#: includes/validation.php:277
+#: includes/assets.php:376 includes/validation.php:377
+#: includes/validation.php:385
 msgid "Validation failed"
 msgstr "验证失败"
 
@@ -5667,15 +5667,15 @@ msgid "Edit field group"
 msgstr "编辑字段组"
 
 #: includes/admin/views/acf-post-type/advanced-settings.php:33
-#: includes/forms/form-front.php:61
+#: includes/forms/form-front.php:65
 msgid "Title"
 msgstr "标题"
 
-#: includes/fields.php:336 includes/forms/form-front.php:70
+#: includes/fields.php:336 includes/forms/form-front.php:74
 msgid "Content"
 msgstr "内容"
 
-#: includes/forms/form-front.php:117
+#: includes/forms/form-front.php:121
 msgid "Update"
 msgstr "更新"
 
@@ -5742,7 +5742,7 @@ msgstr "移动自定义字段"
 
 #: includes/admin/post-types/admin-field-group.php:97
 #: includes/class-acf-internal-post-type.php:745
-#: includes/post-types/class-acf-field-group.php:361
+#: includes/post-types/class-acf-field-group.php:366
 msgid "copy"
 msgstr "复制"
 
@@ -6095,7 +6095,7 @@ msgstr "小工具"
 msgid "https://www.advancedcustomfields.com"
 msgstr "https://www.advancedcustomfields.com"
 
-#: includes/forms/form-front.php:235
+#: includes/forms/form-front.php:245
 msgid "Spam Detected"
 msgstr "检测到垃圾邮件"
 
@@ -6105,7 +6105,7 @@ msgstr "文本区域"
 
 #: includes/fields/class-acf-field-email.php:132
 #: includes/fields/class-acf-field-number.php:172
-#: includes/fields/class-acf-field-password.php:83
+#: includes/fields/class-acf-field-password.php:85
 #: includes/fields/class-acf-field-text.php:144
 #: includes/fields/class-acf-field-textarea.php:154
 #: includes/fields/class-acf-field-url.php:113
@@ -6139,17 +6139,17 @@ msgid "Uploaded to post"
 msgstr "上传到文章"
 
 #: includes/fields/class-acf-field-post_object.php:424
-#: includes/fields/class-acf-field-relationship.php:665
+#: includes/fields/class-acf-field-relationship.php:670
 msgid "Post ID"
 msgstr "文章 ID"
 
 #: includes/fields/class-acf-field-post_object.php:24
 #: includes/fields/class-acf-field-post_object.php:423
-#: includes/fields/class-acf-field-relationship.php:664
+#: includes/fields/class-acf-field-relationship.php:669
 msgid "Post Object"
 msgstr "文章对象"
 
-#: includes/fields/class-acf-field-relationship.php:650
+#: includes/fields/class-acf-field-relationship.php:655
 #: includes/locations/class-acf-location-post-type.php:31
 #: includes/post-types/class-acf-post-type.php:101
 msgid "Post Type"
@@ -6157,17 +6157,17 @@ msgstr "文章类型"
 
 #: includes/fields/class-acf-field-page_link.php:469
 #: includes/fields/class-acf-field-post_object.php:381
-#: includes/fields/class-acf-field-relationship.php:607
+#: includes/fields/class-acf-field-relationship.php:612
 msgid "All post types"
 msgstr "所有文章类型"
 
 #: includes/fields/class-acf-field-page_link.php:461
 #: includes/fields/class-acf-field-post_object.php:373
-#: includes/fields/class-acf-field-relationship.php:599
+#: includes/fields/class-acf-field-relationship.php:604
 msgid "Filter by Post Type"
 msgstr "按文章类型筛选"
 
-#: includes/fields/class-acf-field-relationship.php:421
+#: includes/fields/class-acf-field-relationship.php:426
 msgid "Select post type"
 msgstr "选择文章类型"
 
@@ -6176,11 +6176,11 @@ msgstr "选择文章类型"
 msgid "Allowed File Types"
 msgstr "允许的文件类型"
 
-#: includes/fields/class-acf-field-wysiwyg.php:364
+#: includes/fields/class-acf-field-wysiwyg.php:360
 msgid "Show Media Upload Buttons"
 msgstr "显示媒体上传按钮"
 
-#: includes/fields/class-acf-field-wysiwyg.php:375
+#: includes/fields/class-acf-field-wysiwyg.php:371
 msgid "Delay Initialization"
 msgstr "延迟初始化"
 
@@ -6189,7 +6189,7 @@ msgstr "延迟初始化"
 #: includes/fields/class-acf-field-post_object.php:454
 #: includes/fields/class-acf-field-radio.php:243
 #: includes/fields/class-acf-field-select.php:408
-#: includes/fields/class-acf-field-taxonomy.php:726
+#: includes/fields/class-acf-field-taxonomy.php:961
 #: includes/fields/class-acf-field-user.php:141
 msgid "Allow Null"
 msgstr "允许空值"
@@ -6219,16 +6219,16 @@ msgstr ""
 msgid "Label Placement"
 msgstr "标签位置"
 
-#: includes/fields/class-acf-field-taxonomy.php:602
+#: includes/fields/class-acf-field-taxonomy.php:837
 msgctxt "No Terms"
 msgid "No %s"
 msgstr "无 %s"
 
-#: includes/fields/class-acf-field-relationship.php:697
+#: includes/fields/class-acf-field-relationship.php:702
 msgid "Maximum Posts"
 msgstr "最大文章数"
 
-#: includes/fields/class-acf-field-relationship.php:687
+#: includes/fields/class-acf-field-relationship.php:692
 msgid "Minimum Posts"
 msgstr "最小文章数"
 
@@ -6246,43 +6246,43 @@ msgstr "文档"
 msgid "Gallery"
 msgstr "画廊"
 
-#: acf.php:512 acf.php:546
+#: acf.php:524 acf.php:558
 #: includes/admin/views/acf-post-type/advanced-settings.php:244
 #: includes/post-types/class-acf-post-type.php:102
 #: includes/post-types/class-acf-taxonomy.php:101
 msgid "Add New"
 msgstr "添加新的"
 
-#: acf.php:513
+#: acf.php:525
 msgid "Add New Field Group"
 msgstr "添加新字段组"
 
-#: acf.php:518
+#: acf.php:530
 msgid "No Field Groups found"
 msgstr "未找到字段组"
 
-#: acf.php:519
+#: acf.php:531
 msgid "No Field Groups found in Trash"
 msgstr "回收站中未发现字段组"
 
-#: acf.php:549 includes/admin/views/acf-field-group/fields.php:124
+#: acf.php:561 includes/admin/views/acf-field-group/fields.php:124
 msgid "New Field"
 msgstr "新建字段"
 
-#: acf.php:550
+#: acf.php:562
 msgid "View Field"
 msgstr "查看字段"
 
-#: acf.php:552
+#: acf.php:564
 msgid "No Fields found"
 msgstr "未找到字段"
 
-#: acf.php:553
+#: acf.php:565
 msgid "No Fields found in Trash"
 msgstr "回收站中未发现字段"
 
 #. translators: counts for inactive field groups
-#: acf.php:592
+#: acf.php:604
 msgid "Inactive <span class=\"count\">(%s)</span>"
 msgid_plural "Inactive <span class=\"count\">(%s)</span>"
 msgstr[0] "未激活 <span class=\"count\">(%s)</span>"
@@ -6467,7 +6467,7 @@ msgid "Order"
 msgstr "订购"
 
 #: includes/admin/views/acf-field-group/fields.php:63
-#: includes/fields/class-acf-field-taxonomy.php:872
+#: includes/fields/class-acf-field-taxonomy.php:1107
 msgid "Name"
 msgstr "字段名称"
 
@@ -6510,7 +6510,7 @@ msgstr "自定义字段"
 
 #: includes/admin/views/acf-field-group/options.php:196
 #: includes/admin/views/acf-post-type/advanced-settings.php:36
-#: includes/fields/class-acf-field-relationship.php:722
+#: includes/fields/class-acf-field-relationship.php:727
 msgid "Featured Image"
 msgstr "精选图片"
 
@@ -6635,35 +6635,35 @@ msgstr "大尺寸"
 msgid "Full Size"
 msgstr "全尺寸"
 
-#: includes/api/api-helpers.php:1787 includes/api/api-term.php:149
+#: includes/api/api-helpers.php:1788 includes/api/api-term.php:149
 msgid "(no title)"
 msgstr "(无标题）"
 
-#: includes/api/api-helpers.php:4271
+#: includes/api/api-helpers.php:4319
 msgid "Image width must be at least %dpx."
 msgstr "图像宽度必须至少 %dpx。"
 
-#: includes/api/api-helpers.php:4275
+#: includes/api/api-helpers.php:4323
 msgid "Image width must not exceed %dpx."
 msgstr "图像宽度不得超过 %dpx。"
 
-#: includes/api/api-helpers.php:4287
+#: includes/api/api-helpers.php:4335
 msgid "Image height must be at least %dpx."
 msgstr "图像高度必须至少 %dpx。"
 
-#: includes/api/api-helpers.php:4291
+#: includes/api/api-helpers.php:4339
 msgid "Image height must not exceed %dpx."
 msgstr "图像高度不得超过 %dpx。"
 
-#: includes/api/api-helpers.php:4304
+#: includes/api/api-helpers.php:4352
 msgid "File size must be at least %s."
 msgstr "文件大小必须至少 %s。"
 
-#: includes/api/api-helpers.php:4308
+#: includes/api/api-helpers.php:4356
 msgid "File size must not exceed %s."
 msgstr "文件大小不得超过 %s。"
 
-#: includes/api/api-helpers.php:4335
+#: includes/api/api-helpers.php:4383
 msgid "File type must be %s."
 msgstr "文件类型必须为 %s。"
 
@@ -6673,19 +6673,19 @@ msgstr "您确定吗？"
 
 #: includes/assets.php:356 includes/fields/class-acf-field-true_false.php:85
 #: includes/fields/class-acf-field-true_false.php:168
-#: src/Site_Health/Site_Health.php:394 src/Site_Health/Site_Health.php:459
+#: src/Site_Health/Site_Health.php:396 src/Site_Health/Site_Health.php:461
 msgid "Yes"
 msgstr "确认"
 
 #: includes/assets.php:357 includes/fields/class-acf-field-true_false.php:88
 #: includes/fields/class-acf-field-true_false.php:184
-#: src/Site_Health/Site_Health.php:395 src/Site_Health/Site_Health.php:459
+#: src/Site_Health/Site_Health.php:397 src/Site_Health/Site_Health.php:461
 msgid "No"
 msgstr "没有"
 
 #: includes/assets.php:358 includes/fields/class-acf-field-file.php:161
 #: includes/fields/class-acf-field-image.php:154
-#: includes/fields/class-acf-field-link.php:133
+#: includes/fields/class-acf-field-link.php:137
 msgid "Remove"
 msgstr "移除"
 
@@ -6779,14 +6779,14 @@ msgstr "red : 红色"
 #: includes/fields/class-acf-field-text.php:105
 #: includes/fields/class-acf-field-textarea.php:103
 #: includes/fields/class-acf-field-url.php:94
-#: includes/fields/class-acf-field-wysiwyg.php:301
+#: includes/fields/class-acf-field-wysiwyg.php:297
 msgid "Appears when creating a new post"
 msgstr "创建新文章时显示"
 
 #: includes/fields/class-acf-field-button-group.php:185
 #: includes/fields/class-acf-field-checkbox.php:371
 #: includes/fields/class-acf-field-file.php:213
-#: includes/fields/class-acf-field-link.php:156
+#: includes/fields/class-acf-field-link.php:160
 #: includes/fields/class-acf-field-radio.php:218
 msgid "Specify the returned value on front end"
 msgstr "在前端指定返回值"
@@ -6892,7 +6892,7 @@ msgstr "邮箱"
 
 #: includes/fields/class-acf-field-email.php:133
 #: includes/fields/class-acf-field-number.php:173
-#: includes/fields/class-acf-field-password.php:84
+#: includes/fields/class-acf-field-password.php:86
 #: includes/fields/class-acf-field-text.php:145
 #: includes/fields/class-acf-field-textarea.php:155
 #: includes/fields/class-acf-field-url.php:114
@@ -6901,7 +6901,7 @@ msgstr "出现在输入内容中"
 
 #: includes/fields/class-acf-field-email.php:142
 #: includes/fields/class-acf-field-number.php:192
-#: includes/fields/class-acf-field-password.php:93
+#: includes/fields/class-acf-field-password.php:95
 #: includes/fields/class-acf-field-range.php:226
 #: includes/fields/class-acf-field-text.php:154
 msgid "Prepend"
@@ -6909,7 +6909,7 @@ msgstr "预输入"
 
 #: includes/fields/class-acf-field-email.php:143
 #: includes/fields/class-acf-field-number.php:193
-#: includes/fields/class-acf-field-password.php:94
+#: includes/fields/class-acf-field-password.php:96
 #: includes/fields/class-acf-field-range.php:227
 #: includes/fields/class-acf-field-text.php:155
 msgid "Appears before the input"
@@ -6917,7 +6917,7 @@ msgstr "出现在输入之前"
 
 #: includes/fields/class-acf-field-email.php:152
 #: includes/fields/class-acf-field-number.php:202
-#: includes/fields/class-acf-field-password.php:103
+#: includes/fields/class-acf-field-password.php:105
 #: includes/fields/class-acf-field-range.php:236
 #: includes/fields/class-acf-field-text.php:164
 msgid "Append"
@@ -6925,7 +6925,7 @@ msgstr "附加"
 
 #: includes/fields/class-acf-field-email.php:153
 #: includes/fields/class-acf-field-number.php:203
-#: includes/fields/class-acf-field-password.php:104
+#: includes/fields/class-acf-field-password.php:106
 #: includes/fields/class-acf-field-range.php:237
 #: includes/fields/class-acf-field-text.php:165
 msgid "Appears after the input"
@@ -7055,11 +7055,11 @@ msgstr "限制哪些图片可以上传"
 msgid "Preview Size"
 msgstr "预览大小"
 
-#: includes/fields/class-acf-field-link.php:133
+#: includes/fields/class-acf-field-link.php:137
 msgid "Opens in a new window/tab"
 msgstr "在新窗口 / 标签中打开"
 
-#: includes/fields/class-acf-field-link.php:161
+#: includes/fields/class-acf-field-link.php:165
 msgid "Link Array"
 msgstr "链接阵列"
 
@@ -7133,25 +7133,25 @@ msgstr "载入"
 msgid "No matches found"
 msgstr "未找到匹配结果"
 
-#: includes/fields/class-acf-field-relationship.php:429
+#: includes/fields/class-acf-field-relationship.php:434
 msgid "Select taxonomy"
 msgstr "选择分类法"
 
-#: includes/fields/class-acf-field-relationship.php:644
+#: includes/fields/class-acf-field-relationship.php:649
 msgid "Filters"
 msgstr "筛选"
 
-#: includes/fields/class-acf-field-relationship.php:718
+#: includes/fields/class-acf-field-relationship.php:723
 msgid "Selected elements will be displayed in each result"
 msgstr "选中的元素将显示在每个结果中"
 
-#: includes/fields/class-acf-field-relationship.php:803
+#: includes/fields/class-acf-field-relationship.php:808
 msgid "%1$s requires at least %2$s selection"
 msgid_plural "%1$s requires at least %2$s selections"
 msgstr[0] "%1$s 至少需要 %2$s 选项"
 
 #: includes/fields/class-acf-field-select.php:25
-#: includes/fields/class-acf-field-taxonomy.php:717
+#: includes/fields/class-acf-field-taxonomy.php:952
 msgctxt "noun"
 msgid "Select"
 msgstr "选择"
@@ -7225,59 +7225,59 @@ msgstr "分隔符"
 msgid "Tab"
 msgstr "标签"
 
-#: includes/fields/class-acf-field-taxonomy.php:647
+#: includes/fields/class-acf-field-taxonomy.php:882
 msgid "Select the taxonomy to be displayed"
 msgstr "选择分类法显示"
 
-#: includes/fields/class-acf-field-taxonomy.php:657
+#: includes/fields/class-acf-field-taxonomy.php:892
 msgid "Create Terms"
 msgstr "创建术语"
 
-#: includes/fields/class-acf-field-taxonomy.php:658
+#: includes/fields/class-acf-field-taxonomy.php:893
 msgid "Allow new terms to be created whilst editing"
 msgstr "允许在编辑时创建新术语"
 
-#: includes/fields/class-acf-field-taxonomy.php:668
+#: includes/fields/class-acf-field-taxonomy.php:903
 msgid "Save Terms"
 msgstr "保存术语"
 
-#: includes/fields/class-acf-field-taxonomy.php:669
+#: includes/fields/class-acf-field-taxonomy.php:904
 msgid "Connect selected terms to the post"
 msgstr "将选择术语连接到文章"
 
-#: includes/fields/class-acf-field-taxonomy.php:679
+#: includes/fields/class-acf-field-taxonomy.php:914
 msgid "Load Terms"
 msgstr "加载术语"
 
-#: includes/fields/class-acf-field-taxonomy.php:680
+#: includes/fields/class-acf-field-taxonomy.php:915
 msgid "Load value from posts terms"
 msgstr "从文章术语中加载值"
 
-#: includes/fields/class-acf-field-taxonomy.php:695
+#: includes/fields/class-acf-field-taxonomy.php:930
 msgid "Term Object"
 msgstr "术语对象"
 
-#: includes/fields/class-acf-field-taxonomy.php:696
+#: includes/fields/class-acf-field-taxonomy.php:931
 msgid "Term ID"
 msgstr "术语 ID"
 
-#: includes/fields/class-acf-field-taxonomy.php:706
+#: includes/fields/class-acf-field-taxonomy.php:941
 msgid "Select the appearance of this field"
 msgstr "选择该字段的外观"
 
-#: includes/fields/class-acf-field-taxonomy.php:711
+#: includes/fields/class-acf-field-taxonomy.php:946
 msgid "Multiple Values"
 msgstr "多值"
 
-#: includes/fields/class-acf-field-taxonomy.php:715
+#: includes/fields/class-acf-field-taxonomy.php:950
 msgid "Single Value"
 msgstr "单值"
 
-#: includes/fields/class-acf-field-taxonomy.php:716
+#: includes/fields/class-acf-field-taxonomy.php:951
 msgid "Radio Buttons"
 msgstr "单选按钮"
 
-#: includes/fields/class-acf-field-taxonomy.php:857
+#: includes/fields/class-acf-field-taxonomy.php:1092
 msgid "%s added"
 msgstr "%s 添加"
 
@@ -7327,31 +7327,31 @@ msgstr "按角色筛选"
 msgid "User Array"
 msgstr "用户数组"
 
-#: includes/fields/class-acf-field-wysiwyg.php:270
+#: includes/fields/class-acf-field-wysiwyg.php:266
 msgid "Visual"
 msgstr "可视化"
 
-#: includes/fields/class-acf-field-wysiwyg.php:277
+#: includes/fields/class-acf-field-wysiwyg.php:273
 msgid "Click to initialize TinyMCE"
 msgstr "点击初始化 TinyMCE"
 
-#: includes/fields/class-acf-field-wysiwyg.php:338
+#: includes/fields/class-acf-field-wysiwyg.php:334
 msgid "Visual & Text"
 msgstr "可视化和文本"
 
-#: includes/fields/class-acf-field-wysiwyg.php:339
+#: includes/fields/class-acf-field-wysiwyg.php:335
 msgid "Visual Only"
 msgstr "仅可视化"
 
-#: includes/fields/class-acf-field-wysiwyg.php:340
+#: includes/fields/class-acf-field-wysiwyg.php:336
 msgid "Text Only"
 msgstr "仅文本"
 
-#: includes/fields/class-acf-field-wysiwyg.php:348
+#: includes/fields/class-acf-field-wysiwyg.php:344
 msgid "Toolbar"
 msgstr "工具栏"
 
-#: includes/fields/class-acf-field-wysiwyg.php:376
+#: includes/fields/class-acf-field-wysiwyg.php:372
 msgid "TinyMCE will not be initialized until field is clicked"
 msgstr "在点击字段之前，TinyMCE 不会被初始化。"
 
@@ -7359,11 +7359,11 @@ msgstr "在点击字段之前，TinyMCE 不会被初始化。"
 msgid "Required"
 msgstr "需要"
 
-#: includes/forms/form-front.php:78
+#: includes/forms/form-front.php:82
 msgid "Validate Email"
 msgstr "验证电子邮件"
 
-#: includes/forms/form-front.php:118
+#: includes/forms/form-front.php:122
 msgid "Post updated"
 msgstr "发布更新"
 
@@ -7403,7 +7403,7 @@ msgstr "折叠详细信息"
 msgid "Restricted"
 msgstr "受限"
 
-#: includes/validation.php:335
+#: includes/validation.php:443
 msgid "%s value is required"
 msgstr "需要 %s 值"
 
@@ -7419,18 +7419,18 @@ msgstr[0] "%s 个字段组已复制。"
 
 #: includes/fields/class-acf-field-page_link.php:491
 #: includes/fields/class-acf-field-post_object.php:403
-#: includes/fields/class-acf-field-relationship.php:629
+#: includes/fields/class-acf-field-relationship.php:634
 msgid "Filter by Taxonomy"
 msgstr "按分类筛选"
 
 #: includes/fields/class-acf-field-page_link.php:289
 #: includes/fields/class-acf-field-post_object.php:273
-#: includes/fields/class-acf-field-taxonomy.php:890
+#: includes/fields/class-acf-field-taxonomy.php:1125
 msgid "Parent"
 msgstr "父级"
 
 #. Plugin Name of the plugin
-#: acf.php acf.php:353
+#: acf.php acf.php:365
 msgid "Advanced Custom Fields"
 msgstr "高级自定义字段"
 

@@ -103,7 +103,7 @@ if ( ! class_exists( 'acf_form_widget' ) ) :
 			$id     = sanitize_text_field( wp_unslash( $_POST['_acf_widget_id'] ) );
 			$number = acf_maybe_get_POST( '_acf_widget_number' );
 			$prefix = acf_maybe_get_POST( '_acf_widget_prefix' );
-			$values = ! empty( $_POST[ $id ][ $number ]['acf'] ) ? acf_sanitize_request_args( $_POST[ $id ][ $number ]['acf'] ) : ''; //phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- unslash not required.
+			$values = ! empty( $_POST[ $id ][ $number ]['acf'] ) ? _acf_sanitize_request_args_slashed( $_POST[ $id ][ $number ]['acf'] ) : '';
 
 			// validate
 			acf_validate_values( $values, $prefix );

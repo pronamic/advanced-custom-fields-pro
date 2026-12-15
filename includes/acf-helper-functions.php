@@ -600,6 +600,40 @@ function acf_kses_post_deep( $data ) {
 }
 
 /**
+ * Sanitizes slashed data recursively with wp_kses_post(), such as $_POST, keeping it slashed.
+ *
+ * WordPress adds slashes to $_POST, so a quote arrives as \". Running kses on that reads the
+ * slash as part of an attribute value, and with WordPress 7.2's HTML API-based kses
+ * <p class="yes"> is stored as <p class="&quot;yes&quot;">. This removes the slashes
+ * first and adds them back afterwards, as WordPress does in wp_filter_post_kses().
+ *
+ * @since 6.8.13.1
+ * @access private
+ *
+ * @param mixed $data The slashed data to sanitize.
+ * @return mixed The sanitized data, still slashed.
+ */
+function _acf_kses_post_deep_slashed( $data ) {
+	return wp_slash( acf_kses_post_deep( wp_unslash( $data ) ) );
+}
+
+/**
+ * Sanitizes slashed request data, such as $_POST, with acf_sanitize_request_args(), keeping it slashed.
+ *
+ * Like _acf_kses_post_deep_slashed(), this removes the slashes before the sanitizer runs, so a quote
+ * is not read as part of an attribute value, and adds them back afterwards for the save handlers.
+ *
+ * @since 6.8.13.1
+ * @access private
+ *
+ * @param mixed $data The slashed data to sanitize.
+ * @return mixed The sanitized data, still slashed.
+ */
+function _acf_sanitize_request_args_slashed( $data ) {
+	return wp_slash( acf_sanitize_request_args( wp_unslash( $data ) ) );
+}
+
+/**
  * Sanitizes request arguments.
  *
  * @param mixed $args The data to sanitize.

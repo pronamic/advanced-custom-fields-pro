@@ -308,7 +308,7 @@ if ( ! class_exists( 'acf_form_nav_menu' ) ) :
 				return;
 			}
 
-			$posted_values = acf_sanitize_request_args( $_POST['menu-item-acf'] );
+			$posted_values = _acf_sanitize_request_args_slashed( $_POST['menu-item-acf'] );
 
 			foreach ( $posted_values as $post_id => $values ) {
 				acf_save_post( $post_id, $values );
@@ -378,7 +378,7 @@ if ( ! class_exists( 'acf_form_nav_menu' ) ) :
 				return;
 			}
 
-			$posted_values = acf_sanitize_request_args( $_POST['menu-item-acf'] );
+			$posted_values = _acf_sanitize_request_args_slashed( $_POST['menu-item-acf'] );
 
 			foreach ( $posted_values as $post_id => $values ) {
 

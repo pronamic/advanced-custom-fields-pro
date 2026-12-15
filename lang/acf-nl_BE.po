@@ -12,7 +12,7 @@
 # This file is distributed under the same license as Advanced Custom Fields.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-09T18:41:37+00:00\n"
+"PO-Revision-Date: 2026-12-14T18:45:29+00:00\n"
 "Report-Msgid-Bugs-To: http://support.advancedcustomfields.com\n"
 "Language: nl_BE\n"
 "MIME-Version: 1.0\n"
@@ -71,7 +71,7 @@ msgstr "Ongeldig instellingenformaat."
 msgid "Settings saved."
 msgstr "Instellingen opgeslagen."
 
-#: src/Site_Health/Site_Health.php:950
+#: src/Site_Health/Site_Health.php:952
 msgid "Abilities API Support"
 msgstr "Abilities API ondersteuning"
 
@@ -79,7 +79,7 @@ msgstr "Abilities API ondersteuning"
 msgid "Failed to save setting to database."
 msgstr "Instelling opslaan in database mislukt."
 
-#: includes/api/api-helpers.php:5570
+#: includes/api/api-helpers.php:5618
 msgid ""
 "The \"acf/settings/allowed_db_settings\" filter must return an array of "
 "settings."
@@ -88,7 +88,7 @@ msgstr ""
 "instellingen teruggeven."
 
 #. translators: %s: the array key used for the setting
-#: includes/api/api-helpers.php:5574
+#: includes/api/api-helpers.php:5622
 msgid ""
 "Settings registered with the \"acf/settings/allowed_db_settings\" filter "
 "must be keyed by their name. The setting keyed \"%s\" can't be saved to the "
@@ -99,7 +99,7 @@ msgstr ""
 "sleutel \"%s\" kan niet in de database opgeslagen worden."
 
 #. translators: %s: the setting name
-#: includes/api/api-helpers.php:5580
+#: includes/api/api-helpers.php:5628
 msgid ""
 "The \"%s\" setting registered with the \"acf/settings/allowed_db_settings\" "
 "filter needs a callable \"sanitize_callback\". It can't be saved to the "
@@ -360,19 +360,19 @@ msgstr "ACF REST-API"
 msgid "Include field values in REST API responses."
 msgstr "Veldwaarden opnemen in REST-API antwoorden."
 
-#: includes/api/api-helpers.php:1949
+#: includes/api/api-helpers.php:1950
 msgid "(Restricted item)"
 msgstr "(Beperkt item)"
 
-#: includes/api/api-helpers.php:3346
+#: includes/api/api-helpers.php:3381
 msgid "Sorry, this file could not be uploaded."
 msgstr "Dit bestand kon niet worden geüpload."
 
-#: src/Site_Health/Site_Health.php:623
+#: src/Site_Health/Site_Health.php:625
 msgid "Field Groups by Post Type"
 msgstr "Veldgroepen per berichttype"
 
-#: includes/api/api-helpers.php:4168
+#: includes/api/api-helpers.php:4216
 #: includes/fields/class-acf-field-image.php:468
 msgid "File must be a valid image."
 msgstr "Bestand moet een geldige afbeelding zijn."
@@ -446,7 +446,7 @@ msgstr ""
 "bestand niet bijwerken. Controleer of het geconfigureerde lokale JSON "
 "opslaan pad beschrijfbaar is."
 
-#: src/Site_Health/Site_Health.php:1030
+#: src/Site_Health/Site_Health.php:1032
 msgid "Datastore Enabled"
 msgstr "Datastore ingeschakeld"
 
@@ -462,15 +462,15 @@ msgstr "Schema"
 msgid "All Types"
 msgstr "Alle soorten"
 
-#: src/Site_Health/Site_Health.php:396
+#: src/Site_Health/Site_Health.php:398
 msgid "Enabled"
 msgstr "Ingeschakeld"
 
-#: src/Site_Health/Site_Health.php:397
+#: src/Site_Health/Site_Health.php:399
 msgid "Disabled"
 msgstr "Uitgeschakeld"
 
-#: src/Site_Health/Site_Health.php:1005
+#: src/Site_Health/Site_Health.php:1007
 msgid "Schema Support"
 msgstr "Schema ondersteuning"
 
@@ -482,44 +482,44 @@ msgstr "ACF AI"
 msgid "Common Types"
 msgstr "Gebruikelijke types"
 
-#: src/Settings_Page/Settings_Page.php:677 src/Site_Health/Site_Health.php:960
+#: src/Settings_Page/Settings_Page.php:677 src/Site_Health/Site_Health.php:962
 msgid "Abilities API"
 msgstr "Abilities API"
 
-#: src/Site_Health/Site_Health.php:961
+#: src/Site_Health/Site_Health.php:963
 msgid "Not available (requires WordPress 6.9+)"
 msgstr "Niet beschikbaar (vereist WordPress 6.9+)"
 
-#: src/Site_Health/Site_Health.php:971
+#: src/Site_Health/Site_Health.php:973
 msgid "AI-Ready Objects"
 msgstr "AI klare objecten"
 
 #. translators: 1: field group count, 2: post type count, 3: taxonomy count
-#: src/Site_Health/Site_Health.php:974
+#: src/Site_Health/Site_Health.php:976
 msgid "%1$d Field Groups, %2$d Custom Post Types, %3$d Taxonomies"
 msgstr "%1$d veldgroepen, %2$d aangepaste berichttypes, %3$d taxonomieën"
 
 #. translators: %s - number of successful tasks performed
-#: src/Site_Health/Site_Health.php:984
+#: src/Site_Health/Site_Health.php:986
 msgid "%s (Successful task performed)"
 msgid_plural "%s (Successful tasks performed)"
 msgstr[0] "%s (Succesvol taak uitgevoerd)"
 msgstr[1] "%s (Succesvol taken uitgevoerd)"
 
-#: src/Site_Health/Site_Health.php:989
+#: src/Site_Health/Site_Health.php:991
 msgid "AI Actions Executed"
 msgstr "AI uitgevoerde acties"
 
-#: src/Site_Health/Site_Health.php:996
+#: src/Site_Health/Site_Health.php:998
 msgid "AI Execution Errors"
 msgstr "Fouten bij AI uitvoering"
 
-#: src/Site_Health/Site_Health.php:1017
+#: src/Site_Health/Site_Health.php:1019
 msgid "Objects with Schema Support"
 msgstr "Objecten met schema ondersteuning"
 
 #. translators: 1: number of post types, 2: number of blocks using ACF schema
-#: src/Site_Health/Site_Health.php:1020
+#: src/Site_Health/Site_Health.php:1022
 msgid "%1$d Post Types, %2$d Blocks"
 msgstr "%1$d berichttypes, %2$d blokken"
 
@@ -859,7 +859,7 @@ msgstr "Ontvang alle ACF geregistreerde aangepaste taxonomieën"
 msgid "Register Custom Taxonomy"
 msgstr "Aangepaste taxonomie registreren"
 
-#: src/Site_Health/Site_Health.php:881
+#: src/Site_Health/Site_Health.php:883
 msgid "Blocks Using Auto Inline Editing"
 msgstr "Blokken met automatische inline-bewerking"
 
@@ -1010,19 +1010,19 @@ msgstr ""
 "Gemaakte opslaan opties terug naar de instelling \"Keuzes\" in de "
 "velddefinitie."
 
-#: src/Site_Health/Site_Health.php:610
+#: src/Site_Health/Site_Health.php:612
 msgid "All Location Rules"
 msgstr "Alle locatie regels"
 
-#: src/Site_Health/Site_Health.php:654
+#: src/Site_Health/Site_Health.php:656
 msgid "Number of Field Groups with a Single Block Location"
 msgstr "Aantal veldgroepen met een enkele bloklocatie"
 
-#: src/Site_Health/Site_Health.php:659
+#: src/Site_Health/Site_Health.php:661
 msgid "Number of Field Groups with Multiple Block Locations"
 msgstr "Aantal veldgroepen met meerdere bloklocaties"
 
-#: src/Site_Health/Site_Health.php:664
+#: src/Site_Health/Site_Health.php:666
 msgid "Number of Field Groups with Blocks and Other Locations"
 msgstr "Aantal veldgroepen met blokken en andere locaties"
 
@@ -1051,7 +1051,7 @@ msgstr ""
 msgid "Learn more"
 msgstr "Leer meer"
 
-#: src/Site_Health/Site_Health.php:411
+#: src/Site_Health/Site_Health.php:413
 msgid "Update Source"
 msgstr "Bron bijwerken"
 
@@ -1092,11 +1092,11 @@ msgstr ""
 "uitgevoerd in een speciale context zonder toegang tot superglobals zoals "
 "$_POST of $_GET."
 
-#: src/Site_Health/Site_Health.php:412
+#: src/Site_Health/Site_Health.php:414
 msgid "wordpress.org"
 msgstr "wordpress.org"
 
-#: includes/api/api-template.php:1099
+#: includes/api/api-template.php:1124
 msgid ""
 "The requested ACF field type does not support output in bindings or the ACF "
 "Shortcode."
@@ -1104,7 +1104,7 @@ msgstr ""
 "Het aangevraagde ACF veldtype ondersteunt geen uitvoer in bindingen of de "
 "ACF shortcode."
 
-#: includes/api/api-template.php:1107 src/Blocks/Bindings.php:85
+#: includes/api/api-template.php:1153 src/Blocks/Bindings.php:94
 msgid ""
 "The requested ACF field is not allowed to be output in bindings or the ACF "
 "Shortcode."
@@ -1112,7 +1112,7 @@ msgstr ""
 "Het aangevraagde ACF veld uitgevoerd in bindingen of de ACF shortcode zijn "
 "niet toegestaan."
 
-#: src/Blocks/Bindings.php:77
+#: src/Blocks/Bindings.php:78
 msgid ""
 "The requested ACF field type does not support output in Block Bindings or "
 "the ACF shortcode."
@@ -1142,7 +1142,7 @@ msgstr "Toegang tot waarde toestaan in UI van editor"
 msgid "[The ACF shortcode is disabled on this site]"
 msgstr "[De ACF shortcode is uitgeschakeld op deze website]"
 
-#: includes/api/api-template.php:1076
+#: includes/api/api-template.php:1092
 msgid "[The ACF shortcode cannot display fields from non-public posts]"
 msgstr "[De ACF shortcode kan geen velden van niet-openbare berichten tonen]"
 
@@ -1643,10 +1643,6 @@ msgstr "Boek (alt) icoon"
 msgid "Activity Icon"
 msgstr "Activiteit icoon"
 
-#: includes/fields/class-acf-field-icon_picker.php:483
-msgid "bbPress Icon"
-msgstr "BBpress icoon"
-
 #: includes/fields/class-acf-field-icon_picker.php:484
 msgid "BuddyPress Icon"
 msgstr "BuddyPress icoon"
@@ -1799,6 +1795,10 @@ msgstr "Pagina bewerken icoon"
 msgid "Custom Character Icon"
 msgstr "Aangepast karakter icoon"
 
+#: includes/fields/class-acf-field-icon_picker.php:483
+msgid "bbPress Icon"
+msgstr "bbPress icoon"
+
 #: includes/admin/views/options-page-preview.php:36
 msgid "Upgrade to ACF PRO to create options pages in just a few clicks"
 msgstr ""
@@ -1841,11 +1841,11 @@ msgstr "ACF PRO logo"
 msgid "ACF PRO logo"
 msgstr "ACF PRO logo"
 
-#: src/Site_Health/Site_Health.php:876
+#: src/Site_Health/Site_Health.php:878
 msgid "Blocks Using Post Meta"
 msgstr "Blokken met behulp van bericht meta"
 
-#: src/Settings_Page/Settings_Page.php:655 src/Site_Health/Site_Health.php:819
+#: src/Settings_Page/Settings_Page.php:655 src/Site_Health/Site_Health.php:821
 msgid "Light"
 msgstr "Licht"
 
@@ -1913,31 +1913,31 @@ msgstr "Mediabibliotheek"
 msgid "Twitter Icon"
 msgstr "Twitter icoon"
 
-#: src/Site_Health/Site_Health.php:400
+#: src/Site_Health/Site_Health.php:402
 msgid "Plugin Version"
 msgstr "Plugin versie"
 
-#: src/Site_Health/Site_Health.php:405
+#: src/Site_Health/Site_Health.php:407
 msgid "Plugin Type"
 msgstr "Plugin type"
 
-#: src/Site_Health/Site_Health.php:406
+#: src/Site_Health/Site_Health.php:408
 msgid "Free"
 msgstr "Gratis"
 
-#: src/Site_Health/Site_Health.php:417
+#: src/Site_Health/Site_Health.php:419
 msgid "License Activated"
 msgstr "Licentie geactiveerd"
 
-#: src/Site_Health/Site_Health.php:423
+#: src/Site_Health/Site_Health.php:425
 msgid "Licensed URL"
 msgstr "Gelicentieerde URL"
 
-#: src/Site_Health/Site_Health.php:428
+#: src/Site_Health/Site_Health.php:430
 msgid "License Type"
 msgstr "Licentietype"
 
-#: src/Site_Health/Site_Health.php:433
+#: src/Site_Health/Site_Health.php:435
 msgid "License Status"
 msgstr "Licentiestatus"
 
@@ -1954,55 +1954,55 @@ msgstr "Vlag icoon"
 msgid "Microphone Icon"
 msgstr "Microfoon icoon"
 
-#: src/Settings_Page/Settings_Page.php:660 src/Site_Health/Site_Health.php:819
+#: src/Settings_Page/Settings_Page.php:660 src/Site_Health/Site_Health.php:821
 msgid "Standard"
 msgstr "Standaard"
 
-#: src/Site_Health/Site_Health.php:830
+#: src/Site_Health/Site_Health.php:832
 msgid "Registered ACF Blocks"
 msgstr "Geregistreerde ACF blokken"
 
-#: src/Site_Health/Site_Health.php:866
+#: src/Site_Health/Site_Health.php:868
 msgid "Blocks Per API Version"
 msgstr "Blokken per API versie"
 
-#: src/Settings_Page/Settings_Page.php:651 src/Site_Health/Site_Health.php:818
+#: src/Settings_Page/Settings_Page.php:651 src/Site_Health/Site_Health.php:820
 msgid "REST API Format"
 msgstr "REST-API formaat"
 
-#: src/Site_Health/Site_Health.php:467
+#: src/Site_Health/Site_Health.php:469
 msgid "Active Theme"
 msgstr "Actief thema"
 
-#: src/Site_Health/Site_Health.php:478
+#: src/Site_Health/Site_Health.php:480
 msgid "Parent Theme"
 msgstr "Hoofdthema"
 
-#: src/Site_Health/Site_Health.php:504
+#: src/Site_Health/Site_Health.php:506
 msgid "Active Plugins"
 msgstr "Actieve plugins"
 
-#: src/Site_Health/Site_Health.php:516
+#: src/Site_Health/Site_Health.php:518
 msgid "Registered Field Groups (UI)"
 msgstr "Geregistreerde veldgroepen (UI)"
 
-#: src/Site_Health/Site_Health.php:528
+#: src/Site_Health/Site_Health.php:530
 msgid "Registered Field Groups (PHP)"
 msgstr "Geregistreerde veldgroepen (PHP)"
 
-#: src/Site_Health/Site_Health.php:540
+#: src/Site_Health/Site_Health.php:542
 msgid "Registered Field Groups (JSON)"
 msgstr "Geregistreerde veldgroepen (JSON)"
 
-#: src/Site_Health/Site_Health.php:552
+#: src/Site_Health/Site_Health.php:554
 msgid "Field Groups Enabled for REST API"
 msgstr "Veldgroepen ingeschakeld voor REST-API"
 
-#: src/Site_Health/Site_Health.php:565
+#: src/Site_Health/Site_Health.php:567
 msgid "Field Groups Enabled for GraphQL"
 msgstr "Veldgroepen ingeschakeld voor GraphQL"
 
-#: src/Site_Health/Site_Health.php:692
+#: src/Site_Health/Site_Health.php:694
 msgid "Number of Fields by Field Type"
 msgstr "Aantal velden per veldtype"
 
@@ -2100,7 +2100,7 @@ msgstr ""
 "de waarden in je code. De melding verschijnt opnieuw als we opnieuw "
 "gewijzigde waarden detecteren."
 
-#: src/Site_Health/Site_Health.php:369
+#: src/Site_Health/Site_Health.php:371
 msgid ""
 "This section contains debug information about your ACF configuration which "
 "can be useful to provide to support."
@@ -2108,7 +2108,7 @@ msgstr ""
 "Deze sectie bevat debuginformatie over je ACF configuratie die nuttig kan "
 "zijn om aan ondersteuning te verstrekken."
 
-#: src/Site_Health/Site_Health.php:697
+#: src/Site_Health/Site_Health.php:699
 msgid "Number of Third Party Fields by Field Type"
 msgstr "Aantal velden van derden per veldtype"
 
@@ -2216,67 +2216,67 @@ msgstr "Heeft geen term geselecteerd"
 msgid "Dismiss permanently"
 msgstr "Permanent negeren"
 
-#: src/Site_Health/Site_Health.php:441
+#: src/Site_Health/Site_Health.php:443
 msgid "Subscription Expiry Date"
 msgstr "Vervaldatum abonnement"
 
-#: src/Site_Health/Site_Health.php:448
+#: src/Site_Health/Site_Health.php:450
 msgid "WordPress Version"
 msgstr "WordPress versie"
 
-#: src/Site_Health/Site_Health.php:704
+#: src/Site_Health/Site_Health.php:706
 msgid "Post Types and Taxonomies Enabled"
 msgstr "Berichttypen en taxonomieën ingeschakeld"
 
-#: src/Site_Health/Site_Health.php:741
+#: src/Site_Health/Site_Health.php:743
 msgid "Registered Taxonomies (UI)"
 msgstr "Geregistreerde taxonomieën (UI)"
 
-#: src/Site_Health/Site_Health.php:753
+#: src/Site_Health/Site_Health.php:755
 msgid "Registered Taxonomies (JSON)"
 msgstr "Geregistreerde taxonomieën (JSON)"
 
-#: src/Site_Health/Site_Health.php:761
+#: src/Site_Health/Site_Health.php:763
 msgid "Options Pages UI Enabled"
 msgstr "Opties pagina's UI ingeschakeld"
 
-#: src/Site_Health/Site_Health.php:791
+#: src/Site_Health/Site_Health.php:793
 msgid "Registered Options Pages (UI)"
 msgstr "Geregistreerde optie pagina's (UI)"
 
-#: src/Site_Health/Site_Health.php:796
+#: src/Site_Health/Site_Health.php:798
 msgid "Registered Options Pages (JSON)"
 msgstr "Geregistreerde optie pagina's (JSON)"
 
-#: src/Site_Health/Site_Health.php:810
+#: src/Site_Health/Site_Health.php:812
 msgid "Registered Options Pages (PHP)"
 msgstr "Geregistreerde opties pagina's (PHP)"
 
-#: src/Site_Health/Site_Health.php:871
+#: src/Site_Health/Site_Health.php:873
 msgid "Blocks Per ACF Block Version"
 msgstr "Blokken per ACF block versie"
 
-#: src/Site_Health/Site_Health.php:888
+#: src/Site_Health/Site_Health.php:890
 msgid "Block Preloading Enabled"
 msgstr "Blok preloading ingeschakeld"
 
-#: src/Site_Health/Site_Health.php:897
+#: src/Site_Health/Site_Health.php:899
 msgid "Admin UI Enabled"
 msgstr "Beheer UI ingeschakeld"
 
-#: src/Site_Health/Site_Health.php:905
+#: src/Site_Health/Site_Health.php:907
 msgid "Field Type Modal Enabled"
 msgstr "Veldtype modal ingeschakeld"
 
-#: src/Site_Health/Site_Health.php:913
+#: src/Site_Health/Site_Health.php:915
 msgid "Field Settings Tabs Enabled"
 msgstr "Veldinstellingen tabs ingeschakeld"
 
-#: src/Site_Health/Site_Health.php:921
+#: src/Site_Health/Site_Health.php:923
 msgid "Shortcode Enabled"
 msgstr "Shortcode ingeschakeld"
 
-#: src/Site_Health/Site_Health.php:927
+#: src/Site_Health/Site_Health.php:929
 msgid "Registered ACF Forms"
 msgstr "Geregistreerde ACF formulieren"
 
@@ -2358,19 +2358,19 @@ msgstr "Pagina's bevatten"
 msgid "Users contain"
 msgstr "Gebruikers bevatten"
 
-#: src/Site_Health/Site_Health.php:453
+#: src/Site_Health/Site_Health.php:455
 msgid "MySQL Version"
 msgstr "MySQL versie"
 
-#: src/Site_Health/Site_Health.php:458
+#: src/Site_Health/Site_Health.php:460
 msgid "Is Multisite"
 msgstr "Is multisite"
 
-#: src/Site_Health/Site_Health.php:936
+#: src/Site_Health/Site_Health.php:938
 msgid "JSON Save Paths"
 msgstr "JSON opslaan paden"
 
-#: src/Site_Health/Site_Health.php:942
+#: src/Site_Health/Site_Health.php:944
 msgid "JSON Load Paths"
 msgstr "JSON laadpaden"
 
@@ -2907,11 +2907,11 @@ msgstr ""
 "Een interactieve UI voor het selecteren van een icoon. Selecteer uit "
 "Dashicons, de media bibliotheek, of een zelfstandige URL invoer."
 
-#: src/Site_Health/Site_Health.php:717
+#: src/Site_Health/Site_Health.php:719
 msgid "Registered Post Types (UI)"
 msgstr "Geregistreerde berichttypes (UI)"
 
-#: src/Site_Health/Site_Health.php:729
+#: src/Site_Health/Site_Health.php:731
 msgid "Registered Post Types (JSON)"
 msgstr "Geregistreerde berichttypes (JSON)"
 
@@ -3140,6 +3140,11 @@ msgid "Add this %s to the location rules of the selected field groups."
 msgstr ""
 "Voeg deze %s toe aan de locatieregels van de geselecteerde veldgroepen."
 
+#. translators: %s - A singular label for a post type or taxonomy.
+#: includes/admin/views/global/form-top.php:69
+msgid "(Duplicated from %s)"
+msgstr "(Overgenomen van %s)"
+
 #. translators: %s the URL to ACF's bidirectional relationship documentation
 #: includes/acf-bidirectional-functions.php:405
 msgid ""
@@ -3149,16 +3154,11 @@ msgid ""
 "information, please read the <a href=\"%s\" target=\"_blank\">documentation</"
 "a>."
 msgstr ""
-"Als je de bidirectionele instelling inschakelt, kan je een waarde updaten in "
-"de doelvelden voor elke waarde die voor dit veld is geselecteerd, door het "
-"bericht ID, taxonomie ID of gebruiker ID van het item dat wordt bijgewerkt "
-"toe te voegen of te verwijderen. Lees voor meer informatie de <a href=\"%s\" "
-"target=\"_blank\">documentatie</a>."
-
-#. translators: %s - A singular label for a post type or taxonomy.
-#: includes/admin/views/global/form-top.php:69
-msgid "(Duplicated from %s)"
-msgstr "(Overgenomen van %s)"
+"Als je de bidirectionele instelling inschakelt, kan je een waarde bijwerken "
+"in de doelvelden voor elke waarde die voor dit veld is geselecteerd, door "
+"het bericht ID, taxonomie ID of gebruiker ID van het item dat wordt "
+"bijgewerkt toe te voegen of te verwijderen. Lees voor meer informatie de <a "
+"href=\"%s\" target=\"_blank\">documentatie</a>."
 
 #: includes/fields/class-acf-field-page_link.php:517
 #: includes/fields/class-acf-field-post_object.php:433
@@ -3287,7 +3287,7 @@ msgstr "Geen termen"
 
 #: includes/fields/class-acf-field-page_link.php:484
 #: includes/fields/class-acf-field-post_object.php:396
-#: includes/fields/class-acf-field-relationship.php:622
+#: includes/fields/class-acf-field-relationship.php:627
 msgid "Any post status"
 msgstr "Elke bericht status"
 
@@ -3403,7 +3403,7 @@ msgstr "Wij raden het gebruik van dit veld in ACF blokken af."
 
 #: includes/fields/class-acf-field-page_link.php:476
 #: includes/fields/class-acf-field-post_object.php:388
-#: includes/fields/class-acf-field-relationship.php:614
+#: includes/fields/class-acf-field-relationship.php:619
 msgid "Filter by Post Status"
 msgstr "Filter op berichtstatus"
 
@@ -3730,7 +3730,7 @@ msgid "More"
 msgstr "Meer"
 
 #: includes/admin/views/global/navigation.php:99 includes/fields.php:341
-#: src/Settings_Page/Settings_Page.php:525 src/Site_Health/Site_Health.php:406
+#: src/Settings_Page/Settings_Page.php:525 src/Site_Health/Site_Health.php:408
 msgid "PRO"
 msgstr "PRO"
 
@@ -4243,7 +4243,7 @@ msgstr "Itemslijst filteren"
 msgid "Show In REST API"
 msgstr "In REST-API tonen"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:250
+#: includes/admin/tools/class-acf-admin-tool-import.php:253
 msgid "Failed to import post types."
 msgstr "Kan berichttypes niet importeren."
 
@@ -4368,7 +4368,7 @@ msgstr "Nieuw %s"
 msgid "Popular"
 msgstr "Populair"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:215
+#: includes/admin/tools/class-acf-admin-tool-import.php:218
 msgid "Imported 1 item"
 msgid_plural "Imported %s items"
 msgstr[0] "1 item geïmporteerd"
@@ -4488,22 +4488,22 @@ msgstr "Alle %s"
 msgid "A link to a %s"
 msgstr "Een link naar een %s"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:298
+#: includes/admin/tools/class-acf-admin-tool-import.php:301
 msgid "Nothing to import"
 msgstr "Er is niets om te importeren"
 
 #. translators: %d - number of items imported from CPTUI
-#: includes/admin/tools/class-acf-admin-tool-import.php:284
+#: includes/admin/tools/class-acf-admin-tool-import.php:287
 msgid "Imported %d item from Custom Post Type UI -"
 msgid_plural "Imported %d items from Custom Post Type UI -"
 msgstr[0] "%d item geïmporteerd uit Custom Post Type UI -"
 msgstr[1] "%d items geïmporteerd uit Custom Post Type UI -"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:293
+#: includes/admin/tools/class-acf-admin-tool-import.php:296
 msgid ". The Custom Post Type UI plugin can be deactivated."
 msgstr ". De Custom Post Type UI plugin kan worden gedeactiveerd."
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:268
+#: includes/admin/tools/class-acf-admin-tool-import.php:271
 msgid "Failed to import taxonomies."
 msgstr "Kan taxonomieën niet importeren."
 
@@ -4704,7 +4704,7 @@ msgid "post type"
 msgstr "berichttype"
 
 #: includes/admin/admin.php:56 includes/admin/admin.php:405
-#: src/Site_Health/Site_Health.php:368
+#: src/Site_Health/Site_Health.php:370
 msgid "ACF"
 msgstr "ACF"
 
@@ -5466,6 +5466,23 @@ msgstr ""
 "Wijst de tekst toe die wordt weergegeven in de tabellen met berichten en "
 "media lijsten als er geen tags of categorieën beschikbaar zijn."
 
+#: includes/admin/tools/class-acf-admin-tool-export.php:363
+msgid ""
+"The following code can be used to register a local version of the selected "
+"items. Storing field groups, post types, or taxonomies locally can provide "
+"many benefits such as faster load times, version control & dynamic fields/"
+"settings. Simply copy and paste the following code to your theme's "
+"functions.php file or include it within an external file, then deactivate or "
+"delete the items from the ACF admin."
+msgstr ""
+"De volgende code kan worden gebruikt om een lokale versie van de "
+"geselecteerde items te registreren. Het lokaal opslaan van veldgroepen, "
+"berichttypen of taxonomieën kan veel voordelen bieden, zoals snellere "
+"laadtijden, versiebeheer en dynamische velden/instellingen. Kopieer en plak "
+"de volgende code in het functions.php bestand van je thema of neem het op in "
+"een extern bestand, en deactiveer of verwijder vervolgens de items uit de "
+"ACF beheer."
+
 #. translators: %s Plural form of taxonomy name
 #: includes/admin/views/acf-taxonomy/advanced-settings.php:395
 msgid "Separate %s with commas"
@@ -5504,23 +5521,6 @@ msgstr ""
 "Wijs een hoofdterm toe om een hiërarchie te creëren. De term jazz is "
 "bijvoorbeeld het hoofd van Bebop en Big Band"
 
-#: includes/admin/tools/class-acf-admin-tool-export.php:363
-msgid ""
-"The following code can be used to register a local version of the selected "
-"items. Storing field groups, post types, or taxonomies locally can provide "
-"many benefits such as faster load times, version control & dynamic fields/"
-"settings. Simply copy and paste the following code to your theme's "
-"functions.php file or include it within an external file, then deactivate or "
-"delete the items from the ACF admin."
-msgstr ""
-"De volgende code kan worden gebruikt om een lokale versie van de "
-"geselecteerde items te registreren. Het lokaal opslaan van veldgroepen, "
-"berichttypen of taxonomieën kan veel voordelen bieden, zoals snellere "
-"laadtijden, versiebeheer en dynamische velden/instellingen. Kopieer en plak "
-"de volgende code in het functions.php bestand van je thema of neem het op in "
-"een extern bestand, en deactiveer of verwijder vervolgens de items uit de "
-"ACF beheer."
-
 #: includes/admin/views/acf-taxonomy/advanced-settings.php:925
 msgid "Display a column for the taxonomy on post type listing screens."
 msgstr ""
@@ -5543,7 +5543,7 @@ msgstr ""
 "Termen zijn toegankelijk via de niet pretty permalink, bijvoorbeeld "
 "{query_var}={term_slug}."
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:239
+#: includes/admin/tools/class-acf-admin-tool-import.php:242
 msgid "Nothing from Custom Post Type UI plugin selected for import."
 msgstr "Niets van extra berichttype UI plugin geselecteerd voor import."
 
@@ -5975,7 +5975,7 @@ msgstr "Nieuwe tabgroep"
 msgid "WP Engine"
 msgstr "WP Engine"
 
-#: acf.php:586 includes/admin/admin-internal-post-type-list.php:264
+#: acf.php:598 includes/admin/admin-internal-post-type-list.php:264
 #: includes/admin/post-types/admin-field-group.php:304
 #: includes/admin/post-types/admin-post-type.php:283
 #: includes/admin/post-types/admin-taxonomy.php:285
@@ -6019,7 +6019,7 @@ msgid_plural "%s field groups activated."
 msgstr[0] "Veldgroep geactiveerd."
 msgstr[1] "%s veldgroepen geactiveerd."
 
-#: acf.php:644
+#: acf.php:656
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields PRO."
@@ -6028,7 +6028,7 @@ msgstr ""
 "tegelijkertijd actief zijn. We hebben Advanced Custom Fields PRO automatisch "
 "gedeactiveerd."
 
-#: acf.php:642
+#: acf.php:654
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields."
@@ -6338,7 +6338,7 @@ msgstr "Ongeldige nonce."
 msgid "Error loading field."
 msgstr "Fout tijdens laden van veld."
 
-#: includes/forms/form-user.php:404
+#: includes/forms/form-user.php:430
 msgid "<strong>Error</strong>: %s"
 msgstr "<strong>Fout</strong>: %s"
 
@@ -6347,17 +6347,17 @@ msgstr "<strong>Fout</strong>: %s"
 msgid "https://www.advancedcustomfields.com"
 msgstr "https://www.advancedcustomfields.com"
 
-#: acf.php:550
+#: acf.php:562
 msgid "View Field"
 msgstr "Veld bekijken"
 
-#: acf.php:552
+#: acf.php:564
 msgid "No Fields found"
 msgstr "Geen velden gevonden"
 
 #: includes/assets.php:356 includes/fields/class-acf-field-true_false.php:85
 #: includes/fields/class-acf-field-true_false.php:168
-#: src/Site_Health/Site_Health.php:394 src/Site_Health/Site_Health.php:459
+#: src/Site_Health/Site_Health.php:396 src/Site_Health/Site_Health.php:461
 msgid "Yes"
 msgstr "Ja"
 
@@ -6402,12 +6402,12 @@ msgstr "Leegmaken"
 #: includes/admin/views/acf-field-group/conditional-logic.php:191
 #: includes/admin/views/acf-field-group/location-group.php:14
 #: includes/admin/views/acf-field-group/locations.php:43
-#: includes/api/api-helpers.php:4332
+#: includes/api/api-helpers.php:4380
 msgid "or"
 msgstr "of"
 
 #: includes/admin/views/acf-post-type/advanced-settings.php:33
-#: includes/forms/form-front.php:61
+#: includes/forms/form-front.php:65
 msgid "Title"
 msgstr "Titel"
 
@@ -6473,11 +6473,6 @@ msgstr "Huidige locatie opzoeken"
 msgid "Zoom"
 msgstr "Zoom"
 
-#: includes/fields/class-acf-field-group.php:416
-msgid "Specify the style used to render the selected fields"
-msgstr ""
-"Geef de stijl op die wordt gebruikt om de geselecteerde velden weer te geven"
-
 #: includes/fields/class-acf-field-group.php:422
 msgid "Table"
 msgstr "Tabel"
@@ -6494,7 +6489,7 @@ msgstr "Tabel"
 #: includes/fields/class-acf-field-textarea.php:102
 #: includes/fields/class-acf-field-true_false.php:144
 #: includes/fields/class-acf-field-url.php:93
-#: includes/fields/class-acf-field-wysiwyg.php:300
+#: includes/fields/class-acf-field-wysiwyg.php:296
 msgid "Default Value"
 msgstr "Standaardwaarde"
 
@@ -6527,22 +6522,22 @@ msgstr "Bestandsgrootte"
 
 #: includes/fields/class-acf-field-page_link.php:491
 #: includes/fields/class-acf-field-post_object.php:403
-#: includes/fields/class-acf-field-relationship.php:629
+#: includes/fields/class-acf-field-relationship.php:634
 msgid "Filter by Taxonomy"
 msgstr "Filter op taxonomie"
 
-#: includes/fields/class-acf-field-relationship.php:644
+#: includes/fields/class-acf-field-relationship.php:649
 msgid "Filters"
 msgstr "Filters"
 
-#: includes/fields/class-acf-field-relationship.php:651
+#: includes/fields/class-acf-field-relationship.php:656
 #: includes/fields/class-acf-field-taxonomy.php:29
-#: includes/fields/class-acf-field-taxonomy.php:646
+#: includes/fields/class-acf-field-taxonomy.php:881
 #: includes/locations/class-acf-location-taxonomy.php:31
 msgid "Taxonomy"
 msgstr "Taxonomie"
 
-#: includes/fields/class-acf-field-relationship.php:717
+#: includes/fields/class-acf-field-relationship.php:722
 msgid "Elements"
 msgstr "Elementen"
 
@@ -6654,11 +6649,11 @@ msgstr ""
 msgid "Text"
 msgstr "Tekst"
 
-#: includes/fields/class-acf-field-taxonomy.php:696
+#: includes/fields/class-acf-field-taxonomy.php:931
 msgid "Term ID"
 msgstr "Term ID"
 
-#: includes/fields/class-acf-field-taxonomy.php:809
+#: includes/fields/class-acf-field-taxonomy.php:1044
 msgid "User unable to add new %s"
 msgstr "Gebruiker kan geen nieuwe %s toevoegen"
 
@@ -6667,7 +6662,7 @@ msgid "Sorry, this browser does not support geolocation"
 msgstr "Deze browser ondersteunt geen geolocatie"
 
 #: includes/fields/class-acf-field-google-map.php:159
-#: includes/fields/class-acf-field-relationship.php:649
+#: includes/fields/class-acf-field-relationship.php:654
 msgid "Search"
 msgstr "Zoeken"
 
@@ -6682,22 +6677,18 @@ msgstr "Het initiële zoomniveau instellen"
 #: includes/fields/class-acf-field-button-group.php:185
 #: includes/fields/class-acf-field-checkbox.php:371
 #: includes/fields/class-acf-field-file.php:213
-#: includes/fields/class-acf-field-link.php:156
+#: includes/fields/class-acf-field-link.php:160
 #: includes/fields/class-acf-field-radio.php:218
 msgid "Specify the returned value on front end"
 msgstr "De geretourneerde waarde op de front-end opgeven"
 
-#: includes/fields/class-acf-field-relationship.php:421
+#: includes/fields/class-acf-field-relationship.php:426
 msgid "Select post type"
 msgstr "Selecteer berichttype"
 
-#: includes/fields/class-acf-field-relationship.php:499
+#: includes/fields/class-acf-field-relationship.php:504
 msgid "Search..."
 msgstr "Zoeken..."
-
-#: includes/fields/class-acf-field-relationship.php:718
-msgid "Selected elements will be displayed in each result"
-msgstr "Geselecteerde elementen worden weergegeven in elk resultaat"
 
 #: includes/fields/class-acf-field-color_picker.php:81
 msgid "Select Color"
@@ -6707,11 +6698,11 @@ msgstr "Selecteer kleur"
 msgid "Separator"
 msgstr "Scheidingsteken"
 
-#: includes/fields/class-acf-field-taxonomy.php:706
+#: includes/fields/class-acf-field-taxonomy.php:941
 msgid "Select the appearance of this field"
 msgstr "Selecteer de weergave van dit veld"
 
-#: includes/fields/class-acf-field-taxonomy.php:715
+#: includes/fields/class-acf-field-taxonomy.php:950
 msgid "Single Value"
 msgstr "Eén waarde"
 
@@ -6774,7 +6765,7 @@ msgstr "Geen opmaak"
 
 #: includes/assets.php:358 includes/fields/class-acf-field-file.php:161
 #: includes/fields/class-acf-field-image.php:154
-#: includes/fields/class-acf-field-link.php:133
+#: includes/fields/class-acf-field-link.php:137
 msgid "Remove"
 msgstr "Verwijderen"
 
@@ -6785,9 +6776,9 @@ msgstr "Geen afbeelding geselecteerd"
 #: includes/fields/class-acf-field-button-group.php:184
 #: includes/fields/class-acf-field-checkbox.php:370
 #: includes/fields/class-acf-field-file.php:212
-#: includes/fields/class-acf-field-link.php:155
+#: includes/fields/class-acf-field-link.php:159
 #: includes/fields/class-acf-field-radio.php:217
-#: includes/fields/class-acf-field-taxonomy.php:690
+#: includes/fields/class-acf-field-taxonomy.php:925
 msgid "Return Value"
 msgstr "Retour waarde"
 
@@ -6804,7 +6795,7 @@ msgstr "Beperken welke afbeeldingen kunnen worden geüpload"
 msgid "No matches found"
 msgstr "Geen overeenkomsten gevonden"
 
-#: includes/fields/class-acf-field-relationship.php:650
+#: includes/fields/class-acf-field-relationship.php:655
 #: includes/locations/class-acf-location-post-type.php:31
 #: includes/post-types/class-acf-post-type.php:101
 msgid "Post Type"
@@ -6812,18 +6803,18 @@ msgstr "Berichttype"
 
 #: includes/fields/class-acf-field-post_object.php:24
 #: includes/fields/class-acf-field-post_object.php:423
-#: includes/fields/class-acf-field-relationship.php:664
+#: includes/fields/class-acf-field-relationship.php:669
 msgid "Post Object"
 msgstr "Bericht object"
 
 #: includes/fields/class-acf-field-post_object.php:424
-#: includes/fields/class-acf-field-relationship.php:665
+#: includes/fields/class-acf-field-relationship.php:670
 msgid "Post ID"
 msgstr "Bericht ID"
 
 #: includes/fields/class-acf-field-email.php:132
 #: includes/fields/class-acf-field-number.php:172
-#: includes/fields/class-acf-field-password.php:83
+#: includes/fields/class-acf-field-password.php:85
 #: includes/fields/class-acf-field-text.php:144
 #: includes/fields/class-acf-field-textarea.php:154
 #: includes/fields/class-acf-field-url.php:113
@@ -6832,7 +6823,7 @@ msgstr "Plaatshouder tekst"
 
 #: includes/fields/class-acf-field-email.php:142
 #: includes/fields/class-acf-field-number.php:192
-#: includes/fields/class-acf-field-password.php:93
+#: includes/fields/class-acf-field-password.php:95
 #: includes/fields/class-acf-field-range.php:226
 #: includes/fields/class-acf-field-text.php:154
 msgid "Prepend"
@@ -6842,7 +6833,7 @@ msgstr "Voorvoegen"
 msgid "Range"
 msgstr "Bereik"
 
-#: includes/fields/class-acf-field-link.php:133
+#: includes/fields/class-acf-field-link.php:137
 msgid "Opens in a new window/tab"
 msgstr "Opent in een nieuw venster/tab"
 
@@ -6967,15 +6958,15 @@ msgstr "Pagina attributen"
 msgid "Options Page"
 msgstr "Opties pagina"
 
-#: acf.php:515
+#: acf.php:527
 msgid "New Field Group"
 msgstr "Nieuwe veldgroep"
 
-#: acf.php:518
+#: acf.php:530
 msgid "No Field Groups found"
 msgstr "Geen veldgroepen gevonden"
 
-#: acf.php:549 includes/admin/views/acf-field-group/fields.php:124
+#: acf.php:561 includes/admin/views/acf-field-group/fields.php:124
 msgid "New Field"
 msgstr "Nieuw veld"
 
@@ -6988,7 +6979,7 @@ msgstr "Lay-out"
 
 #: includes/assets.php:357 includes/fields/class-acf-field-true_false.php:88
 #: includes/fields/class-acf-field-true_false.php:184
-#: src/Site_Health/Site_Health.php:395 src/Site_Health/Site_Health.php:459
+#: src/Site_Health/Site_Health.php:397 src/Site_Health/Site_Health.php:461
 msgid "No"
 msgstr "Nee"
 
@@ -7031,11 +7022,11 @@ msgstr "Minimum"
 msgid "Maximum"
 msgstr "Maximum"
 
-#: includes/fields/class-acf-field-relationship.php:687
+#: includes/fields/class-acf-field-relationship.php:692
 msgid "Minimum Posts"
 msgstr "Minimum aantal berichten"
 
-#: includes/fields/class-acf-field-relationship.php:697
+#: includes/fields/class-acf-field-relationship.php:702
 msgid "Maximum Posts"
 msgstr "Maximum aantal berichten"
 
@@ -7061,11 +7052,11 @@ msgstr "Maximale waarde"
 msgid "Link"
 msgstr "Link"
 
-#: includes/fields/class-acf-field-link.php:161
+#: includes/fields/class-acf-field-link.php:165
 msgid "Link Array"
 msgstr "Link array"
 
-#: includes/fields/class-acf-field-link.php:162
+#: includes/fields/class-acf-field-link.php:166
 msgid "Link URL"
 msgstr "Link URL"
 
@@ -7103,25 +7094,25 @@ msgstr "Laden mislukt"
 msgid "Multi-Expand"
 msgstr "Multi uitvouwen"
 
-#: includes/fields/class-acf-field-taxonomy.php:602
+#: includes/fields/class-acf-field-taxonomy.php:837
 msgctxt "No Terms"
 msgid "No %s"
 msgstr "Geen %s"
 
-#: includes/fields/class-acf-field-taxonomy.php:711
+#: includes/fields/class-acf-field-taxonomy.php:946
 msgid "Multiple Values"
 msgstr "Meerdere waarden"
 
-#: includes/fields/class-acf-field-taxonomy.php:713
+#: includes/fields/class-acf-field-taxonomy.php:948
 msgid "Multi Select"
 msgstr "Multi selecteren"
 
-#: includes/fields/class-acf-field-taxonomy.php:680
+#: includes/fields/class-acf-field-taxonomy.php:915
 msgid "Load value from posts terms"
 msgstr "Laadwaarde van berichttermen"
 
 #: includes/admin/views/acf-field-group/fields.php:63
-#: includes/fields/class-acf-field-taxonomy.php:872
+#: includes/fields/class-acf-field-taxonomy.php:1107
 msgid "Name"
 msgstr "Naam"
 
@@ -7133,19 +7124,19 @@ msgstr "Medium"
 msgid "Large"
 msgstr "Groot"
 
-#: includes/api/api-helpers.php:1787 includes/api/api-term.php:149
+#: includes/api/api-helpers.php:1788 includes/api/api-term.php:149
 msgid "(no title)"
 msgstr "(geen titel)"
 
-#: includes/api/api-helpers.php:4271
+#: includes/api/api-helpers.php:4319
 msgid "Image width must be at least %dpx."
 msgstr "De breedte van de afbeelding moet ten minste %dpx zijn."
 
-#: includes/api/api-helpers.php:4275
+#: includes/api/api-helpers.php:4323
 msgid "Image width must not exceed %dpx."
 msgstr "De breedte van de afbeelding mag niet groter zijn dan %dpx."
 
-#: includes/api/api-helpers.php:4291
+#: includes/api/api-helpers.php:4339
 msgid "Image height must not exceed %dpx."
 msgstr "De hoogte van de afbeelding mag niet hoger zijn dan %dpx."
 
@@ -7260,7 +7251,7 @@ msgstr "Bepaalt hoe nieuwe regels worden weergegeven"
 
 #: includes/fields/class-acf-field-email.php:133
 #: includes/fields/class-acf-field-number.php:173
-#: includes/fields/class-acf-field-password.php:84
+#: includes/fields/class-acf-field-password.php:86
 #: includes/fields/class-acf-field-text.php:145
 #: includes/fields/class-acf-field-textarea.php:155
 #: includes/fields/class-acf-field-url.php:114
@@ -7269,7 +7260,7 @@ msgstr "Verschijnt in de invoer"
 
 #: includes/fields/class-acf-field-email.php:152
 #: includes/fields/class-acf-field-number.php:202
-#: includes/fields/class-acf-field-password.php:103
+#: includes/fields/class-acf-field-password.php:105
 #: includes/fields/class-acf-field-range.php:236
 #: includes/fields/class-acf-field-text.php:164
 msgid "Append"
@@ -7300,7 +7291,7 @@ msgstr "AM"
 msgid "Color Picker"
 msgstr "Kleurkiezer"
 
-#: includes/fields/class-acf-field-taxonomy.php:669
+#: includes/fields/class-acf-field-taxonomy.php:904
 msgid "Connect selected terms to the post"
 msgstr "Geselecteerde termen aan het bericht koppelen"
 
@@ -7317,7 +7308,7 @@ msgstr "Weet je het zeker?"
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: includes/fields.php:336 includes/forms/form-front.php:70
+#: includes/fields.php:336 includes/forms/form-front.php:74
 msgid "Content"
 msgstr "Inhoud"
 
@@ -7374,18 +7365,18 @@ msgstr "Categorieën"
 msgid "Conditional Logic"
 msgstr "Voorwaardelijke logica"
 
-#: acf.php:512 acf.php:546
+#: acf.php:524 acf.php:558
 #: includes/admin/views/acf-post-type/advanced-settings.php:244
 #: includes/post-types/class-acf-post-type.php:102
 #: includes/post-types/class-acf-taxonomy.php:101
 msgid "Add New"
 msgstr "Nieuwe toevoegen"
 
-#: acf.php:513
+#: acf.php:525
 msgid "Add New Field Group"
 msgstr "Nieuwe veldgroep toevoegen"
 
-#: acf.php:547
+#: acf.php:559
 msgid "Add New Field"
 msgstr "Nieuw veld toevoegen"
 
@@ -7399,13 +7390,13 @@ msgstr "Afbeelding toevoegen"
 
 #: includes/fields/class-acf-field-page_link.php:499
 #: includes/fields/class-acf-field-post_object.php:411
-#: includes/fields/class-acf-field-relationship.php:637
+#: includes/fields/class-acf-field-relationship.php:642
 msgid "All taxonomies"
 msgstr "Alle taxonomieën"
 
 #: includes/fields/class-acf-field-email.php:143
 #: includes/fields/class-acf-field-number.php:193
-#: includes/fields/class-acf-field-password.php:94
+#: includes/fields/class-acf-field-password.php:96
 #: includes/fields/class-acf-field-range.php:227
 #: includes/fields/class-acf-field-text.php:155
 msgid "Appears before the input"
@@ -7413,7 +7404,7 @@ msgstr "Verschijnt vóór de invoer"
 
 #: includes/fields/class-acf-field-email.php:153
 #: includes/fields/class-acf-field-number.php:203
-#: includes/fields/class-acf-field-password.php:104
+#: includes/fields/class-acf-field-password.php:106
 #: includes/fields/class-acf-field-range.php:237
 #: includes/fields/class-acf-field-text.php:165
 msgid "Appears after the input"
@@ -7435,23 +7426,23 @@ msgstr "Bestand toevoegen"
 msgid "Accordion"
 msgstr "Accordeon"
 
-#: includes/fields/class-acf-field-taxonomy.php:705
+#: includes/fields/class-acf-field-taxonomy.php:940
 msgid "Appearance"
 msgstr "Weergave"
 
-#: includes/fields/class-acf-field-taxonomy.php:658
+#: includes/fields/class-acf-field-taxonomy.php:893
 msgid "Allow new terms to be created whilst editing"
 msgstr "Toestaan dat nieuwe termen worden gemaakt tijdens het bewerken"
 
-#: includes/fields/class-acf-field-taxonomy.php:821
+#: includes/fields/class-acf-field-taxonomy.php:1056
 msgid "%s already exists"
 msgstr "%s bestaat al"
 
-#: includes/fields/class-acf-field-taxonomy.php:857
+#: includes/fields/class-acf-field-taxonomy.php:1092
 msgid "%s added"
 msgstr "%s toegevoegd"
 
-#: includes/fields/class-acf-field-taxonomy.php:902
+#: includes/fields/class-acf-field-taxonomy.php:1137
 #: includes/locations/class-acf-location-user-form.php:81
 msgid "Add"
 msgstr "Toevoegen"
@@ -7492,7 +7483,7 @@ msgstr "en"
 
 #: includes/fields/class-acf-field-page_link.php:289
 #: includes/fields/class-acf-field-post_object.php:273
-#: includes/fields/class-acf-field-taxonomy.php:890
+#: includes/fields/class-acf-field-taxonomy.php:1125
 msgid "Parent"
 msgstr "Hoofd"
 
@@ -7520,7 +7511,7 @@ msgid "Value must not exceed %d characters"
 msgstr "De waarde mag niet langer zijn dan %d karakters"
 
 #: includes/fields/class-acf-field-icon_picker.php:275
-#: includes/fields/class-acf-field-wysiwyg.php:333
+#: includes/fields/class-acf-field-wysiwyg.php:329
 msgid "Tabs"
 msgstr "Tabs"
 
@@ -7540,16 +7531,16 @@ msgstr "Tekst getoond indien actief"
 msgid "Text shown when inactive"
 msgstr "Tekst getoond indien inactief"
 
-#: includes/fields/class-acf-field-wysiwyg.php:270
+#: includes/fields/class-acf-field-wysiwyg.php:266
 msgid "Visual"
 msgstr "Visueel"
 
-#: includes/fields/class-acf-field-wysiwyg.php:271
+#: includes/fields/class-acf-field-wysiwyg.php:267
 msgctxt "Name for the Text editor tab (formerly HTML)"
 msgid "Text"
 msgstr "Tekst"
 
-#: includes/fields/class-acf-field-wysiwyg.php:277
+#: includes/fields/class-acf-field-wysiwyg.php:273
 msgid "Click to initialize TinyMCE"
 msgstr "Klik om TinyMCE te initialiseren"
 
@@ -7577,23 +7568,23 @@ msgstr "Gebruiker array"
 msgid "User Object"
 msgstr "Gebruikersobject"
 
-#: includes/fields/class-acf-field-wysiwyg.php:338
+#: includes/fields/class-acf-field-wysiwyg.php:334
 msgid "Visual & Text"
 msgstr "Visueel & tekst"
 
-#: includes/fields/class-acf-field-wysiwyg.php:339
+#: includes/fields/class-acf-field-wysiwyg.php:335
 msgid "Visual Only"
 msgstr "Alleen visueel"
 
-#: includes/fields/class-acf-field-wysiwyg.php:376
+#: includes/fields/class-acf-field-wysiwyg.php:372
 msgid "TinyMCE will not be initialized until field is clicked"
 msgstr "TinyMCE wordt niet geïnitialiseerd totdat er op het veld wordt geklikt"
 
-#: includes/forms/form-front.php:78
+#: includes/forms/form-front.php:82
 msgid "Validate Email"
 msgstr "E-mail valideren"
 
-#: includes/forms/form-front.php:235
+#: includes/forms/form-front.php:245
 msgid "Spam Detected"
 msgstr "Spam gevonden"
 
@@ -7738,7 +7729,7 @@ msgstr "Reactie"
 msgid "Logged in"
 msgstr "Ingelogd"
 
-#: includes/validation.php:335
+#: includes/validation.php:443
 msgid "%s value is required"
 msgstr "%s waarde is verplicht"
 
@@ -7767,7 +7758,7 @@ msgctxt "verb"
 msgid "Edit"
 msgstr "Bewerken"
 
-#: includes/fields/class-acf-field-relationship.php:803
+#: includes/fields/class-acf-field-relationship.php:808
 msgid "%1$s requires at least %2$s selection"
 msgid_plural "%1$s requires at least %2$s selections"
 msgstr[0] "%1$s vereist minimaal %2$s selectie"
@@ -7795,7 +7786,7 @@ msgstr ""
 msgid "Full Size"
 msgstr "Volledige grootte"
 
-#: includes/api/api-helpers.php:4335
+#: includes/api/api-helpers.php:4383
 msgid "File type must be %s."
 msgstr "Het bestandstype moet %s zijn."
 
@@ -7803,8 +7794,8 @@ msgstr "Het bestandstype moet %s zijn."
 msgid "Validation successful"
 msgstr "Validatie geslaagd"
 
-#: includes/assets.php:376 includes/validation.php:269
-#: includes/validation.php:277
+#: includes/assets.php:376 includes/validation.php:377
+#: includes/validation.php:385
 msgid "Validation failed"
 msgstr "Validatie mislukt"
 
@@ -7874,7 +7865,7 @@ msgstr "Geef deze accordeon weer als geopend bij het laden van de pagina."
 msgid "Value must be a number"
 msgstr "Waarde moet een getal zijn"
 
-#: includes/fields/class-acf-field-taxonomy.php:695
+#: includes/fields/class-acf-field-taxonomy.php:930
 msgid "Term Object"
 msgstr "Term object"
 
@@ -7918,7 +7909,7 @@ msgstr "Gedaan"
 
 #: includes/admin/views/acf-field-group/options.php:196
 #: includes/admin/views/acf-post-type/advanced-settings.php:36
-#: includes/fields/class-acf-field-relationship.php:722
+#: includes/fields/class-acf-field-relationship.php:727
 msgid "Featured Image"
 msgstr "Uitgelichte afbeelding"
 
@@ -8008,7 +7999,7 @@ msgstr "breedte"
 #: includes/admin/views/acf-field-group/field.php:99
 #: includes/fields/class-acf-field-file.php:159
 #: includes/fields/class-acf-field-image.php:152
-#: includes/fields/class-acf-field-link.php:133
+#: includes/fields/class-acf-field-link.php:137
 msgid "Edit"
 msgstr "Bewerken"
 
@@ -8025,7 +8016,7 @@ msgstr "Beschrijving"
 
 #: includes/fields/class-acf-field-page_link.php:461
 #: includes/fields/class-acf-field-post_object.php:373
-#: includes/fields/class-acf-field-relationship.php:599
+#: includes/fields/class-acf-field-relationship.php:604
 msgid "Filter by Post Type"
 msgstr "Filter op berichttype"
 
@@ -8049,24 +8040,24 @@ msgstr "Type"
 msgid "Discussion"
 msgstr "Discussie"
 
-#: acf.php:544 includes/admin/post-types/admin-field-group.php:179
+#: acf.php:556 includes/admin/post-types/admin-field-group.php:179
 #: includes/admin/post-types/admin-field-groups.php:98
 #: includes/admin/views/acf-field-group/fields.php:42
 msgid "Fields"
 msgstr "Velden"
 
-#: acf.php:545
+#: acf.php:557
 msgid "Field"
 msgstr "Veld"
 
-#: acf.php:510 includes/admin/post-types/admin-field-groups.php:61
+#: acf.php:522 includes/admin/post-types/admin-field-groups.php:61
 #: includes/admin/post-types/admin-post-types.php:118
 #: includes/admin/post-types/admin-taxonomies.php:117
 #: src/Settings_Page/Settings_Page.php:512
 msgid "Field Groups"
 msgstr "Veldgroepen"
 
-#: acf.php:511
+#: acf.php:523
 msgid "Field Group"
 msgstr "Veldgroep"
 
@@ -8096,7 +8087,7 @@ msgstr "Groep"
 msgid "Sub Fields"
 msgstr "Subvelden"
 
-#: acf.php:516
+#: acf.php:528
 msgid "View Field Group"
 msgstr "Veldgroep bekijken"
 
@@ -8109,7 +8100,7 @@ msgstr "Insluit grootte"
 msgid "Image Array"
 msgstr "Afbeelding array"
 
-#: includes/api/api-helpers.php:4287
+#: includes/api/api-helpers.php:4335
 msgid "Image height must be at least %dpx."
 msgstr "De hoogte van de afbeelding moet minstens %dpx zijn."
 
@@ -8117,7 +8108,7 @@ msgstr "De hoogte van de afbeelding moet minstens %dpx zijn."
 msgid "Drag to reorder"
 msgstr "Sleep om te herschikken"
 
-#: includes/forms/form-front.php:118
+#: includes/forms/form-front.php:122
 msgid "Post updated"
 msgstr "Bericht bijgewerkt"
 
@@ -8125,11 +8116,11 @@ msgstr "Bericht bijgewerkt"
 msgid "User ID"
 msgstr "Gebruiker ID"
 
-#: includes/fields/class-acf-field-wysiwyg.php:348
+#: includes/fields/class-acf-field-wysiwyg.php:344
 msgid "Toolbar"
 msgstr "Werkbalk"
 
-#: includes/forms/form-front.php:117
+#: includes/forms/form-front.php:121
 msgid "Update"
 msgstr "Bijwerken"
 
@@ -8173,7 +8164,7 @@ msgid "Back to all tools"
 msgstr "Terug naar alle tools"
 
 #: includes/fields/class-acf-field-checkbox.php:44
-#: includes/fields/class-acf-field-taxonomy.php:712
+#: includes/fields/class-acf-field-taxonomy.php:947
 msgid "Checkbox"
 msgstr "Selectievak"
 
@@ -8263,14 +8254,14 @@ msgstr "Bedankt voor het bijwerken naar %1$s v%2$s!"
 #: includes/fields/class-acf-field-icon_picker.php:298
 #: includes/fields/class-acf-field-image.php:210
 #: includes/fields/class-acf-field-post_object.php:418
-#: includes/fields/class-acf-field-relationship.php:659
+#: includes/fields/class-acf-field-relationship.php:664
 #: includes/fields/class-acf-field-select.php:371
 #: includes/fields/class-acf-field-time_picker.php:130
 #: includes/fields/class-acf-field-user.php:104
 msgid "Return Format"
 msgstr "Retour formaat"
 
-#: includes/fields/class-acf-field-taxonomy.php:716
+#: includes/fields/class-acf-field-taxonomy.php:951
 msgid "Radio Buttons"
 msgstr "Radioknoppen"
 
@@ -8291,7 +8282,7 @@ msgstr "Lijst met door komma's gescheiden. Leeg laten voor alle typen"
 #: includes/fields/class-acf-field-text.php:105
 #: includes/fields/class-acf-field-textarea.php:103
 #: includes/fields/class-acf-field-url.php:94
-#: includes/fields/class-acf-field-wysiwyg.php:301
+#: includes/fields/class-acf-field-wysiwyg.php:297
 msgid "Appears when creating a new post"
 msgstr "Wordt getoond bij het maken van een nieuw bericht"
 
@@ -8303,15 +8294,15 @@ msgstr ""
 "Controleer ook of alle premium add-ons (%s) zijn bijgewerkt naar de nieuwste "
 "versie."
 
-#: acf.php:519
+#: acf.php:531
 msgid "No Field Groups found in Trash"
 msgstr "Geen veldgroepen gevonden in prullenmand"
 
-#: acf.php:548
+#: acf.php:560
 msgid "Edit Field"
 msgstr "Veld bewerken"
 
-#: acf.php:514
+#: acf.php:526
 msgid "Edit Field Group"
 msgstr "Veldgroep bewerken"
 
@@ -8348,7 +8339,7 @@ msgstr "Veld bewerken"
 msgid "Database Upgrade Required"
 msgstr "Database upgrade vereist"
 
-#: includes/fields/class-acf-field-taxonomy.php:647
+#: includes/fields/class-acf-field-taxonomy.php:882
 msgid "Select the taxonomy to be displayed"
 msgstr "Selecteer de taxonomie die moet worden getoond"
 
@@ -8365,7 +8356,7 @@ msgstr "Deze veldgroep tonen als"
 msgid "Shown in field group list"
 msgstr "Getoond in de veldgroep lijst"
 
-#: acf.php:553
+#: acf.php:565
 msgid "No Fields found in Trash"
 msgstr "Geen velden gevonden in de prullenmand"
 
@@ -8374,7 +8365,7 @@ msgstr "Geen velden gevonden in de prullenmand"
 msgid "Site requires database upgrade from %1$s to %2$s"
 msgstr "Website vereist database upgrade van %1$s naar %2$s"
 
-#: includes/api/api-helpers.php:4308
+#: includes/api/api-helpers.php:4356
 msgid "File size must not exceed %s."
 msgstr "Bestandsgrootte mag %s niet overschrijden."
 
@@ -8399,12 +8390,6 @@ msgid "Prepend an extra checkbox to toggle all choices"
 msgstr ""
 "Voeg ervoor een extra selectievakje toe om alle keuzes aan/uit te zetten"
 
-#: includes/fields/class-acf-field-message.php:122
-msgid "Allow HTML markup to display as visible text instead of rendering"
-msgstr ""
-"Toestaan dat HTML markeringen worden weergegeven als zichtbare tekst in "
-"plaats van als weergave"
-
 #: includes/fields/class-acf-field-radio.php:258
 msgid "Add 'other' choice to allow for custom values"
 msgstr "De keuze 'overig' toevoegen om aangepaste waarden toe te staan"
@@ -8423,7 +8408,7 @@ msgid "Required"
 msgstr "Vereist"
 
 #. translators: counts for inactive field groups
-#: acf.php:592
+#: acf.php:604
 msgid "Inactive <span class=\"count\">(%s)</span>"
 msgid_plural "Inactive <span class=\"count\">(%s)</span>"
 msgstr[0] "Inactief <span class=\"count\">(%s)</span>"
@@ -8451,16 +8436,16 @@ msgstr "Ondersteunt"
 #: includes/fields/class-acf-field-post_object.php:454
 #: includes/fields/class-acf-field-radio.php:243
 #: includes/fields/class-acf-field-select.php:408
-#: includes/fields/class-acf-field-taxonomy.php:726
+#: includes/fields/class-acf-field-taxonomy.php:961
 #: includes/fields/class-acf-field-user.php:141
 msgid "Allow Null"
 msgstr "Null toestaan"
 
-#: includes/fields/class-acf-field-wysiwyg.php:375
+#: includes/fields/class-acf-field-wysiwyg.php:371
 msgid "Delay Initialization"
 msgstr "Initialisatie uitstellen"
 
-#: includes/fields/class-acf-field-wysiwyg.php:364
+#: includes/fields/class-acf-field-wysiwyg.php:360
 msgid "Show Media Upload Buttons"
 msgstr "Media uploadknoppen tonen"
 
@@ -8489,15 +8474,15 @@ msgstr "Uit tekst"
 msgid "Documentation"
 msgstr "Documentatie"
 
-#: includes/fields/class-acf-field-taxonomy.php:657
+#: includes/fields/class-acf-field-taxonomy.php:892
 msgid "Create Terms"
 msgstr "Termen maken"
 
-#: includes/fields/class-acf-field-taxonomy.php:668
+#: includes/fields/class-acf-field-taxonomy.php:903
 msgid "Save Terms"
 msgstr "Termen opslaan"
 
-#: includes/fields/class-acf-field-taxonomy.php:679
+#: includes/fields/class-acf-field-taxonomy.php:914
 msgid "Load Terms"
 msgstr "Termen laden"
 
@@ -8512,7 +8497,7 @@ msgstr "Herhaler"
 
 #: includes/admin/post-types/admin-field-group.php:97
 #: includes/class-acf-internal-post-type.php:745
-#: includes/post-types/class-acf-field-group.php:361
+#: includes/post-types/class-acf-field-group.php:366
 msgid "copy"
 msgstr "kopie"
 
@@ -8521,7 +8506,7 @@ msgctxt "verb"
 msgid "Select"
 msgstr "Selecteren"
 
-#: includes/fields/class-acf-field-wysiwyg.php:340
+#: includes/fields/class-acf-field-wysiwyg.php:336
 msgid "Text Only"
 msgstr "Alleen tekst"
 
@@ -8612,7 +8597,7 @@ msgstr "Beide (array)"
 msgid "Duplicate this item"
 msgstr "Dit item dupliceren"
 
-#: includes/api/api-helpers.php:4304
+#: includes/api/api-helpers.php:4352
 msgid "File size must be at least %s."
 msgstr "De bestandsgrootte moet minimaal %s zijn."
 
@@ -8649,7 +8634,7 @@ msgstr "Veldgroepen selecteren"
 msgid "Import file empty"
 msgstr "Importbestand is leeg"
 
-#: includes/fields/class-acf-field-link.php:128
+#: includes/fields/class-acf-field-link.php:132
 msgid "Select Link"
 msgstr "Link selecteren"
 
@@ -8657,15 +8642,15 @@ msgstr "Link selecteren"
 msgid "Escape HTML"
 msgstr "HTML escapen"
 
-#: includes/fields/class-acf-field-relationship.php:429
+#: includes/fields/class-acf-field-relationship.php:434
 msgid "Select taxonomy"
 msgstr "Taxonomie selecteren"
 
-#: acf.php:517
+#: acf.php:529
 msgid "Search Field Groups"
 msgstr "Veldgroepen zoeken"
 
-#: acf.php:551
+#: acf.php:563
 msgid "Search Fields"
 msgstr "Velden zoeken"
 
@@ -8713,7 +8698,7 @@ msgstr "Toegestane bestandstypes"
 
 #: includes/fields/class-acf-field-page_link.php:469
 #: includes/fields/class-acf-field-post_object.php:381
-#: includes/fields/class-acf-field-relationship.php:607
+#: includes/fields/class-acf-field-relationship.php:612
 msgid "All post types"
 msgstr "Alle berichttypes"
 
@@ -8723,7 +8708,7 @@ msgid "Select"
 msgstr "Selecteren"
 
 #: includes/fields/class-acf-field-select.php:25
-#: includes/fields/class-acf-field-taxonomy.php:717
+#: includes/fields/class-acf-field-taxonomy.php:952
 msgctxt "noun"
 msgid "Select"
 msgstr "Selecteren"
@@ -8738,8 +8723,23 @@ msgstr "Waarde moet minstens %s zijn"
 msgid "Value must be equal to or lower than %s"
 msgstr "Waarde mag hoogstens %s zijn"
 
+#: includes/fields/class-acf-field-group.php:416
+msgid "Specify the style used to render the selected fields"
+msgstr ""
+"Geef de stijl op die wordt gebruikt om de geselecteerde velden te tonen"
+
+#: includes/fields/class-acf-field-relationship.php:723
+msgid "Selected elements will be displayed in each result"
+msgstr "Geselecteerde elementen worden getoond in elk resultaat"
+
+#: includes/fields/class-acf-field-message.php:122
+msgid "Allow HTML markup to display as visible text instead of rendering"
+msgstr ""
+"Toestaan dat HTML markeringen worden getoond als zichtbare tekst in plaats "
+"van als weergave"
+
 #. Plugin Name of the plugin
-#: acf.php acf.php:353
+#: acf.php acf.php:365
 msgid "Advanced Custom Fields"
 msgstr "Advanced Custom Fields"
 

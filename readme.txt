@@ -4,7 +4,7 @@ Tags: acf, fields, custom fields, meta, repeater
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 6.8.13
+Stable tag: 6.8.13.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,8 +101,13 @@ ACF includes an optional email signup to receive plugin updates and news. No dat
 
 == Changelog ==
 
+= 6.8.13.1 =
+*Release Date 14th December 2026*
+
+* Fix - HTML in WYSIWYG and other field values is no longer corrupted by `wp_kses()` on WordPress 7.2 and later
+
 = 6.8.13 =
-* Release Date 9th December 2026*
+*Release Date 9th December 2026*
 
 * Security - Improved HTML escaping and DOM handling in ACF's field JavaScript to prevent potential stored XSS vulnerabilities
 * Security - Hardened JavaScript form serialization, Link fields, Flexible Content fields, and ACF Blocks V3 to prevent client-side prototype pollution

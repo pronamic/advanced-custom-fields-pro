@@ -144,7 +144,7 @@ function acf_save_post( $post_id = 0, $values = null ) {
 
 	// Filter $_POST data for users without the 'unfiltered_html' capability.
 	if ( ! acf_allow_unfiltered_html() ) {
-		$_POST['acf'] = acf_kses_post_deep( $_POST['acf'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Unslashed downstream by update handlers.
+		$_POST['acf'] = _acf_kses_post_deep_slashed( $_POST['acf'] );
 	}
 	// phpcs:enable WordPress.Security.NonceVerification.Missing
 

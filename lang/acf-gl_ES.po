@@ -12,7 +12,7 @@
 # This file is distributed under the same license as Advanced Custom Fields.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-09T18:41:37+00:00\n"
+"PO-Revision-Date: 2026-12-14T18:45:29+00:00\n"
 "Report-Msgid-Bugs-To: http://support.advancedcustomfields.com\n"
 "Language: gl_ES\n"
 "MIME-Version: 1.0\n"
@@ -22,7 +22,56 @@ msgstr ""
 "Project-Id-Version: Advanced Custom Fields\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: src/Site_Health/Site_Health.php:950
+#: src/Site_Health/Site_Health.php:1055
+msgid "Settings Managed via Code"
+msgstr "Axustes xestionados mediante código"
+
+#: src/Site_Health/Site_Health.php:1050 src/Site_Health/Site_Health.php:1056
+msgid "None"
+msgstr "Ningún"
+
+#: src/Site_Health/Site_Health.php:1049
+msgid "Settings Changed in the Settings Page"
+msgstr "Axustes cambiados na páxina de axustes"
+
+#: src/Site_Health/Site_Health.php:1041
+msgid "Settings Page Enabled"
+msgstr "Páxina de axustes activada"
+
+#. translators: %d: the maximum number of fields that can be validated in one
+#. request
+#: includes/validation.php:174
+msgid ""
+"ACF was unable to perform validation because too many fields were submitted. "
+"The limit is %d."
+msgstr ""
+"ACF non puido realizar a validación porque se enviaron demasiados campos. O "
+"límite é %d."
+
+#: includes/forms/form-front.php:879
+msgid "Invalid form submission. Please refresh the page and try again."
+msgstr "O envío do formulario non é válido. Recarga a páxina e téntao de novo."
+
+#: includes/api/api-template.php:1211
+msgid "The ACF shortcode cannot display a field inside its own value."
+msgstr ""
+"O shortcode de ACF non pode mostrar un campo dentro do seu propio valor."
+
+#: includes/api/api-template.php:1195
+msgid ""
+"The ACF shortcode cannot display this field inside another field's value."
+msgstr ""
+"O shortcode de ACF non pode mostrar este campo dentro do valor doutro campo."
+
+#: includes/api/api-template.php:1171
+msgid ""
+"The author of this content is not allowed to display this field with the ACF "
+"shortcode."
+msgstr ""
+"O autor deste contido non ten permiso para mostrar este campo co shortcode "
+"de ACF."
+
+#: src/Site_Health/Site_Health.php:952
 msgid "Abilities API Support"
 msgstr "Compatibilidade coa Abilities API"
 
@@ -331,7 +380,7 @@ msgstr ""
 "campos tamén ten activado «Amosar na API REST»."
 
 #. translators: %s: the setting name
-#: includes/api/api-helpers.php:5580
+#: includes/api/api-helpers.php:5628
 msgid ""
 "The \"%s\" setting registered with the \"acf/settings/allowed_db_settings\" "
 "filter needs a callable \"sanitize_callback\". It can't be saved to the "
@@ -341,7 +390,7 @@ msgstr ""
 "precisa un «sanitize_callback» chamable. Non se pode gardar na base de datos."
 
 #. translators: %s: the array key used for the setting
-#: includes/api/api-helpers.php:5574
+#: includes/api/api-helpers.php:5622
 msgid ""
 "Settings registered with the \"acf/settings/allowed_db_settings\" filter "
 "must be keyed by their name. The setting keyed \"%s\" can't be saved to the "
@@ -351,7 +400,7 @@ msgstr ""
 "ter como índice o seu nome. O axuste co índice «%s» non se pode gardar na "
 "base de datos."
 
-#: includes/api/api-helpers.php:5570
+#: includes/api/api-helpers.php:5618
 msgid ""
 "The \"acf/settings/allowed_db_settings\" filter must return an array of "
 "settings."
@@ -363,19 +412,19 @@ msgstr ""
 msgid "Failed to save setting to database."
 msgstr "Produciuse un erro ao gardar o axuste na base de datos."
 
-#: includes/api/api-helpers.php:1949
+#: includes/api/api-helpers.php:1950
 msgid "(Restricted item)"
 msgstr "(Elemento restrinxido)"
 
-#: includes/api/api-helpers.php:3346
+#: includes/api/api-helpers.php:3381
 msgid "Sorry, this file could not be uploaded."
 msgstr "Síntoo, non se puido subir este arquivo."
 
-#: src/Site_Health/Site_Health.php:623
+#: src/Site_Health/Site_Health.php:625
 msgid "Field Groups by Post Type"
 msgstr "Grupos de campos por tipo de contido"
 
-#: includes/api/api-helpers.php:4168
+#: includes/api/api-helpers.php:4216
 #: includes/fields/class-acf-field-image.php:468
 msgid "File must be a valid image."
 msgstr "O arquivo ten que ser unha imaxe válida."
@@ -436,7 +485,7 @@ msgstr "Introduce un enderezo de correo electrónico válido."
 msgid "Email address is required."
 msgstr "O enderezo de correo electrónico é obrigatorio."
 
-#: src/Site_Health/Site_Health.php:1030
+#: src/Site_Health/Site_Health.php:1032
 msgid "Datastore Enabled"
 msgstr "Almacén de datos activado"
 
@@ -454,56 +503,56 @@ msgid "Invalid site ID."
 msgstr "ID do sitio non válido."
 
 #. translators: 1: number of post types, 2: number of blocks using ACF schema
-#: src/Site_Health/Site_Health.php:1020
+#: src/Site_Health/Site_Health.php:1022
 msgid "%1$d Post Types, %2$d Blocks"
 msgstr "%1$d tipos de contido, %2$d bloques"
 
-#: src/Site_Health/Site_Health.php:1017
+#: src/Site_Health/Site_Health.php:1019
 msgid "Objects with Schema Support"
 msgstr "Obxectos compatibles co esquema"
 
-#: src/Site_Health/Site_Health.php:1005
+#: src/Site_Health/Site_Health.php:1007
 msgid "Schema Support"
 msgstr "Compatibilidade co esquema"
 
-#: src/Site_Health/Site_Health.php:996
+#: src/Site_Health/Site_Health.php:998
 msgid "AI Execution Errors"
 msgstr "Erros de execución da IA"
 
-#: src/Site_Health/Site_Health.php:989
+#: src/Site_Health/Site_Health.php:991
 msgid "AI Actions Executed"
 msgstr "Accións da IA executadas"
 
 #. translators: %s - number of successful tasks performed
-#: src/Site_Health/Site_Health.php:984
+#: src/Site_Health/Site_Health.php:986
 msgid "%s (Successful task performed)"
 msgid_plural "%s (Successful tasks performed)"
 msgstr[0] "%s (tarefa realizada correctamente)"
 msgstr[1] "%s (tarefas realizadas correctamente)"
 
 #. translators: 1: field group count, 2: post type count, 3: taxonomy count
-#: src/Site_Health/Site_Health.php:974
+#: src/Site_Health/Site_Health.php:976
 msgid "%1$d Field Groups, %2$d Custom Post Types, %3$d Taxonomies"
 msgstr ""
 "%1$d grupos de campos, %2$d tipos de contido personalizados, %3$d taxonomías"
 
-#: src/Site_Health/Site_Health.php:971
+#: src/Site_Health/Site_Health.php:973
 msgid "AI-Ready Objects"
 msgstr "Obxectos preparados para a IA"
 
-#: src/Site_Health/Site_Health.php:961
+#: src/Site_Health/Site_Health.php:963
 msgid "Not available (requires WordPress 6.9+)"
 msgstr "Non dispoñible (require WordPress 6.9+)"
 
-#: src/Settings_Page/Settings_Page.php:677 src/Site_Health/Site_Health.php:960
+#: src/Settings_Page/Settings_Page.php:677 src/Site_Health/Site_Health.php:962
 msgid "Abilities API"
 msgstr "API de capacidades"
 
-#: src/Site_Health/Site_Health.php:397
+#: src/Site_Health/Site_Health.php:399
 msgid "Disabled"
 msgstr "Desactivado"
 
-#: src/Site_Health/Site_Health.php:396
+#: src/Site_Health/Site_Health.php:398
 msgid "Enabled"
 msgstr "Activado"
 
@@ -864,7 +913,7 @@ msgstr "Notas"
 msgid "Experimental"
 msgstr "Experimental"
 
-#: src/Site_Health/Site_Health.php:881
+#: src/Site_Health/Site_Health.php:883
 msgid "Blocks Using Auto Inline Editing"
 msgstr "Bloques que usan a edición integrada automática"
 
@@ -1015,19 +1064,19 @@ msgstr "Editar os grupos de campos de ACF"
 msgid "Get 4 months free on any WP Engine plan"
 msgstr "Consegue 4 meses gratis en calquera plan de WP Engine"
 
-#: src/Site_Health/Site_Health.php:664
+#: src/Site_Health/Site_Health.php:666
 msgid "Number of Field Groups with Blocks and Other Locations"
 msgstr "Número de grupos de campos con bloques e outras localizacións"
 
-#: src/Site_Health/Site_Health.php:659
+#: src/Site_Health/Site_Health.php:661
 msgid "Number of Field Groups with Multiple Block Locations"
 msgstr "Número de grupos de campos con varias localizacións de bloque"
 
-#: src/Site_Health/Site_Health.php:654
+#: src/Site_Health/Site_Health.php:656
 msgid "Number of Field Groups with a Single Block Location"
 msgstr "Número de grupos de campos cunha soa localización de bloque"
 
-#: src/Site_Health/Site_Health.php:610
+#: src/Site_Health/Site_Health.php:612
 msgid "All Location Rules"
 msgstr "Todas as regras de localización"
 
@@ -1057,7 +1106,7 @@ msgstr ""
 msgid "are developed and maintained by"
 msgstr "son desenvolvidos e mantidos por"
 
-#: src/Site_Health/Site_Health.php:411
+#: src/Site_Health/Site_Health.php:413
 msgid "Update Source"
 msgstr "Orixe da actualización"
 
@@ -1096,7 +1145,7 @@ msgstr ""
 "pantalla de edición. Por seguridade, este callback executarase nun contexto "
 "especial sen acceso a ningunha superglobal como $_POST ou $_GET."
 
-#: src/Site_Health/Site_Health.php:412
+#: src/Site_Health/Site_Health.php:414
 msgid "wordpress.org"
 msgstr "wordpress.org"
 
@@ -1118,7 +1167,7 @@ msgstr ""
 "Permite que os editores de contido accedan ao valor do campo e o amosen na "
 "interface do editor usando vinculacións de bloques ou o shortcode de ACF. %s"
 
-#: src/Blocks/Bindings.php:77
+#: src/Blocks/Bindings.php:78
 msgid ""
 "The requested ACF field type does not support output in Block Bindings or "
 "the ACF shortcode."
@@ -1126,7 +1175,7 @@ msgstr ""
 "O tipo de campo de ACF solicitado non admite a saída en vinculacións de "
 "bloques nin no shortcode de ACF."
 
-#: includes/api/api-template.php:1107 src/Blocks/Bindings.php:85
+#: includes/api/api-template.php:1153 src/Blocks/Bindings.php:94
 msgid ""
 "The requested ACF field is not allowed to be output in bindings or the ACF "
 "Shortcode."
@@ -1134,7 +1183,7 @@ msgstr ""
 "O campo de ACF solicitado non ten permitido amosarse en vinculacións nin no "
 "shortcode de ACF."
 
-#: includes/api/api-template.php:1099
+#: includes/api/api-template.php:1124
 msgid ""
 "The requested ACF field type does not support output in bindings or the ACF "
 "Shortcode."
@@ -1142,7 +1191,7 @@ msgstr ""
 "O tipo de campo de ACF solicitado non admite a saída en vinculacións nin no "
 "shortcode de ACF."
 
-#: includes/api/api-template.php:1076
+#: includes/api/api-template.php:1092
 msgid "[The ACF shortcode cannot display fields from non-public posts]"
 msgstr "[O shortcode de ACF non pode amosar campos de entradas non públicas]"
 
@@ -1835,7 +1884,7 @@ msgstr "Argumentos da solicitude non válidos."
 msgid "Sorry, you do not have permission to do that."
 msgstr "Síntoo, non tes permisos para facer isto."
 
-#: src/Site_Health/Site_Health.php:876
+#: src/Site_Health/Site_Health.php:878
 msgid "Blocks Using Post Meta"
 msgstr "Bloques usando Post Meta"
 
@@ -2569,7 +2618,7 @@ msgstr "Icona xenérica"
 msgid "Icon picker requires an icon type."
 msgstr "O selector de iconas require un tipo de icona."
 
-#: src/Site_Health/Site_Health.php:936
+#: src/Site_Health/Site_Health.php:938
 msgid "JSON Save Paths"
 msgstr "Rutas de gardado de JSON"
 
@@ -2581,7 +2630,7 @@ msgstr ""
 "As iconas dispoñibles que coinciden coa túa busca actualizáronse no selector "
 "de iconas de abaixo."
 
-#: src/Site_Health/Site_Health.php:921
+#: src/Site_Health/Site_Health.php:923
 msgid "Shortcode Enabled"
 msgstr "Shortcode activado"
 
@@ -2589,7 +2638,7 @@ msgstr "Shortcode activado"
 msgid "No results found for that search term"
 msgstr "Non se atoparon resultados para ese termo de busca"
 
-#: src/Site_Health/Site_Health.php:871
+#: src/Site_Health/Site_Health.php:873
 msgid "Blocks Per ACF Block Version"
 msgstr "Bloques por versión de ACF Blocks"
 
@@ -2598,7 +2647,7 @@ msgstr "Bloques por versión de ACF Blocks"
 msgid "Specify the return format for the icon. %s"
 msgstr "Especifica o formato de retorno da icona. %s"
 
-#: src/Site_Health/Site_Health.php:866
+#: src/Site_Health/Site_Health.php:868
 msgid "Blocks Per API Version"
 msgstr "Bloques por versión da API"
 
@@ -2606,131 +2655,131 @@ msgstr "Bloques por versión da API"
 msgid "Icon Picker"
 msgstr "Selector de iconas"
 
-#: src/Site_Health/Site_Health.php:942
+#: src/Site_Health/Site_Health.php:944
 msgid "JSON Load Paths"
 msgstr "Rutas de carga de JSON"
 
-#: src/Settings_Page/Settings_Page.php:655 src/Site_Health/Site_Health.php:819
+#: src/Settings_Page/Settings_Page.php:655 src/Site_Health/Site_Health.php:821
 msgid "Light"
 msgstr "Lixeiro"
 
-#: src/Site_Health/Site_Health.php:927
+#: src/Site_Health/Site_Health.php:929
 msgid "Registered ACF Forms"
 msgstr "Formularios de ACF rexistrados"
 
-#: src/Settings_Page/Settings_Page.php:660 src/Site_Health/Site_Health.php:819
+#: src/Settings_Page/Settings_Page.php:660 src/Site_Health/Site_Health.php:821
 msgid "Standard"
 msgstr "Estándar"
 
-#: src/Site_Health/Site_Health.php:704
+#: src/Site_Health/Site_Health.php:706
 msgid "Post Types and Taxonomies Enabled"
 msgstr "Tipos de contido e taxonomías activados"
 
-#: src/Site_Health/Site_Health.php:913
+#: src/Site_Health/Site_Health.php:915
 msgid "Field Settings Tabs Enabled"
 msgstr "Pestanas de axustes de campos activadas"
 
-#: src/Site_Health/Site_Health.php:905
+#: src/Site_Health/Site_Health.php:907
 msgid "Field Type Modal Enabled"
 msgstr "Ventá emerxente de tipo de campo activada"
 
-#: src/Site_Health/Site_Health.php:697
+#: src/Site_Health/Site_Health.php:699
 msgid "Number of Third Party Fields by Field Type"
 msgstr "Número de campos de terceiros por tipo de campo"
 
-#: src/Site_Health/Site_Health.php:897
+#: src/Site_Health/Site_Health.php:899
 msgid "Admin UI Enabled"
 msgstr "Interface de administración activada"
 
-#: src/Site_Health/Site_Health.php:552
+#: src/Site_Health/Site_Health.php:554
 msgid "Field Groups Enabled for REST API"
 msgstr "Grupos de campos activados para a API REST"
 
-#: src/Site_Health/Site_Health.php:528
+#: src/Site_Health/Site_Health.php:530
 msgid "Registered Field Groups (PHP)"
 msgstr "Grupos de campos rexistrados (PHP)"
 
-#: src/Site_Health/Site_Health.php:888
+#: src/Site_Health/Site_Health.php:890
 msgid "Block Preloading Enabled"
 msgstr "Precarga de bloques activada"
 
-#: src/Site_Health/Site_Health.php:830
+#: src/Site_Health/Site_Health.php:832
 msgid "Registered ACF Blocks"
 msgstr "ACF Blocks rexistrados"
 
-#: src/Site_Health/Site_Health.php:516
+#: src/Site_Health/Site_Health.php:518
 msgid "Registered Field Groups (UI)"
 msgstr "Grupos de campos rexistrados (interface)"
 
-#: src/Settings_Page/Settings_Page.php:651 src/Site_Health/Site_Health.php:818
+#: src/Settings_Page/Settings_Page.php:651 src/Site_Health/Site_Health.php:820
 msgid "REST API Format"
 msgstr "Formato da API REST"
 
-#: src/Site_Health/Site_Health.php:504
+#: src/Site_Health/Site_Health.php:506
 msgid "Active Plugins"
 msgstr "Plugins activos"
 
-#: src/Site_Health/Site_Health.php:810
+#: src/Site_Health/Site_Health.php:812
 msgid "Registered Options Pages (PHP)"
 msgstr "Páxinas de opcións rexistradas (PHP)"
 
-#: src/Site_Health/Site_Health.php:467
+#: src/Site_Health/Site_Health.php:469
 msgid "Active Theme"
 msgstr "Tema activo"
 
-#: src/Site_Health/Site_Health.php:433
+#: src/Site_Health/Site_Health.php:435
 msgid "License Status"
 msgstr "Estado da licenza"
 
-#: src/Site_Health/Site_Health.php:796
+#: src/Site_Health/Site_Health.php:798
 msgid "Registered Options Pages (JSON)"
 msgstr "Páxinas de opcións rexistradas (JSON)"
 
-#: src/Site_Health/Site_Health.php:791
+#: src/Site_Health/Site_Health.php:793
 msgid "Registered Options Pages (UI)"
 msgstr "Páxinas de opcións rexistradas (interface)"
 
-#: src/Site_Health/Site_Health.php:428
+#: src/Site_Health/Site_Health.php:430
 msgid "License Type"
 msgstr "Tipo de licenza"
 
-#: src/Site_Health/Site_Health.php:761
+#: src/Site_Health/Site_Health.php:763
 msgid "Options Pages UI Enabled"
 msgstr "Interface de páxinas de opcións activada"
 
-#: src/Site_Health/Site_Health.php:423
+#: src/Site_Health/Site_Health.php:425
 msgid "Licensed URL"
 msgstr "URL con licenza"
 
-#: src/Site_Health/Site_Health.php:753
+#: src/Site_Health/Site_Health.php:755
 msgid "Registered Taxonomies (JSON)"
 msgstr "Taxonomías rexistradas (JSON)"
 
-#: src/Site_Health/Site_Health.php:417
+#: src/Site_Health/Site_Health.php:419
 msgid "License Activated"
 msgstr "Licenza activada"
 
-#: src/Site_Health/Site_Health.php:741
+#: src/Site_Health/Site_Health.php:743
 msgid "Registered Taxonomies (UI)"
 msgstr "Taxonomías rexistradas (interface)"
 
-#: src/Site_Health/Site_Health.php:406
+#: src/Site_Health/Site_Health.php:408
 msgid "Free"
 msgstr "Gratuíto"
 
-#: src/Site_Health/Site_Health.php:405
+#: src/Site_Health/Site_Health.php:407
 msgid "Plugin Type"
 msgstr "Tipo de plugin"
 
-#: src/Site_Health/Site_Health.php:729
+#: src/Site_Health/Site_Health.php:731
 msgid "Registered Post Types (JSON)"
 msgstr "Tipos de contido rexistrados (JSON)"
 
-#: src/Site_Health/Site_Health.php:400
+#: src/Site_Health/Site_Health.php:402
 msgid "Plugin Version"
 msgstr "Versión do plugin"
 
-#: src/Site_Health/Site_Health.php:717
+#: src/Site_Health/Site_Health.php:719
 msgid "Registered Post Types (UI)"
 msgstr "Tipos de contido rexistrados (interface)"
 
@@ -2739,7 +2788,7 @@ msgid "An ACF Block on this page requires attention before you can save."
 msgstr ""
 "Un bloque de ACF desta páxina require atención antes de que poidas gardar."
 
-#: src/Site_Health/Site_Health.php:692
+#: src/Site_Health/Site_Health.php:694
 msgid "Number of Fields by Field Type"
 msgstr "Número de campos por tipo de campo"
 
@@ -2756,7 +2805,7 @@ msgstr ""
 "no teu código. O aviso volverá aparecer se detectamos de novo valores "
 "cambiados."
 
-#: src/Site_Health/Site_Health.php:565
+#: src/Site_Health/Site_Health.php:567
 msgid "Field Groups Enabled for GraphQL"
 msgstr "Grupos de campos activados para GraphQL"
 
@@ -2764,7 +2813,7 @@ msgstr "Grupos de campos activados para GraphQL"
 msgid "Has no term selected"
 msgstr "Non ten ningún termo seleccionado"
 
-#: src/Site_Health/Site_Health.php:540
+#: src/Site_Health/Site_Health.php:542
 msgid "Registered Field Groups (JSON)"
 msgstr "Grupos de campos rexistrados (JSON)"
 
@@ -2772,7 +2821,7 @@ msgstr "Grupos de campos rexistrados (JSON)"
 msgid "Terms contain"
 msgstr "Os termos conteñen"
 
-#: src/Site_Health/Site_Health.php:478
+#: src/Site_Health/Site_Health.php:480
 msgid "Parent Theme"
 msgstr "Tema pai"
 
@@ -2780,7 +2829,7 @@ msgstr "Tema pai"
 msgid "Has any user selected"
 msgstr "Ten algún usuario seleccionado"
 
-#: src/Site_Health/Site_Health.php:458
+#: src/Site_Health/Site_Health.php:460
 msgid "Is Multisite"
 msgstr "É multisitio"
 
@@ -2788,11 +2837,11 @@ msgstr "É multisitio"
 msgid "Users do not contain"
 msgstr "Os usuarios non conteñen"
 
-#: src/Site_Health/Site_Health.php:453
+#: src/Site_Health/Site_Health.php:455
 msgid "MySQL Version"
 msgstr "Versión de MySQL"
 
-#: src/Site_Health/Site_Health.php:448
+#: src/Site_Health/Site_Health.php:450
 msgid "WordPress Version"
 msgstr "Versión de WordPress"
 
@@ -2800,11 +2849,11 @@ msgstr "Versión de WordPress"
 msgid "Users contain"
 msgstr "Os usuarios conteñen"
 
-#: src/Site_Health/Site_Health.php:441
+#: src/Site_Health/Site_Health.php:443
 msgid "Subscription Expiry Date"
 msgstr "Data de caducidade da subscrición"
 
-#: src/Site_Health/Site_Health.php:369
+#: src/Site_Health/Site_Health.php:371
 msgid ""
 "This section contains debug information about your ACF configuration which "
 "can be useful to provide to support."
@@ -3290,7 +3339,7 @@ msgstr "Sen descrición"
 
 #: includes/fields/class-acf-field-page_link.php:484
 #: includes/fields/class-acf-field-post_object.php:396
-#: includes/fields/class-acf-field-relationship.php:622
+#: includes/fields/class-acf-field-relationship.php:627
 msgid "Any post status"
 msgstr "Calquera estado da entrada"
 
@@ -3595,7 +3644,7 @@ msgstr "Un campo para introducir un contrasinal mediante un campo enmascarado."
 
 #: includes/fields/class-acf-field-page_link.php:476
 #: includes/fields/class-acf-field-post_object.php:388
-#: includes/fields/class-acf-field-relationship.php:614
+#: includes/fields/class-acf-field-relationship.php:619
 msgid "Filter by Post Status"
 msgstr "Filtrar por estado da entrada"
 
@@ -3691,7 +3740,7 @@ msgstr ""
 "seleccionados ou mostrar os campos seleccionados como un grupo de subcampos."
 
 #: includes/admin/views/global/navigation.php:99 includes/fields.php:341
-#: src/Settings_Page/Settings_Page.php:525 src/Site_Health/Site_Health.php:406
+#: src/Settings_Page/Settings_Page.php:525 src/Site_Health/Site_Health.php:408
 msgid "PRO"
 msgstr "PRO"
 
@@ -5337,7 +5386,7 @@ msgstr "Explorar campos"
 msgid "All %s"
 msgstr "Todos/as os/as %s"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:298
+#: includes/admin/tools/class-acf-admin-tool-import.php:301
 msgid "Nothing to import"
 msgstr "Non hai nada que importar"
 
@@ -5345,7 +5394,7 @@ msgstr "Non hai nada que importar"
 msgid "Admin menu name for the post type."
 msgstr "Nome no menú de administración para o tipo de contido."
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:293
+#: includes/admin/tools/class-acf-admin-tool-import.php:296
 msgid ". The Custom Post Type UI plugin can be deactivated."
 msgstr ". Pódese desactivar o plugin Custom Post Type UI."
 
@@ -5356,7 +5405,7 @@ msgstr ""
 "Rexenera todas as etiquetas usando as etiquetas en singular e en plural"
 
 #. translators: %d - number of items imported from CPTUI
-#: includes/admin/tools/class-acf-admin-tool-import.php:284
+#: includes/admin/tools/class-acf-admin-tool-import.php:287
 msgid "Imported %d item from Custom Post Type UI -"
 msgid_plural "Imported %d items from Custom Post Type UI -"
 msgstr[0] "Importouse %d elemento de Custom Post Type UI -"
@@ -5367,7 +5416,7 @@ msgid "Active post types are enabled and registered with WordPress."
 msgstr ""
 "Os tipos de contido activos están activados e rexistrados en WordPress."
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:268
+#: includes/admin/tools/class-acf-admin-tool-import.php:271
 msgid "Failed to import taxonomies."
 msgstr "Produciuse un erro ao importar as taxonomías."
 
@@ -5375,7 +5424,7 @@ msgstr "Produciuse un erro ao importar as taxonomías."
 msgid "A descriptive summary of the post type."
 msgstr "Un resumo descritivo do tipo de contido."
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:250
+#: includes/admin/tools/class-acf-admin-tool-import.php:253
 msgid "Failed to import post types."
 msgstr "Produciuse un erro ao importar os tipos de contido."
 
@@ -5383,7 +5432,7 @@ msgstr "Produciuse un erro ao importar os tipos de contido."
 msgid "Enable various features in the content editor."
 msgstr "Activa varias características no editor de contido."
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:239
+#: includes/admin/tools/class-acf-admin-tool-import.php:242
 msgid "Nothing from Custom Post Type UI plugin selected for import."
 msgstr "Non se seleccionou nada do plugin Custom Post Type UI para importar."
 
@@ -5391,7 +5440,7 @@ msgstr "Non se seleccionou nada do plugin Custom Post Type UI para importar."
 msgid "Trackbacks"
 msgstr "Trackbacks"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:215
+#: includes/admin/tools/class-acf-admin-tool-import.php:218
 msgid "Imported 1 item"
 msgid_plural "Imported %s items"
 msgstr[0] "Importouse 1 elemento"
@@ -5694,7 +5743,7 @@ msgid "Registration Failed"
 msgstr "Erro no rexistro"
 
 #: includes/admin/admin.php:56 includes/admin/admin.php:405
-#: src/Site_Health/Site_Health.php:368
+#: src/Site_Health/Site_Health.php:370
 msgid "ACF"
 msgstr "ACF"
 
@@ -5967,7 +6016,7 @@ msgstr ""
 msgid "Activate"
 msgstr "Activar"
 
-#: acf.php:586 includes/admin/admin-internal-post-type-list.php:264
+#: acf.php:598 includes/admin/admin-internal-post-type-list.php:264
 #: includes/admin/post-types/admin-field-group.php:304
 #: includes/admin/post-types/admin-post-type.php:283
 #: includes/admin/post-types/admin-taxonomy.php:285
@@ -6011,7 +6060,7 @@ msgid_plural "%s field groups activated."
 msgstr[0] "Grupo de campos activado."
 msgstr[1] "%s grupos de campos activados."
 
-#: acf.php:644
+#: acf.php:656
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields PRO."
@@ -6020,7 +6069,7 @@ msgstr ""
 "activos ao mesmo tempo. Desactivamos automaticamente Advanced Custom Fields "
 "PRO."
 
-#: acf.php:642
+#: acf.php:654
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields."
@@ -6327,7 +6376,7 @@ msgstr "Nonce non válido."
 msgid "Error loading field."
 msgstr "Erro ao cargar o campo."
 
-#: includes/forms/form-user.php:404
+#: includes/forms/form-user.php:430
 msgid "<strong>Error</strong>: %s"
 msgstr "<strong>Erro</strong>: %s"
 
@@ -6360,7 +6409,7 @@ msgstr "AM"
 #: includes/admin/views/acf-field-group/conditional-logic.php:191
 #: includes/admin/views/acf-field-group/location-group.php:14
 #: includes/admin/views/acf-field-group/locations.php:43
-#: includes/api/api-helpers.php:4332
+#: includes/api/api-helpers.php:4380
 msgid "or"
 msgstr "ou"
 
@@ -6371,7 +6420,7 @@ msgstr "Sem"
 
 #: includes/assets.php:357 includes/fields/class-acf-field-true_false.php:88
 #: includes/fields/class-acf-field-true_false.php:184
-#: src/Site_Health/Site_Health.php:395 src/Site_Health/Site_Health.php:459
+#: src/Site_Health/Site_Health.php:397 src/Site_Health/Site_Health.php:461
 msgid "No"
 msgstr "Non"
 
@@ -6409,11 +6458,11 @@ msgstr "Pestana"
 
 #: includes/assets.php:356 includes/fields/class-acf-field-true_false.php:85
 #: includes/fields/class-acf-field-true_false.php:168
-#: src/Site_Health/Site_Health.php:394 src/Site_Health/Site_Health.php:459
+#: src/Site_Health/Site_Health.php:396 src/Site_Health/Site_Health.php:461
 msgid "Yes"
 msgstr "Si"
 
-#: includes/fields/class-acf-field-taxonomy.php:902
+#: includes/fields/class-acf-field-taxonomy.php:1137
 #: includes/locations/class-acf-location-user-form.php:81
 msgid "Add"
 msgstr "Engadir"
@@ -6430,7 +6479,7 @@ msgstr "Texto"
 #: includes/admin/views/acf-field-group/field.php:99
 #: includes/fields/class-acf-field-file.php:159
 #: includes/fields/class-acf-field-image.php:152
-#: includes/fields/class-acf-field-link.php:133
+#: includes/fields/class-acf-field-link.php:137
 msgid "Edit"
 msgstr "Editar"
 
@@ -6453,7 +6502,7 @@ msgstr "Null"
 
 #: includes/admin/post-types/admin-field-group.php:97
 #: includes/class-acf-internal-post-type.php:745
-#: includes/post-types/class-acf-field-group.php:361
+#: includes/post-types/class-acf-field-group.php:366
 msgid "copy"
 msgstr "copiar"
 
@@ -6470,7 +6519,7 @@ msgstr "Tipo"
 msgid "Page"
 msgstr "Páxina"
 
-#: includes/fields/class-acf-field-wysiwyg.php:271
+#: includes/fields/class-acf-field-wysiwyg.php:267
 msgctxt "Name for the Text editor tab (formerly HTML)"
 msgid "Text"
 msgstr "Texto"
@@ -6484,7 +6533,7 @@ msgid "Zoom"
 msgstr "Zoom"
 
 #: includes/fields/class-acf-field-icon_picker.php:275
-#: includes/fields/class-acf-field-wysiwyg.php:333
+#: includes/fields/class-acf-field-wysiwyg.php:329
 msgid "Tabs"
 msgstr "Pestanas"
 
@@ -6517,7 +6566,7 @@ msgid "Edit"
 msgstr "Editar"
 
 #: includes/admin/views/acf-field-group/fields.php:63
-#: includes/fields/class-acf-field-taxonomy.php:872
+#: includes/fields/class-acf-field-taxonomy.php:1107
 msgid "Name"
 msgstr "Nome"
 
@@ -6575,7 +6624,7 @@ msgid "Email"
 msgstr "Correo electrónico"
 
 #: includes/admin/views/acf-post-type/advanced-settings.php:33
-#: includes/forms/form-front.php:61
+#: includes/forms/form-front.php:65
 msgid "Title"
 msgstr "Título"
 
@@ -6608,7 +6657,7 @@ msgstr "ancho"
 msgid "Basic"
 msgstr "Básico"
 
-#: acf.php:545
+#: acf.php:557
 msgid "Field"
 msgstr "Campo"
 
@@ -6676,7 +6725,7 @@ msgstr "Ancho"
 
 #: includes/fields/class-acf-field-email.php:152
 #: includes/fields/class-acf-field-number.php:202
-#: includes/fields/class-acf-field-password.php:103
+#: includes/fields/class-acf-field-password.php:105
 #: includes/fields/class-acf-field-range.php:236
 #: includes/fields/class-acf-field-text.php:164
 msgid "Append"
@@ -6701,21 +6750,21 @@ msgid "Select"
 msgstr "Selecciona"
 
 #: includes/fields/class-acf-field-google-map.php:159
-#: includes/fields/class-acf-field-relationship.php:649
+#: includes/fields/class-acf-field-relationship.php:654
 msgid "Search"
 msgstr "Buscar"
 
 #: includes/fields/class-acf-field-page_link.php:289
 #: includes/fields/class-acf-field-post_object.php:273
-#: includes/fields/class-acf-field-taxonomy.php:890
+#: includes/fields/class-acf-field-taxonomy.php:1125
 msgid "Parent"
 msgstr "Superior"
 
-#: includes/fields/class-acf-field-wysiwyg.php:270
+#: includes/fields/class-acf-field-wysiwyg.php:266
 msgid "Visual"
 msgstr "Visual"
 
-#: acf.php:544 includes/admin/post-types/admin-field-group.php:179
+#: acf.php:556 includes/admin/post-types/admin-field-group.php:179
 #: includes/admin/post-types/admin-field-groups.php:98
 #: includes/admin/views/acf-field-group/fields.php:42
 msgid "Fields"
@@ -6726,7 +6775,7 @@ msgid "Number"
 msgstr "Número"
 
 #: includes/fields/class-acf-field-select.php:25
-#: includes/fields/class-acf-field-taxonomy.php:717
+#: includes/fields/class-acf-field-taxonomy.php:952
 msgctxt "noun"
 msgid "Select"
 msgstr "Selecciona"
@@ -6767,7 +6816,7 @@ msgstr "Elección"
 msgid "Height"
 msgstr "Altura"
 
-#: includes/forms/form-front.php:117
+#: includes/forms/form-front.php:121
 msgid "Update"
 msgstr "Actualizar"
 
@@ -6790,7 +6839,7 @@ msgstr "Cancelar"
 
 #: includes/assets.php:358 includes/fields/class-acf-field-file.php:161
 #: includes/fields/class-acf-field-image.php:154
-#: includes/fields/class-acf-field-link.php:133
+#: includes/fields/class-acf-field-link.php:137
 msgid "Remove"
 msgstr "Quitar"
 
@@ -6817,7 +6866,7 @@ msgid "File ID"
 msgstr "ID do arquivo"
 
 #: includes/fields/class-acf-field-post_object.php:424
-#: includes/fields/class-acf-field-relationship.php:665
+#: includes/fields/class-acf-field-relationship.php:670
 msgid "Post ID"
 msgstr "ID da publicación"
 
@@ -6825,18 +6874,18 @@ msgstr "ID da publicación"
 msgid "Unknown"
 msgstr "Descoñecido"
 
-#: acf.php:512 acf.php:546
+#: acf.php:524 acf.php:558
 #: includes/admin/views/acf-post-type/advanced-settings.php:244
 #: includes/post-types/class-acf-post-type.php:102
 #: includes/post-types/class-acf-taxonomy.php:101
 msgid "Add New"
 msgstr "Engadir novo"
 
-#: includes/fields/class-acf-field-taxonomy.php:696
+#: includes/fields/class-acf-field-taxonomy.php:931
 msgid "Term ID"
 msgstr "ID do termo"
 
-#: includes/fields.php:336 includes/forms/form-front.php:70
+#: includes/fields.php:336 includes/forms/form-front.php:74
 msgid "Content"
 msgstr "Contido"
 
@@ -6883,19 +6932,19 @@ msgstr "Personalizado:"
 msgid "Message"
 msgstr "Mensaxe"
 
-#: includes/fields/class-acf-field-wysiwyg.php:348
+#: includes/fields/class-acf-field-wysiwyg.php:344
 msgid "Toolbar"
 msgstr "Barra de ferramentas"
 
 #: includes/fields/class-acf-field-email.php:142
 #: includes/fields/class-acf-field-number.php:192
-#: includes/fields/class-acf-field-password.php:93
+#: includes/fields/class-acf-field-password.php:95
 #: includes/fields/class-acf-field-range.php:226
 #: includes/fields/class-acf-field-text.php:154
 msgid "Prepend"
 msgstr "Antepor"
 
-#: includes/fields/class-acf-field-relationship.php:644
+#: includes/fields/class-acf-field-relationship.php:649
 msgid "Filters"
 msgstr "Filtros"
 
@@ -6934,7 +6983,7 @@ msgstr "Por defecto"
 msgid "Comments"
 msgstr "Comentarios"
 
-#: includes/fields/class-acf-field-link.php:162
+#: includes/fields/class-acf-field-link.php:166
 msgid "Link URL"
 msgstr "URL do enlace"
 
@@ -6943,7 +6992,7 @@ msgid "Location"
 msgstr "Localización"
 
 #: includes/fields/class-acf-field-checkbox.php:44
-#: includes/fields/class-acf-field-taxonomy.php:712
+#: includes/fields/class-acf-field-taxonomy.php:947
 msgid "Checkbox"
 msgstr "Caixa de verificación"
 
@@ -6969,11 +7018,11 @@ msgstr "Vertical"
 msgid "Archives"
 msgstr "Arquivo"
 
-#: includes/fields/class-acf-field-taxonomy.php:857
+#: includes/fields/class-acf-field-taxonomy.php:1092
 msgid "%s added"
 msgstr "%s engadido(s)"
 
-#: includes/fields/class-acf-field-relationship.php:717
+#: includes/fields/class-acf-field-relationship.php:722
 msgid "Elements"
 msgstr "Elementos"
 
@@ -6981,9 +7030,9 @@ msgstr "Elementos"
 msgid "Register"
 msgstr "Rexistro"
 
-#: includes/fields/class-acf-field-relationship.php:651
+#: includes/fields/class-acf-field-relationship.php:656
 #: includes/fields/class-acf-field-taxonomy.php:29
-#: includes/fields/class-acf-field-taxonomy.php:646
+#: includes/fields/class-acf-field-taxonomy.php:881
 #: includes/locations/class-acf-location-taxonomy.php:31
 msgid "Taxonomy"
 msgstr "Taxonomía"
@@ -7044,7 +7093,7 @@ msgstr "Nome do arquivo"
 msgid "Revisions"
 msgstr "Revisións"
 
-#: includes/fields/class-acf-field-relationship.php:499
+#: includes/fields/class-acf-field-relationship.php:504
 msgid "Search..."
 msgstr "Buscar..."
 
@@ -7065,7 +7114,7 @@ msgstr "Tamaño do arquivo"
 msgid "Enter URL"
 msgstr "Introduce a URL"
 
-#: includes/fields/class-acf-field-wysiwyg.php:340
+#: includes/fields/class-acf-field-wysiwyg.php:336
 msgid "Text Only"
 msgstr "Só texto"
 
@@ -7073,7 +7122,7 @@ msgstr "Só texto"
 msgid "Edit File"
 msgstr "Editar arquivo"
 
-#: acf.php:549 includes/admin/views/acf-field-group/fields.php:124
+#: acf.php:561 includes/admin/views/acf-field-group/fields.php:124
 msgid "New Field"
 msgstr "Novo campo"
 
@@ -7092,7 +7141,7 @@ msgstr "Selecciona %s"
 msgid "Duplicate"
 msgstr "Duplicar"
 
-#: includes/fields/class-acf-field-relationship.php:650
+#: includes/fields/class-acf-field-relationship.php:655
 #: includes/locations/class-acf-location-post-type.php:31
 #: includes/post-types/class-acf-post-type.php:101
 msgid "Post Type"
@@ -7154,7 +7203,7 @@ msgstr "Área de texto"
 msgid "Image URL"
 msgstr "URL de imaxe"
 
-#: includes/fields/class-acf-field-taxonomy.php:679
+#: includes/fields/class-acf-field-taxonomy.php:914
 msgid "Load Terms"
 msgstr "Cargar termos"
 
@@ -7218,11 +7267,11 @@ msgstr "Claves de campo"
 msgid "File Array"
 msgstr "Array do arquivo"
 
-#: includes/fields/class-acf-field-taxonomy.php:668
+#: includes/fields/class-acf-field-taxonomy.php:903
 msgid "Save Terms"
 msgstr "Gardar termos"
 
-#: includes/fields/class-acf-field-link.php:161
+#: includes/fields/class-acf-field-link.php:165
 msgid "Link Array"
 msgstr "Array de enlaces"
 
@@ -7250,7 +7299,7 @@ msgstr "JSON local"
 msgid "Posts Page"
 msgstr "Páxina de entradas"
 
-#: acf.php:548
+#: acf.php:560
 msgid "Edit Field"
 msgstr "Editar campo"
 
@@ -7266,7 +7315,7 @@ msgstr "Mover campo"
 msgid "Field Name"
 msgstr "Nome do campo"
 
-#: acf.php:550
+#: acf.php:562
 msgid "View Field"
 msgstr "Ver campo"
 
@@ -7274,7 +7323,7 @@ msgstr "Ver campo"
 msgid "Relational"
 msgstr "Relacional"
 
-#: includes/api/api-helpers.php:1787 includes/api/api-term.php:149
+#: includes/api/api-helpers.php:1788 includes/api/api-term.php:149
 msgid "(no title)"
 msgstr "(sen título)"
 
@@ -7298,7 +7347,7 @@ msgstr "UI estilizada"
 msgid "Description"
 msgstr "Descrición"
 
-#: includes/fields/class-acf-field-wysiwyg.php:339
+#: includes/fields/class-acf-field-wysiwyg.php:335
 msgid "Visual Only"
 msgstr "Só visual"
 
@@ -7330,13 +7379,13 @@ msgstr "Obxecto de usuario"
 msgid "Image Array"
 msgstr "Array de imaxes"
 
-#: includes/fields/class-acf-field-link.php:128
+#: includes/fields/class-acf-field-link.php:132
 msgid "Select Link"
 msgstr "Elixe o enlace"
 
 #: includes/fields/class-acf-field-post_object.php:24
 #: includes/fields/class-acf-field-post_object.php:423
-#: includes/fields/class-acf-field-relationship.php:664
+#: includes/fields/class-acf-field-relationship.php:669
 msgid "Post Object"
 msgstr "Obxecto de publicación"
 
@@ -7381,7 +7430,7 @@ msgstr "Actualizar arquivo"
 msgid "Post Format"
 msgstr "Formato de entrada"
 
-#: includes/fields/class-acf-field-taxonomy.php:695
+#: includes/fields/class-acf-field-taxonomy.php:930
 msgid "Term Object"
 msgstr "Obxecto de termo"
 
@@ -7393,7 +7442,7 @@ msgstr "Estado de entrada"
 msgid "Super Admin"
 msgstr "Super administrador"
 
-#: acf.php:511
+#: acf.php:523
 msgid "Field Group"
 msgstr "Grupo de campos"
 
@@ -7410,7 +7459,7 @@ msgstr "Botón de opción"
 msgid "Options Page"
 msgstr "Páxina de opcións"
 
-#: includes/fields/class-acf-field-taxonomy.php:713
+#: includes/fields/class-acf-field-taxonomy.php:948
 msgid "Multi Select"
 msgstr "Selección múltiple"
 
@@ -7453,7 +7502,7 @@ msgstr "Nob ten ningún valor"
 msgid "Left aligned"
 msgstr "Aliñada á esquerda"
 
-#: includes/fields/class-acf-field-taxonomy.php:715
+#: includes/fields/class-acf-field-taxonomy.php:950
 msgid "Single Value"
 msgstr "Valor único"
 
@@ -7461,7 +7510,7 @@ msgstr "Valor único"
 msgid "True / False"
 msgstr "Verdadeiro / Falso"
 
-#: includes/fields/class-acf-field-taxonomy.php:657
+#: includes/fields/class-acf-field-taxonomy.php:892
 msgid "Create Terms"
 msgstr "Crear termos"
 
@@ -7477,7 +7526,7 @@ msgstr "Borrar campo"
 msgid "Button Group"
 msgstr "Grupo de botóns"
 
-#: acf.php:510 includes/admin/post-types/admin-field-groups.php:61
+#: acf.php:522 includes/admin/post-types/admin-field-groups.php:61
 #: includes/admin/post-types/admin-post-types.php:118
 #: includes/admin/post-types/admin-taxonomies.php:117
 #: src/Settings_Page/Settings_Page.php:512
@@ -7507,16 +7556,16 @@ msgstr "Debaixo das etiquetas"
 msgid "Preview Size"
 msgstr "Tamaño de vista previa"
 
-#: includes/forms/form-front.php:118
+#: includes/forms/form-front.php:122
 msgid "Post updated"
 msgstr "Publicación actualizada"
 
 #: includes/fields/class-acf-field-button-group.php:184
 #: includes/fields/class-acf-field-checkbox.php:370
 #: includes/fields/class-acf-field-file.php:212
-#: includes/fields/class-acf-field-link.php:155
+#: includes/fields/class-acf-field-link.php:159
 #: includes/fields/class-acf-field-radio.php:217
-#: includes/fields/class-acf-field-taxonomy.php:690
+#: includes/fields/class-acf-field-taxonomy.php:925
 msgid "Return Value"
 msgstr "Valor de retorno"
 
@@ -7542,7 +7591,7 @@ msgstr "Actualizar os sitios"
 msgid "Maximum Value"
 msgstr "Valor máximo"
 
-#: includes/fields/class-acf-field-relationship.php:687
+#: includes/fields/class-acf-field-relationship.php:692
 msgid "Minimum Posts"
 msgstr "Publicacións mínimas"
 
@@ -7558,7 +7607,7 @@ msgstr "Publicacións mínimas"
 #: includes/fields/class-acf-field-textarea.php:102
 #: includes/fields/class-acf-field-true_false.php:144
 #: includes/fields/class-acf-field-url.php:93
-#: includes/fields/class-acf-field-wysiwyg.php:300
+#: includes/fields/class-acf-field-wysiwyg.php:296
 msgid "Default Value"
 msgstr "Valor por defecto"
 
@@ -7589,7 +7638,7 @@ msgstr "Modelo de entrada"
 #: includes/fields/class-acf-field-icon_picker.php:298
 #: includes/fields/class-acf-field-image.php:210
 #: includes/fields/class-acf-field-post_object.php:418
-#: includes/fields/class-acf-field-relationship.php:659
+#: includes/fields/class-acf-field-relationship.php:664
 #: includes/fields/class-acf-field-select.php:371
 #: includes/fields/class-acf-field-time_picker.php:130
 #: includes/fields/class-acf-field-user.php:104
@@ -7604,23 +7653,23 @@ msgstr "Categoría de entrada"
 msgid "Has any value"
 msgstr "Ten algún valor"
 
-#: acf.php:551
+#: acf.php:563
 msgid "Search Fields"
 msgstr "Buscar campos"
 
-#: acf.php:547
+#: acf.php:559
 msgid "Add New Field"
 msgstr "Engadir novo campo"
 
-#: includes/forms/form-front.php:235
+#: includes/forms/form-front.php:245
 msgid "Spam Detected"
 msgstr "Spam detectado"
 
-#: includes/fields/class-acf-field-taxonomy.php:716
+#: includes/fields/class-acf-field-taxonomy.php:951
 msgid "Radio Buttons"
 msgstr "Botóns de opción"
 
-#: includes/fields/class-acf-field-relationship.php:697
+#: includes/fields/class-acf-field-relationship.php:702
 msgid "Maximum Posts"
 msgstr "Publicacións máximas"
 
@@ -7629,7 +7678,7 @@ msgstr "Publicacións máximas"
 msgid "Documentation"
 msgstr "Documentación"
 
-#: includes/fields/class-acf-field-wysiwyg.php:338
+#: includes/fields/class-acf-field-wysiwyg.php:334
 msgid "Visual & Text"
 msgstr "Visual e Texto"
 
@@ -7645,19 +7694,19 @@ msgstr "Erro ao cargar"
 
 #: includes/admin/views/acf-field-group/options.php:196
 #: includes/admin/views/acf-post-type/advanced-settings.php:36
-#: includes/fields/class-acf-field-relationship.php:722
+#: includes/fields/class-acf-field-relationship.php:727
 msgid "Featured Image"
 msgstr "Imaxe destacada"
 
 #: includes/fields/class-acf-field-page_link.php:499
 #: includes/fields/class-acf-field-post_object.php:411
-#: includes/fields/class-acf-field-relationship.php:637
+#: includes/fields/class-acf-field-relationship.php:642
 msgid "All taxonomies"
 msgstr "Todas as taxonomías"
 
 #: includes/fields/class-acf-field-page_link.php:469
 #: includes/fields/class-acf-field-post_object.php:381
-#: includes/fields/class-acf-field-relationship.php:607
+#: includes/fields/class-acf-field-relationship.php:612
 msgid "All post types"
 msgstr "Todos os tipos de contido"
 
@@ -7711,7 +7760,7 @@ msgstr "O valor contén"
 msgid "Sync available"
 msgstr "Sincronización dispoñible"
 
-#: includes/forms/form-front.php:78
+#: includes/forms/form-front.php:82
 msgid "Validate Email"
 msgstr "Validar correo electrónico"
 
@@ -7729,11 +7778,11 @@ msgstr "Ubicacións de menú"
 msgid "Send Trackbacks"
 msgstr "Enviar trackbacks"
 
-#: acf.php:552
+#: acf.php:564
 msgid "No Fields found"
 msgstr "Non se encontraron campos"
 
-#: includes/fields/class-acf-field-taxonomy.php:711
+#: includes/fields/class-acf-field-taxonomy.php:946
 msgid "Multiple Values"
 msgstr "Valores múltiples"
 
@@ -7742,7 +7791,7 @@ msgstr "Valores múltiples"
 msgid "Page Attributes"
 msgstr "Atributos da páxina"
 
-#: acf.php:515
+#: acf.php:527
 msgid "New Field Group"
 msgstr "Novo grupo de campos"
 
@@ -7751,7 +7800,7 @@ msgstr "Novo grupo de campos"
 msgid "Character Limit"
 msgstr "Límite de caracteres"
 
-#: includes/fields/class-acf-field-relationship.php:429
+#: includes/fields/class-acf-field-relationship.php:434
 msgid "Select taxonomy"
 msgstr "Selecciona taxonomía"
 
@@ -7794,17 +7843,17 @@ msgctxt "Select2 JS matches_0"
 msgid "No matches found"
 msgstr "Non se encontraron coincidencias"
 
-#: acf.php:514
+#: acf.php:526
 msgid "Edit Field Group"
 msgstr "Editar grupo de campos"
 
-#: acf.php:516
+#: acf.php:528
 msgid "View Field Group"
 msgstr "Ver grupo de campos"
 
 #: includes/fields/class-acf-field-email.php:132
 #: includes/fields/class-acf-field-number.php:172
-#: includes/fields/class-acf-field-password.php:83
+#: includes/fields/class-acf-field-password.php:85
 #: includes/fields/class-acf-field-text.php:144
 #: includes/fields/class-acf-field-textarea.php:154
 #: includes/fields/class-acf-field-url.php:113
@@ -7820,7 +7869,7 @@ msgstr "Modelo predeterminado"
 msgid "Edit field group"
 msgstr "Editar grupo de campos"
 
-#: includes/fields/class-acf-field-relationship.php:421
+#: includes/fields/class-acf-field-relationship.php:426
 msgid "Select post type"
 msgstr "Seleccionar tipo de contido"
 
@@ -7848,12 +7897,12 @@ msgstr "Subidos ao contido"
 msgid "No image selected"
 msgstr "Non hai ningunha imaxe seleccionada"
 
-#: includes/fields/class-acf-field-taxonomy.php:821
+#: includes/fields/class-acf-field-taxonomy.php:1056
 msgid "%s already exists"
 msgstr "%s xa existe"
 
-#: includes/assets.php:376 includes/validation.php:269
-#: includes/validation.php:277
+#: includes/assets.php:376 includes/validation.php:377
+#: includes/validation.php:385
 msgid "Validation failed"
 msgstr "Validación fallida"
 
@@ -7917,7 +7966,7 @@ msgstr "O sitio está actualizado"
 
 #: includes/fields/class-acf-field-page_link.php:491
 #: includes/fields/class-acf-field-post_object.php:403
-#: includes/fields/class-acf-field-relationship.php:629
+#: includes/fields/class-acf-field-relationship.php:634
 msgid "Filter by Taxonomy"
 msgstr "Filtrar por taxonomía"
 
@@ -7934,7 +7983,7 @@ msgstr "Amosar este campo se"
 msgid "Field group saved."
 msgstr "Grupo de campos gardado."
 
-#: acf.php:517
+#: acf.php:529
 msgid "Search Field Groups"
 msgstr "Buscar grupo de campos"
 
@@ -7954,13 +8003,13 @@ msgstr "Tipo de campo incorrecto"
 msgid "Import Field Groups"
 msgstr "Importar grupo de campos"
 
-#: acf.php:513
+#: acf.php:525
 msgid "Add New Field Group"
 msgstr "Engadir novo grupo de campos"
 
 #: includes/fields/class-acf-field-page_link.php:461
 #: includes/fields/class-acf-field-post_object.php:373
-#: includes/fields/class-acf-field-relationship.php:599
+#: includes/fields/class-acf-field-relationship.php:604
 msgid "Filter by Post Type"
 msgstr "Filtrar por tipo de contido"
 
@@ -7982,7 +8031,7 @@ msgstr "Grupo de campos eliminado."
 msgid "Field group updated."
 msgstr "Grupo de campos actualizado."
 
-#: includes/validation.php:335
+#: includes/validation.php:443
 msgid "%s value is required"
 msgstr "O valor de %s é obligatorio"
 
@@ -8020,7 +8069,7 @@ msgstr "O valor non é igual a"
 msgid "Validation successful"
 msgstr "Validación correcta"
 
-#: includes/api/api-helpers.php:4335
+#: includes/api/api-helpers.php:4383
 msgid "File type must be %s."
 msgstr "O tipo de arquivo debe ser %s."
 
@@ -8032,7 +8081,7 @@ msgstr "Buscar enderezo..."
 msgid "Find current location"
 msgstr "Encontrar ubicación actual"
 
-#: acf.php:518
+#: acf.php:530
 msgid "No Field Groups found"
 msgstr "Non se encontraron grupos de campos"
 
@@ -8078,7 +8127,7 @@ msgstr[1] "%s grupos de campos duplicados."
 
 #: includes/fields/class-acf-field-email.php:153
 #: includes/fields/class-acf-field-number.php:203
-#: includes/fields/class-acf-field-password.php:104
+#: includes/fields/class-acf-field-password.php:106
 #: includes/fields/class-acf-field-range.php:237
 #: includes/fields/class-acf-field-text.php:165
 msgid "Appears after the input"
@@ -8099,7 +8148,7 @@ msgstr "Ningún grupo de campos seleccionado"
 
 #: includes/fields/class-acf-field-email.php:143
 #: includes/fields/class-acf-field-number.php:193
-#: includes/fields/class-acf-field-password.php:94
+#: includes/fields/class-acf-field-password.php:96
 #: includes/fields/class-acf-field-range.php:227
 #: includes/fields/class-acf-field-text.php:155
 msgid "Appears before the input"
@@ -8107,7 +8156,7 @@ msgstr "Aparece antes do campo"
 
 #: includes/fields/class-acf-field-email.php:133
 #: includes/fields/class-acf-field-number.php:173
-#: includes/fields/class-acf-field-password.php:84
+#: includes/fields/class-acf-field-password.php:86
 #: includes/fields/class-acf-field-text.php:145
 #: includes/fields/class-acf-field-textarea.php:155
 #: includes/fields/class-acf-field-url.php:114
@@ -8118,7 +8167,7 @@ msgstr "Aparece no campo"
 msgid "Reading upgrade tasks..."
 msgstr "Lendo tarefas de actualización..."
 
-#: acf.php:553
+#: acf.php:565
 msgid "No Fields found in Trash"
 msgstr "Non se encontraron campos na papeleira"
 
@@ -8140,7 +8189,7 @@ msgstr "Personalizar a altura do mapa"
 msgid "Leave blank for no limit"
 msgstr "Déixao en branco para ilimitado"
 
-#: includes/fields/class-acf-field-taxonomy.php:809
+#: includes/fields/class-acf-field-taxonomy.php:1044
 msgid "User unable to add new %s"
 msgstr "O usuario non pode engadir novos %s"
 
@@ -8149,7 +8198,7 @@ msgctxt "Select2 JS input_too_long_1"
 msgid "Please delete 1 character"
 msgstr "Por favor, borra 1 carácter"
 
-#: includes/fields/class-acf-field-link.php:133
+#: includes/fields/class-acf-field-link.php:137
 msgid "Opens in a new window/tab"
 msgstr "Abrir nunha nova ventá/pestana"
 
@@ -8228,11 +8277,11 @@ msgctxt "Select2 JS input_too_long_n"
 msgid "Please delete %d characters"
 msgstr "Por favor, borra %d caracteres"
 
-#: includes/fields/class-acf-field-taxonomy.php:680
+#: includes/fields/class-acf-field-taxonomy.php:915
 msgid "Load value from posts terms"
 msgstr "Cargar o valor dos termos da publicación"
 
-#: includes/fields/class-acf-field-wysiwyg.php:277
+#: includes/fields/class-acf-field-wysiwyg.php:273
 msgid "Click to initialize TinyMCE"
 msgstr "Fai clic para iniciar TinyMCE"
 
@@ -8278,7 +8327,7 @@ msgstr "O título do grupo de campos é obligatorio"
 msgid "Use AJAX to lazy load choices?"
 msgstr "Usar AJAX para cargar as opcións de xeito diferido?"
 
-#: includes/api/api-helpers.php:4304
+#: includes/api/api-helpers.php:4352
 msgid "File size must be at least %s."
 msgstr "O tamaño do arquivo debe ser polo menos %s."
 
@@ -8287,7 +8336,7 @@ msgstr "O tamaño do arquivo debe ser polo menos %s."
 msgid "Limit the media library choice"
 msgstr "Limitar as opcións da biblioteca de medios"
 
-#: acf.php:519
+#: acf.php:531
 msgid "No Field Groups found in Trash"
 msgstr "Non se atoparon os grupos de campos na papeleira"
 
@@ -8306,11 +8355,11 @@ msgstr "Engade cada opción nunha nova liña."
 #: includes/fields/class-acf-field-text.php:105
 #: includes/fields/class-acf-field-textarea.php:103
 #: includes/fields/class-acf-field-url.php:94
-#: includes/fields/class-acf-field-wysiwyg.php:301
+#: includes/fields/class-acf-field-wysiwyg.php:297
 msgid "Appears when creating a new post"
 msgstr "Aparece cando se está creando unha nova entrada"
 
-#: includes/api/api-helpers.php:4275
+#: includes/api/api-helpers.php:4323
 msgid "Image width must not exceed %dpx."
 msgstr "O ancho da imaxe non debe exceder %dpx."
 
@@ -8329,15 +8378,15 @@ msgctxt "Select2 JS input_too_short_n"
 msgid "Please enter %d or more characters"
 msgstr "Por favor, insire %d ou máis caracteres"
 
-#: includes/api/api-helpers.php:4271
+#: includes/api/api-helpers.php:4319
 msgid "Image width must be at least %dpx."
 msgstr "O ancho da imaxe debe ser polo menos %dpx."
 
-#: includes/fields/class-acf-field-taxonomy.php:669
+#: includes/fields/class-acf-field-taxonomy.php:904
 msgid "Connect selected terms to the post"
 msgstr "Conectar os termos seleccionados coa publicación"
 
-#: includes/api/api-helpers.php:4291
+#: includes/api/api-helpers.php:4339
 msgid "Image height must not exceed %dpx."
 msgstr "A altura da imaxe non debe exceder %dpx."
 
@@ -8346,7 +8395,7 @@ msgstr "A altura da imaxe non debe exceder %dpx."
 msgid "Value must not exceed %d characters"
 msgstr "O valor non debe exceder os %d caracteres"
 
-#: includes/fields/class-acf-field-taxonomy.php:706
+#: includes/fields/class-acf-field-taxonomy.php:941
 msgid "Select the appearance of this field"
 msgstr "Selecciona a aparencia deste campo"
 
@@ -8359,11 +8408,11 @@ msgstr "Controla como se mostran os saltos de liña"
 msgid "The format used when saving a value"
 msgstr "O formato utilizado cando se garda un valor"
 
-#: includes/api/api-helpers.php:4287
+#: includes/api/api-helpers.php:4335
 msgid "Image height must be at least %dpx."
 msgstr "A altura da imaxe debe ser polo menos %dpx."
 
-#: includes/fields/class-acf-field-taxonomy.php:647
+#: includes/fields/class-acf-field-taxonomy.php:882
 msgid "Select the taxonomy to be displayed"
 msgstr "Selecciona a taxonomía a amosar"
 
@@ -8398,7 +8447,7 @@ msgstr "Engade cada valor nunha nova liña"
 #: includes/fields/class-acf-field-button-group.php:185
 #: includes/fields/class-acf-field-checkbox.php:371
 #: includes/fields/class-acf-field-file.php:213
-#: includes/fields/class-acf-field-link.php:156
+#: includes/fields/class-acf-field-link.php:160
 #: includes/fields/class-acf-field-radio.php:218
 msgid "Specify the returned value on front end"
 msgstr "Especificar o valor devolto na web"
@@ -8446,7 +8495,7 @@ msgstr "Por favor, selecciona o destino para este campo"
 msgid "Display this accordion as open on page load."
 msgstr "Mostrar este acordeón como aberto na carga da páxina."
 
-#: includes/fields/class-acf-field-taxonomy.php:658
+#: includes/fields/class-acf-field-taxonomy.php:893
 msgid "Allow new terms to be created whilst editing"
 msgstr "Permitir a creación de novos termos mentres se edita"
 
@@ -8472,7 +8521,7 @@ msgstr "Síntoo, este navegador non é compatible coa xeolocalización"
 msgid "Field groups with a lower order will appear first"
 msgstr "Os grupos de campos con menor orde aparecerán primeiro"
 
-#: includes/fields/class-acf-field-relationship.php:718
+#: includes/fields/class-acf-field-relationship.php:723
 msgid "Selected elements will be displayed in each result"
 msgstr "Os elementos seleccionados mostraranse en cada resultado"
 
@@ -8493,7 +8542,7 @@ msgstr "Permite que este acordeón se abra sen pechar outros."
 msgid "Specify the style used to render the selected fields"
 msgstr "Especifica o estilo utilizado para representar os campos seleccionados"
 
-#: includes/fields/class-acf-field-wysiwyg.php:376
+#: includes/fields/class-acf-field-wysiwyg.php:372
 msgid "TinyMCE will not be initialized until field is clicked"
 msgstr "TinyMCE non se iniciará ata que se faga clic no campo"
 
@@ -8616,11 +8665,11 @@ msgstr ""
 "Se aparecen múltiples grupos de campos nunha pantalla de edición, "
 "utilizaranse as opcións do primeiro grupo (o que teña o número de orde menor)"
 
-#: includes/api/api-helpers.php:4308
+#: includes/api/api-helpers.php:4356
 msgid "File size must not exceed %s."
 msgstr "O tamaño de arquivo non debe ser maior de %s."
 
-#: includes/fields/class-acf-field-relationship.php:803
+#: includes/fields/class-acf-field-relationship.php:808
 msgid "%1$s requires at least %2$s selection"
 msgid_plural "%1$s requires at least %2$s selections"
 msgstr[0] "%1$s necesita polo menos %2$s selección"
@@ -8646,7 +8695,7 @@ msgstr "O campo %1$s agora pódese atopar no grupo de campos %2$s"
 msgid "Link"
 msgstr "Ligazón"
 
-#: includes/fields/class-acf-field-taxonomy.php:705
+#: includes/fields/class-acf-field-taxonomy.php:940
 msgid "Appearance"
 msgstr "Aparencia"
 
@@ -8655,13 +8704,13 @@ msgid "Required"
 msgstr "Obrigatorio"
 
 #. translators: counts for inactive field groups
-#: acf.php:592
+#: acf.php:604
 msgid "Inactive <span class=\"count\">(%s)</span>"
 msgid_plural "Inactive <span class=\"count\">(%s)</span>"
 msgstr[0] "Inactivo <span class=\"count\">(%s)</span>"
 msgstr[1] "Inactivos <span class=\"count\">(%s)</span>"
 
-#: includes/fields/class-acf-field-taxonomy.php:602
+#: includes/fields/class-acf-field-taxonomy.php:837
 msgctxt "No Terms"
 msgid "No %s"
 msgstr "Non %s"
@@ -8703,16 +8752,16 @@ msgstr "Multi-Expandir"
 #: includes/fields/class-acf-field-post_object.php:454
 #: includes/fields/class-acf-field-radio.php:243
 #: includes/fields/class-acf-field-select.php:408
-#: includes/fields/class-acf-field-taxonomy.php:726
+#: includes/fields/class-acf-field-taxonomy.php:961
 #: includes/fields/class-acf-field-user.php:141
 msgid "Allow Null"
 msgstr "Permitir nulo"
 
-#: includes/fields/class-acf-field-wysiwyg.php:375
+#: includes/fields/class-acf-field-wysiwyg.php:371
 msgid "Delay Initialization"
 msgstr "Retrasar o inicio"
 
-#: includes/fields/class-acf-field-wysiwyg.php:364
+#: includes/fields/class-acf-field-wysiwyg.php:360
 msgid "Show Media Upload Buttons"
 msgstr "Amosar botóns de subida de medios"
 
@@ -8727,6 +8776,6 @@ msgid "Value must be equal to or higher than %s"
 msgstr "O valor debe ser maior ou igual a %s"
 
 #. Plugin Name of the plugin
-#: acf.php acf.php:353
+#: acf.php acf.php:365
 msgid "Advanced Custom Fields"
 msgstr "Advanced Custom Fields"

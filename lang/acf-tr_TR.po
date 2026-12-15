@@ -12,7 +12,7 @@
 # This file is distributed under the same license as Advanced Custom Fields.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-09T18:41:37+00:00\n"
+"PO-Revision-Date: 2026-12-14T18:45:29+00:00\n"
 "Report-Msgid-Bugs-To: http://support.advancedcustomfields.com\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
@@ -22,7 +22,55 @@ msgstr ""
 "Project-Id-Version: Advanced Custom Fields\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 
-#: src/Site_Health/Site_Health.php:950
+#: src/Site_Health/Site_Health.php:1050 src/Site_Health/Site_Health.php:1056
+msgid "None"
+msgstr "Yok"
+
+#: src/Site_Health/Site_Health.php:1055
+msgid "Settings Managed via Code"
+msgstr "Ayarlar kod aracılığıyla yönetiliyor"
+
+#: src/Site_Health/Site_Health.php:1049
+msgid "Settings Changed in the Settings Page"
+msgstr "Ayarlar sayfasında değiştirildi"
+
+#: src/Site_Health/Site_Health.php:1041
+msgid "Settings Page Enabled"
+msgstr "Ayarlar sayfası etkinleştirildi"
+
+#. translators: %d: the maximum number of fields that can be validated in one
+#. request
+#: includes/validation.php:174
+msgid ""
+"ACF was unable to perform validation because too many fields were submitted. "
+"The limit is %d."
+msgstr ""
+"Çok fazla alan gönderildiği için ACF doğrulama gerçekleştiremedi. Sınır, tek "
+"bir istekte doğrulanabilecek alan sayısı olan %d değeridir."
+
+#: includes/forms/form-front.php:879
+msgid "Invalid form submission. Please refresh the page and try again."
+msgstr ""
+"Form gönderimi geçersiz. Lütfen sayfayı yeniden yükleyip yeniden deneyin."
+
+#: includes/api/api-template.php:1211
+msgid "The ACF shortcode cannot display a field inside its own value."
+msgstr "ACF kısa kodu, kendi değeri içindeki bir alanı görüntüleyemez."
+
+#: includes/api/api-template.php:1195
+msgid ""
+"The ACF shortcode cannot display this field inside another field's value."
+msgstr "ACF kısa kodu, bu alanı başka bir alanın değeri içinde görüntüleyemez."
+
+#: includes/api/api-template.php:1171
+msgid ""
+"The author of this content is not allowed to display this field with the ACF "
+"shortcode."
+msgstr ""
+"Bu içeriğin yazarının, ACF kısa koduyla bu alanı görüntülemesine izin "
+"verilmiyor."
+
+#: src/Site_Health/Site_Health.php:952
 msgid "Abilities API Support"
 msgstr "Abilities API desteği"
 
@@ -305,7 +353,7 @@ msgstr ""
 "okunabilir veya yazılabilir."
 
 #. translators: %s: the setting name
-#: includes/api/api-helpers.php:5580
+#: includes/api/api-helpers.php:5628
 msgid ""
 "The \"%s\" setting registered with the \"acf/settings/allowed_db_settings\" "
 "filter needs a callable \"sanitize_callback\". It can't be saved to the "
@@ -316,7 +364,7 @@ msgstr ""
 "kaydedilemez."
 
 #. translators: %s: the array key used for the setting
-#: includes/api/api-helpers.php:5574
+#: includes/api/api-helpers.php:5622
 msgid ""
 "Settings registered with the \"acf/settings/allowed_db_settings\" filter "
 "must be keyed by their name. The setting keyed \"%s\" can't be saved to the "
@@ -326,7 +374,7 @@ msgstr ""
 "göre anahtarlanmalıdır. \"%s\" olarak anahtarlanan ayar veri tabanına "
 "kaydedilemez."
 
-#: includes/api/api-helpers.php:5570
+#: includes/api/api-helpers.php:5618
 msgid ""
 "The \"acf/settings/allowed_db_settings\" filter must return an array of "
 "settings."
@@ -361,19 +409,19 @@ msgstr ""
 "kimliklerinde \"%3$s\" haline geldiğinden yetenekler kaydedilmedi. Bunları "
 "etkinleştirmek için anahtarlardan birini değiştirin."
 
-#: includes/api/api-helpers.php:1949
+#: includes/api/api-helpers.php:1950
 msgid "(Restricted item)"
 msgstr "(Kısıtlanmış öğe)"
 
-#: includes/api/api-helpers.php:3346
+#: includes/api/api-helpers.php:3381
 msgid "Sorry, this file could not be uploaded."
 msgstr "Üzgünüz, bu dosya yüklenemedi."
 
-#: src/Site_Health/Site_Health.php:623
+#: src/Site_Health/Site_Health.php:625
 msgid "Field Groups by Post Type"
 msgstr "Yazı tipine göre alan grupları"
 
-#: includes/api/api-helpers.php:4168
+#: includes/api/api-helpers.php:4216
 #: includes/fields/class-acf-field-image.php:468
 msgid "File must be a valid image."
 msgstr "Dosya geçerli bir görsel olmalıdır."
@@ -443,7 +491,7 @@ msgstr ""
 "güncelleyemedi. Yapılandırılan Yerel JSON kaydetme yolunun yazılabilir olup "
 "olmadığını kontrol edin."
 
-#: src/Site_Health/Site_Health.php:1030
+#: src/Site_Health/Site_Health.php:1032
 msgid "Datastore Enabled"
 msgstr "Veri deposu etkin"
 
@@ -452,17 +500,17 @@ msgid "Invalid site ID."
 msgstr "Site kimliği geçersiz."
 
 #. translators: 1: field group count, 2: post type count, 3: taxonomy count
-#: src/Site_Health/Site_Health.php:974
+#: src/Site_Health/Site_Health.php:976
 msgid "%1$d Field Groups, %2$d Custom Post Types, %3$d Taxonomies"
 msgstr "%1$d Alan grubu, %2$d Özel yazı tipi, %3$d Sınıflandırma"
 
 #. translators: 1: number of post types, 2: number of blocks using ACF schema
-#: src/Site_Health/Site_Health.php:1020
+#: src/Site_Health/Site_Health.php:1022
 msgid "%1$d Post Types, %2$d Blocks"
 msgstr "%1$d yazı tipi, %2$d blok"
 
 #. translators: %s - number of successful tasks performed
-#: src/Site_Health/Site_Health.php:984
+#: src/Site_Health/Site_Health.php:986
 msgid "%s (Successful task performed)"
 msgid_plural "%s (Successful tasks performed)"
 msgstr[0] "%s (Başarıyla gerçekleştirilen görev)"
@@ -480,7 +528,7 @@ msgstr "ACF YZ"
 msgid "ACF custom taxonomy created successfully"
 msgstr "ACF özel sınıflandırması başarıyla oluşturuldu"
 
-#: src/Site_Health/Site_Health.php:989
+#: src/Site_Health/Site_Health.php:991
 msgid "AI Actions Executed"
 msgstr "Yürütülen yapay zeka i̇şlemleri"
 
@@ -492,7 +540,7 @@ msgstr "YZ bağlam açıklaması"
 msgid "AI Description"
 msgstr "YZ açıklaması"
 
-#: src/Site_Health/Site_Health.php:996
+#: src/Site_Health/Site_Health.php:998
 msgid "AI Execution Errors"
 msgstr "Yapay zeka yürütme hataları"
 
@@ -504,11 +552,11 @@ msgstr "Yazı tipi için YZ yönergesi"
 msgid "AI Guidance for Taxonomy"
 msgstr "Sınıflandırma için YZ yönergesi"
 
-#: src/Site_Health/Site_Health.php:971
+#: src/Site_Health/Site_Health.php:973
 msgid "AI-Ready Objects"
 msgstr "YZ hazır nesneler"
 
-#: src/Settings_Page/Settings_Page.php:677 src/Site_Health/Site_Health.php:960
+#: src/Settings_Page/Settings_Page.php:677 src/Site_Health/Site_Health.php:962
 msgid "Abilities API"
 msgstr "Yetenekler API’si"
 
@@ -571,11 +619,11 @@ msgstr "%s terimini sil"
 msgid "Delete a %s term by its ID."
 msgstr "Bir %s terimini kimliğine göre sil."
 
-#: src/Site_Health/Site_Health.php:397
+#: src/Site_Health/Site_Health.php:399
 msgid "Disabled"
 msgstr "Etkisizleştirildi"
 
-#: src/Site_Health/Site_Health.php:396
+#: src/Site_Health/Site_Health.php:398
 msgid "Enabled"
 msgstr "Etkin"
 
@@ -604,11 +652,11 @@ msgstr "Sorgu parametreleriyle eşleşen %s terimlerinin listesini getir."
 msgid "Missing required parameters"
 msgstr "Gerekli parametreler eksik"
 
-#: src/Site_Health/Site_Health.php:961
+#: src/Site_Health/Site_Health.php:963
 msgid "Not available (requires WordPress 6.9+)"
 msgstr "Kullanılamıyor (WordPress 6.9 veya üstü gereklidir)"
 
-#: src/Site_Health/Site_Health.php:1017
+#: src/Site_Health/Site_Health.php:1019
 msgid "Objects with Schema Support"
 msgstr "Şema desteğine sahip nesneler"
 
@@ -636,7 +684,7 @@ msgstr ""
 msgid "Schema"
 msgstr "Şema"
 
-#: src/Site_Health/Site_Health.php:1005
+#: src/Site_Health/Site_Health.php:1007
 msgid "Schema Support"
 msgstr "Şema desteği"
 
@@ -861,7 +909,7 @@ msgstr "%s ögesini görüntüle"
 msgid "WordPress Content Discovery"
 msgstr "WordPress i̇çerik keşfi"
 
-#: src/Site_Health/Site_Health.php:881
+#: src/Site_Health/Site_Health.php:883
 msgid "Blocks Using Auto Inline Editing"
 msgstr "Otomatik satır i̇çi düzenlemeyi kullanan bloklar"
 
@@ -1012,19 +1060,19 @@ msgstr ""
 "Oluşturulan seçenekleri alan tanımındaki \"Seçenekler\" ayarına geri "
 "kaydedin."
 
-#: src/Site_Health/Site_Health.php:610
+#: src/Site_Health/Site_Health.php:612
 msgid "All Location Rules"
 msgstr "Tüm konum kuralları"
 
-#: src/Site_Health/Site_Health.php:664
+#: src/Site_Health/Site_Health.php:666
 msgid "Number of Field Groups with Blocks and Other Locations"
 msgstr "Bloklar ve diğer konumları i̇çeren alan gruplarının sayısı"
 
-#: src/Site_Health/Site_Health.php:659
+#: src/Site_Health/Site_Health.php:661
 msgid "Number of Field Groups with Multiple Block Locations"
 msgstr "Birden fazla blok konumuna sahip alan gruplarının sayısı"
 
-#: src/Site_Health/Site_Health.php:654
+#: src/Site_Health/Site_Health.php:656
 msgid "Number of Field Groups with a Single Block Location"
 msgstr "Tek bir blok konumuna sahip alan gruplarının sayısı"
 
@@ -1054,7 +1102,7 @@ msgstr "Daha fazla bilgi edinin"
 msgid "are developed and maintained by"
 msgstr "geliştiren ve bakımını yapan:"
 
-#: src/Site_Health/Site_Health.php:411
+#: src/Site_Health/Site_Health.php:413
 msgid "Update Source"
 msgstr "Kaynağı güncelle"
 
@@ -1096,7 +1144,7 @@ msgstr ""
 "Güvenlik amacıyla, bu geri çağırma işlevi, $_POST veya $_GET gibi süper "
 "küresel değişkenlere erişim imkânı olmayan özel bir bağlamda yürütülecektir."
 
-#: src/Site_Health/Site_Health.php:412
+#: src/Site_Health/Site_Health.php:414
 msgid "wordpress.org"
 msgstr "wordpress.org"
 
@@ -1119,7 +1167,7 @@ msgstr ""
 msgid "Learn more."
 msgstr "Daha fazla bilgi."
 
-#: includes/api/api-template.php:1107 src/Blocks/Bindings.php:85
+#: includes/api/api-template.php:1153 src/Blocks/Bindings.php:94
 msgid ""
 "The requested ACF field is not allowed to be output in bindings or the ACF "
 "Shortcode."
@@ -1127,7 +1175,7 @@ msgstr ""
 "İstenen ACF alanının bağlamalarda veya ACF kısa kodunda çıktı olarak "
 "verilmesine izin verilmiyor."
 
-#: src/Blocks/Bindings.php:77
+#: src/Blocks/Bindings.php:78
 msgid ""
 "The requested ACF field type does not support output in Block Bindings or "
 "the ACF shortcode."
@@ -1135,7 +1183,7 @@ msgstr ""
 "İstenen ACF alan tipi, Blok Bağlamalarında veya ACF kısa kodunda çıktı "
 "verilmesini desteklemiyor."
 
-#: includes/api/api-template.php:1099
+#: includes/api/api-template.php:1124
 msgid ""
 "The requested ACF field type does not support output in bindings or the ACF "
 "Shortcode."
@@ -1143,7 +1191,7 @@ msgstr ""
 "İstenen ACF alan tipi, bağlamalarda veya ACF kısa kodunda çıktı verilmesini "
 "desteklemiyor."
 
-#: includes/api/api-template.php:1076
+#: includes/api/api-template.php:1092
 msgid "[The ACF shortcode cannot display fields from non-public posts]"
 msgstr ""
 "[ACF kısa kodu herkese açık olmayan gönderilerdeki alanları görüntüleyemez]"
@@ -1848,7 +1896,7 @@ msgstr "ACF PRO Logosu"
 msgid "ACF PRO logo"
 msgstr "ACF PRO logosu"
 
-#: src/Site_Health/Site_Health.php:876
+#: src/Site_Health/Site_Health.php:878
 msgid "Blocks Using Post Meta"
 msgstr "Yazı metası kullanan bloklar"
 
@@ -2009,35 +2057,35 @@ msgstr "Panel simgeleri"
 msgid "Icon Picker"
 msgstr "Simge seçici"
 
-#: src/Settings_Page/Settings_Page.php:655 src/Site_Health/Site_Health.php:819
+#: src/Settings_Page/Settings_Page.php:655 src/Site_Health/Site_Health.php:821
 msgid "Light"
 msgstr "Açık"
 
-#: src/Settings_Page/Settings_Page.php:660 src/Site_Health/Site_Health.php:819
+#: src/Settings_Page/Settings_Page.php:660 src/Site_Health/Site_Health.php:821
 msgid "Standard"
 msgstr "Standart"
 
-#: src/Site_Health/Site_Health.php:504
+#: src/Site_Health/Site_Health.php:506
 msgid "Active Plugins"
 msgstr "Etkin eklentiler"
 
-#: src/Site_Health/Site_Health.php:478
+#: src/Site_Health/Site_Health.php:480
 msgid "Parent Theme"
 msgstr "Ebeveyn tema"
 
-#: src/Site_Health/Site_Health.php:467
+#: src/Site_Health/Site_Health.php:469
 msgid "Active Theme"
 msgstr "Etkin tema"
 
-#: src/Site_Health/Site_Health.php:453
+#: src/Site_Health/Site_Health.php:455
 msgid "MySQL Version"
 msgstr "MySQL sürümü"
 
-#: src/Site_Health/Site_Health.php:448
+#: src/Site_Health/Site_Health.php:450
 msgid "WordPress Version"
 msgstr "WordPress Sürümü"
 
-#: src/Site_Health/Site_Health.php:406
+#: src/Site_Health/Site_Health.php:408
 msgid "Free"
 msgstr "Ücretsiz"
 
@@ -2567,7 +2615,7 @@ msgstr "Araçlar simgesi"
 msgid "Users Icon"
 msgstr "Kullanıcı simgesi"
 
-#: src/Site_Health/Site_Health.php:897
+#: src/Site_Health/Site_Health.php:899
 msgid "Admin UI Enabled"
 msgstr "Yönetici kullanıcı arayüzü etkin"
 
@@ -2588,15 +2636,15 @@ msgstr ""
 msgid "Array"
 msgstr "Dizi"
 
-#: src/Site_Health/Site_Health.php:888
+#: src/Site_Health/Site_Health.php:890
 msgid "Block Preloading Enabled"
 msgstr "Blok ön yükleme etkin"
 
-#: src/Site_Health/Site_Health.php:871
+#: src/Site_Health/Site_Health.php:873
 msgid "Blocks Per ACF Block Version"
 msgstr "Her bir ACF blok sürümü için bloklar"
 
-#: src/Site_Health/Site_Health.php:866
+#: src/Site_Health/Site_Health.php:868
 msgid "Blocks Per API Version"
 msgstr "Her bir API sürümü için bloklar"
 
@@ -2612,19 +2660,19 @@ msgstr "Ortam kütüphanesinnde simgeyi değiştirmek için tıklayın"
 msgid "Dismiss permanently"
 msgstr "Kalıcı olarak kapat"
 
-#: src/Site_Health/Site_Health.php:565
+#: src/Site_Health/Site_Health.php:567
 msgid "Field Groups Enabled for GraphQL"
 msgstr "GraphQL için alan grupları etkinleştirildi"
 
-#: src/Site_Health/Site_Health.php:552
+#: src/Site_Health/Site_Health.php:554
 msgid "Field Groups Enabled for REST API"
 msgstr "REST API için alan grupları etkinleştirildi"
 
-#: src/Site_Health/Site_Health.php:913
+#: src/Site_Health/Site_Health.php:915
 msgid "Field Settings Tabs Enabled"
 msgstr "Saha ayarları sekmeleri etkin"
 
-#: src/Site_Health/Site_Health.php:905
+#: src/Site_Health/Site_Health.php:907
 msgid "Field Type Modal Enabled"
 msgstr "Alan türü modali etkin"
 
@@ -2632,31 +2680,31 @@ msgstr "Alan türü modali etkin"
 msgid "Instructions for content editors. Shown when submitting data."
 msgstr "İçerik düzenleyicileri için talimatlar. Veri gönderirken gösterilir."
 
-#: src/Site_Health/Site_Health.php:458
+#: src/Site_Health/Site_Health.php:460
 msgid "Is Multisite"
 msgstr "Çoklu site mi"
 
-#: src/Site_Health/Site_Health.php:942
+#: src/Site_Health/Site_Health.php:944
 msgid "JSON Load Paths"
 msgstr "JSON yükleme yolları"
 
-#: src/Site_Health/Site_Health.php:936
+#: src/Site_Health/Site_Health.php:938
 msgid "JSON Save Paths"
 msgstr "JSON kaydetme yolları"
 
-#: src/Site_Health/Site_Health.php:417
+#: src/Site_Health/Site_Health.php:419
 msgid "License Activated"
 msgstr "Lisans etkinleştirildi"
 
-#: src/Site_Health/Site_Health.php:433
+#: src/Site_Health/Site_Health.php:435
 msgid "License Status"
 msgstr "Lisans durumu"
 
-#: src/Site_Health/Site_Health.php:428
+#: src/Site_Health/Site_Health.php:430
 msgid "License Type"
 msgstr "Lisans türü"
 
-#: src/Site_Health/Site_Health.php:423
+#: src/Site_Health/Site_Health.php:425
 msgid "Licensed URL"
 msgstr "Lisanslanan web adresi"
 
@@ -2664,79 +2712,79 @@ msgstr "Lisanslanan web adresi"
 msgid "No results found for that search term"
 msgstr "Bu arama terimi için sonuç bulunamadı"
 
-#: src/Site_Health/Site_Health.php:692
+#: src/Site_Health/Site_Health.php:694
 msgid "Number of Fields by Field Type"
 msgstr "Alan türüne göre alan sayısı"
 
-#: src/Site_Health/Site_Health.php:697
+#: src/Site_Health/Site_Health.php:699
 msgid "Number of Third Party Fields by Field Type"
 msgstr "Alan türüne göre üçüncü taraf alanlarının sayısı"
 
-#: src/Site_Health/Site_Health.php:761
+#: src/Site_Health/Site_Health.php:763
 msgid "Options Pages UI Enabled"
 msgstr "Seçenekler sayfaları UI etkin"
 
-#: src/Site_Health/Site_Health.php:405
+#: src/Site_Health/Site_Health.php:407
 msgid "Plugin Type"
 msgstr "Eklenti tipi"
 
-#: src/Site_Health/Site_Health.php:400
+#: src/Site_Health/Site_Health.php:402
 msgid "Plugin Version"
 msgstr "Eklenti sürümü"
 
-#: src/Site_Health/Site_Health.php:704
+#: src/Site_Health/Site_Health.php:706
 msgid "Post Types and Taxonomies Enabled"
 msgstr "Yazı tipleri ve taksonomiler etkinleştirildi"
 
-#: src/Settings_Page/Settings_Page.php:651 src/Site_Health/Site_Health.php:818
+#: src/Settings_Page/Settings_Page.php:651 src/Site_Health/Site_Health.php:820
 msgid "REST API Format"
 msgstr "REST API biçimi"
 
-#: src/Site_Health/Site_Health.php:830
+#: src/Site_Health/Site_Health.php:832
 msgid "Registered ACF Blocks"
 msgstr "Kayıtlı ACF blokları"
 
-#: src/Site_Health/Site_Health.php:927
+#: src/Site_Health/Site_Health.php:929
 msgid "Registered ACF Forms"
 msgstr "Kayıtlı ACF formları"
 
-#: src/Site_Health/Site_Health.php:540
+#: src/Site_Health/Site_Health.php:542
 msgid "Registered Field Groups (JSON)"
 msgstr "Kayıtlı alan grupları (JSON)"
 
-#: src/Site_Health/Site_Health.php:528
+#: src/Site_Health/Site_Health.php:530
 msgid "Registered Field Groups (PHP)"
 msgstr "Kayıtlı alan grupları (PHP)"
 
-#: src/Site_Health/Site_Health.php:516
+#: src/Site_Health/Site_Health.php:518
 msgid "Registered Field Groups (UI)"
 msgstr "Kayıtlı alan grupları (UI)"
 
-#: src/Site_Health/Site_Health.php:796
+#: src/Site_Health/Site_Health.php:798
 msgid "Registered Options Pages (JSON)"
 msgstr "Kayıtlı seçenekler sayfaları (JSON)"
 
-#: src/Site_Health/Site_Health.php:810
+#: src/Site_Health/Site_Health.php:812
 msgid "Registered Options Pages (PHP)"
 msgstr "Kayıtlı seçenekler sayfaları (PHP)"
 
-#: src/Site_Health/Site_Health.php:791
+#: src/Site_Health/Site_Health.php:793
 msgid "Registered Options Pages (UI)"
 msgstr "Kayıtlı seçenekler sayfaları (UI)"
 
-#: src/Site_Health/Site_Health.php:729
+#: src/Site_Health/Site_Health.php:731
 msgid "Registered Post Types (JSON)"
 msgstr "Kayıtlı yazı tipleri (JSON)"
 
-#: src/Site_Health/Site_Health.php:717
+#: src/Site_Health/Site_Health.php:719
 msgid "Registered Post Types (UI)"
 msgstr "Kayıtlı yazı tipleri (UI)"
 
-#: src/Site_Health/Site_Health.php:753
+#: src/Site_Health/Site_Health.php:755
 msgid "Registered Taxonomies (JSON)"
 msgstr "Kayıtlı taksonomiler (JSON)"
 
-#: src/Site_Health/Site_Health.php:741
+#: src/Site_Health/Site_Health.php:743
 msgid "Registered Taxonomies (UI)"
 msgstr "Kayıtlı taksonomiler (UI)"
 
@@ -2748,7 +2796,7 @@ msgstr "Arama simgeleri..."
 msgid "Select where content editors can choose the icon from."
 msgstr "İçerik editörlerinin simgeyi nereden seçebileceğini seçin."
 
-#: src/Site_Health/Site_Health.php:921
+#: src/Site_Health/Site_Health.php:923
 msgid "Shortcode Enabled"
 msgstr "Kısa kod etkin"
 
@@ -2761,7 +2809,7 @@ msgstr "Simge için dönüş biçimini belirtin. %s"
 msgid "String"
 msgstr "Dize"
 
-#: src/Site_Health/Site_Health.php:441
+#: src/Site_Health/Site_Health.php:443
 msgid "Subscription Expiry Date"
 msgstr "Abonelik sona erme tarihi"
 
@@ -2781,7 +2829,7 @@ msgstr ""
 msgid "The currently selected image preview"
 msgstr "Seçili görselin önizlemesi"
 
-#: src/Site_Health/Site_Health.php:369
+#: src/Site_Health/Site_Health.php:371
 msgid ""
 "This section contains debug information about your ACF configuration which "
 "can be useful to provide to support."
@@ -3294,7 +3342,7 @@ msgstr "Alan yok"
 
 #: includes/fields/class-acf-field-page_link.php:484
 #: includes/fields/class-acf-field-post_object.php:396
-#: includes/fields/class-acf-field-relationship.php:622
+#: includes/fields/class-acf-field-relationship.php:627
 msgid "Any post status"
 msgstr "Herhangi bir yazı durumu"
 
@@ -3541,7 +3589,7 @@ msgstr "Maskelenmiş bir alan kullanarak parola sağlamaya yönelik bir giriş."
 
 #: includes/fields/class-acf-field-page_link.php:476
 #: includes/fields/class-acf-field-post_object.php:388
-#: includes/fields/class-acf-field-relationship.php:614
+#: includes/fields/class-acf-field-relationship.php:619
 msgid "Filter by Post Status"
 msgstr "Yazı durumuna göre filtrele"
 
@@ -3728,7 +3776,7 @@ msgid "Clone"
 msgstr "Çoğalt"
 
 #: includes/admin/views/global/navigation.php:99 includes/fields.php:341
-#: src/Settings_Page/Settings_Page.php:525 src/Site_Health/Site_Health.php:406
+#: src/Settings_Page/Settings_Page.php:525 src/Site_Health/Site_Health.php:408
 msgid "PRO"
 msgstr "PRO"
 
@@ -4248,7 +4296,7 @@ msgid "%s post type updated"
 msgstr "%s yazı tipi güncellendi"
 
 #: includes/admin/admin.php:56 includes/admin/admin.php:405
-#: src/Site_Health/Site_Health.php:368
+#: src/Site_Health/Site_Health.php:370
 msgid "ACF"
 msgstr "ACF"
 
@@ -4505,12 +4553,12 @@ msgstr ""
 "Bu yazı türü kaydedilemedi çünkü anahtarı başka bir eklenti veya tema "
 "tarafından kaydedilen başka bir yazı türü tarafından kullanılıyor."
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:239
+#: includes/admin/tools/class-acf-admin-tool-import.php:242
 msgid "Nothing from Custom Post Type UI plugin selected for import."
 msgstr ""
 "Custom Post Type UI eklentisinden içe aktarmak için hiçbir şey seçilmedi."
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:250
+#: includes/admin/tools/class-acf-admin-tool-import.php:253
 msgid "Failed to import post types."
 msgstr "Yazı türleri içeri aktarılamadı."
 
@@ -4648,15 +4696,15 @@ msgstr ""
 msgid "Browse Fields"
 msgstr "Alanlara Göz At"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:298
+#: includes/admin/tools/class-acf-admin-tool-import.php:301
 msgid "Nothing to import"
 msgstr "İçeri aktarılacak bir şey yok"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:293
+#: includes/admin/tools/class-acf-admin-tool-import.php:296
 msgid ". The Custom Post Type UI plugin can be deactivated."
 msgstr ". Custom Post Type UI eklentisi etkisizleştirilebilir."
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:268
+#: includes/admin/tools/class-acf-admin-tool-import.php:271
 msgid "Failed to import taxonomies."
 msgstr "Sınıflandırmalar içeri aktarılamadı."
 
@@ -5583,7 +5631,7 @@ msgstr ""
 "Bu öge kaydedilemedi çünkü anahtarı başka bir eklenti veya tema tarafından "
 "kaydedilen başka bir öge tarafından kullanılıyor."
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:215
+#: includes/admin/tools/class-acf-admin-tool-import.php:218
 msgid "Imported 1 item"
 msgid_plural "Imported %s items"
 msgstr[0] "Bir öge içeri aktarıldı"
@@ -5596,7 +5644,7 @@ msgstr[0] "Bir öge dışa aktarıldı."
 msgstr[1] "%s öge dışa aktarıldı."
 
 #. translators: %d - number of items imported from CPTUI
-#: includes/admin/tools/class-acf-admin-tool-import.php:284
+#: includes/admin/tools/class-acf-admin-tool-import.php:287
 msgid "Imported %d item from Custom Post Type UI -"
 msgid_plural "Imported %d items from Custom Post Type UI -"
 msgstr[0] "Custom Post Type UI'dan %d öge içe aktarıldı -"
@@ -5991,7 +6039,7 @@ msgid_plural "%s field groups activated."
 msgstr[0] "Alan grubu kaydedildi."
 msgstr[1] "%s alan grubu kaydedildi."
 
-#: acf.php:586 includes/admin/admin-internal-post-type-list.php:264
+#: acf.php:598 includes/admin/admin-internal-post-type-list.php:264
 #: includes/admin/post-types/admin-field-group.php:304
 #: includes/admin/post-types/admin-post-type.php:283
 #: includes/admin/post-types/admin-taxonomy.php:285
@@ -6003,7 +6051,7 @@ msgstr "Devre dışı"
 msgid "Move field group to trash?"
 msgstr "Alan grubu çöp kutusuna taşınsın mı?"
 
-#: acf.php:644
+#: acf.php:656
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields PRO."
@@ -6012,7 +6060,7 @@ msgstr ""
 "olmamalıdır. Advanced Custom Fields PRO eklentisini otomatik olarak devre "
 "dışı bıraktık."
 
-#: acf.php:642
+#: acf.php:654
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields."
@@ -6322,7 +6370,7 @@ msgstr "Geçersiz nonce."
 msgid "Error loading field."
 msgstr "Alan yükleme sırasında hata."
 
-#: includes/forms/form-user.php:404
+#: includes/forms/form-user.php:430
 msgid "<strong>Error</strong>: %s"
 msgstr "<strong>Hata</strong>: %s"
 
@@ -6453,7 +6501,7 @@ msgstr "Tüm %s biçimleri"
 msgid "Attachment"
 msgstr "Eklenti"
 
-#: includes/validation.php:335
+#: includes/validation.php:443
 msgid "%s value is required"
 msgstr "%s değeri gerekli"
 
@@ -6952,7 +7000,7 @@ msgstr "Boş"
 
 #: includes/admin/post-types/admin-field-group.php:97
 #: includes/class-acf-internal-post-type.php:745
-#: includes/post-types/class-acf-field-group.php:361
+#: includes/post-types/class-acf-field-group.php:366
 msgid "copy"
 msgstr "kopyala"
 
@@ -7057,19 +7105,19 @@ msgstr "Bilinmeyen"
 msgid "Field type does not exist"
 msgstr "Var olmayan alan tipi"
 
-#: includes/forms/form-front.php:235
+#: includes/forms/form-front.php:245
 msgid "Spam Detected"
 msgstr "İstenmeyen tespit edildi"
 
-#: includes/forms/form-front.php:118
+#: includes/forms/form-front.php:122
 msgid "Post updated"
 msgstr "Yazı güncellendi"
 
-#: includes/forms/form-front.php:117
+#: includes/forms/form-front.php:121
 msgid "Update"
 msgstr "Güncelleme"
 
-#: includes/forms/form-front.php:78
+#: includes/forms/form-front.php:82
 msgid "Validate Email"
 msgstr "E-postayı doğrula"
 
@@ -7127,8 +7175,8 @@ msgstr "%d alan dikkatinizi gerektiriyor"
 msgid "1 field requires attention"
 msgstr "1 alan dikkatinizi gerektiriyor"
 
-#: includes/assets.php:376 includes/validation.php:269
-#: includes/validation.php:277
+#: includes/assets.php:376 includes/validation.php:377
+#: includes/validation.php:385
 msgid "Validation failed"
 msgstr "Doğrulama başarısız"
 
@@ -7168,35 +7216,35 @@ msgid "The changes you made will be lost if you navigate away from this page"
 msgstr ""
 "Bu sayfadan başka bir sayfaya geçerseniz yaptığınız değişiklikler kaybolacak"
 
-#: includes/api/api-helpers.php:4335
+#: includes/api/api-helpers.php:4383
 msgid "File type must be %s."
 msgstr "Dosya tipi %s olmalı."
 
-#: includes/api/api-helpers.php:4308
+#: includes/api/api-helpers.php:4356
 msgid "File size must not exceed %s."
 msgstr "Dosya boyutu %s boyutunu geçmemeli."
 
-#: includes/api/api-helpers.php:4304
+#: includes/api/api-helpers.php:4352
 msgid "File size must be at least %s."
 msgstr "Dosya boyutu en az %s olmalı."
 
-#: includes/api/api-helpers.php:4291
+#: includes/api/api-helpers.php:4339
 msgid "Image height must not exceed %dpx."
 msgstr "Görsel yüksekliği %dpx değerini geçmemeli."
 
-#: includes/api/api-helpers.php:4287
+#: includes/api/api-helpers.php:4335
 msgid "Image height must be at least %dpx."
 msgstr "Görsel yüksekliği en az %dpx olmalı."
 
-#: includes/api/api-helpers.php:4275
+#: includes/api/api-helpers.php:4323
 msgid "Image width must not exceed %dpx."
 msgstr "Görsel genişliği %dpx değerini geçmemeli."
 
-#: includes/api/api-helpers.php:4271
+#: includes/api/api-helpers.php:4319
 msgid "Image width must be at least %dpx."
 msgstr "Görsel genişliği en az %dpx olmalı."
 
-#: includes/api/api-helpers.php:1787 includes/api/api-term.php:149
+#: includes/api/api-helpers.php:1788 includes/api/api-term.php:149
 msgid "(no title)"
 msgstr "(başlık yok)"
 
@@ -7266,94 +7314,94 @@ msgstr "Arşivler"
 msgid "Page Link"
 msgstr "Sayfa bağlantısı"
 
-#: includes/fields/class-acf-field-taxonomy.php:902
+#: includes/fields/class-acf-field-taxonomy.php:1137
 #: includes/locations/class-acf-location-user-form.php:81
 msgid "Add"
 msgstr "Ekle"
 
 #: includes/admin/views/acf-field-group/fields.php:63
-#: includes/fields/class-acf-field-taxonomy.php:872
+#: includes/fields/class-acf-field-taxonomy.php:1107
 msgid "Name"
 msgstr "Bağlantı ismi"
 
-#: includes/fields/class-acf-field-taxonomy.php:857
+#: includes/fields/class-acf-field-taxonomy.php:1092
 msgid "%s added"
 msgstr "%s eklendi"
 
-#: includes/fields/class-acf-field-taxonomy.php:821
+#: includes/fields/class-acf-field-taxonomy.php:1056
 msgid "%s already exists"
 msgstr "%s zaten mevcut"
 
-#: includes/fields/class-acf-field-taxonomy.php:809
+#: includes/fields/class-acf-field-taxonomy.php:1044
 msgid "User unable to add new %s"
 msgstr "Kullanıcı yeni %s ekleyemiyor"
 
-#: includes/fields/class-acf-field-taxonomy.php:696
+#: includes/fields/class-acf-field-taxonomy.php:931
 msgid "Term ID"
 msgstr "Terim no"
 
-#: includes/fields/class-acf-field-taxonomy.php:695
+#: includes/fields/class-acf-field-taxonomy.php:930
 msgid "Term Object"
 msgstr "Terim nesnesi"
 
-#: includes/fields/class-acf-field-taxonomy.php:680
+#: includes/fields/class-acf-field-taxonomy.php:915
 msgid "Load value from posts terms"
 msgstr "Yazının terimlerinden değerleri yükle"
 
-#: includes/fields/class-acf-field-taxonomy.php:679
+#: includes/fields/class-acf-field-taxonomy.php:914
 msgid "Load Terms"
 msgstr "Terimleri yükle"
 
-#: includes/fields/class-acf-field-taxonomy.php:669
+#: includes/fields/class-acf-field-taxonomy.php:904
 msgid "Connect selected terms to the post"
 msgstr "Seçilmiş terimleri yazıya bağla"
 
-#: includes/fields/class-acf-field-taxonomy.php:668
+#: includes/fields/class-acf-field-taxonomy.php:903
 msgid "Save Terms"
 msgstr "Terimleri kaydet"
 
-#: includes/fields/class-acf-field-taxonomy.php:658
+#: includes/fields/class-acf-field-taxonomy.php:893
 msgid "Allow new terms to be created whilst editing"
 msgstr "Düzenlenirken yeni terimlerin oluşabilmesine izin ver"
 
-#: includes/fields/class-acf-field-taxonomy.php:657
+#: includes/fields/class-acf-field-taxonomy.php:892
 msgid "Create Terms"
 msgstr "Terimleri oluştur"
 
-#: includes/fields/class-acf-field-taxonomy.php:716
+#: includes/fields/class-acf-field-taxonomy.php:951
 msgid "Radio Buttons"
 msgstr "Tekli seçim"
 
-#: includes/fields/class-acf-field-taxonomy.php:715
+#: includes/fields/class-acf-field-taxonomy.php:950
 msgid "Single Value"
 msgstr "Tek değer"
 
-#: includes/fields/class-acf-field-taxonomy.php:713
+#: includes/fields/class-acf-field-taxonomy.php:948
 msgid "Multi Select"
 msgstr "Çoklu seçim"
 
 #: includes/fields/class-acf-field-checkbox.php:44
-#: includes/fields/class-acf-field-taxonomy.php:712
+#: includes/fields/class-acf-field-taxonomy.php:947
 msgid "Checkbox"
 msgstr "İşaret kutusu"
 
-#: includes/fields/class-acf-field-taxonomy.php:711
+#: includes/fields/class-acf-field-taxonomy.php:946
 msgid "Multiple Values"
 msgstr "Çoklu değer"
 
-#: includes/fields/class-acf-field-taxonomy.php:706
+#: includes/fields/class-acf-field-taxonomy.php:941
 msgid "Select the appearance of this field"
 msgstr "Bu alanın görünümünü seçin"
 
-#: includes/fields/class-acf-field-taxonomy.php:705
+#: includes/fields/class-acf-field-taxonomy.php:940
 msgid "Appearance"
 msgstr "Görünüm"
 
-#: includes/fields/class-acf-field-taxonomy.php:647
+#: includes/fields/class-acf-field-taxonomy.php:882
 msgid "Select the taxonomy to be displayed"
 msgstr "Görüntülenecek taksonomiyi seçin"
 
-#: includes/fields/class-acf-field-taxonomy.php:602
+#: includes/fields/class-acf-field-taxonomy.php:837
 msgctxt "No Terms"
 msgid "No %s"
 msgstr "%s yok"
@@ -7540,7 +7588,7 @@ msgid "One result is available, press enter to select it."
 msgstr "Bir sonuç bulundu, seçmek için enter tuşuna basın."
 
 #: includes/fields/class-acf-field-select.php:25
-#: includes/fields/class-acf-field-taxonomy.php:717
+#: includes/fields/class-acf-field-taxonomy.php:952
 msgctxt "noun"
 msgid "Select"
 msgstr "Seçim"
@@ -7694,19 +7742,19 @@ msgstr "Sekme"
 msgid "Value must be a valid URL"
 msgstr "Değer geçerli bir web adresi olmalı"
 
-#: includes/fields/class-acf-field-link.php:162
+#: includes/fields/class-acf-field-link.php:166
 msgid "Link URL"
 msgstr "Bağlantı adresi"
 
-#: includes/fields/class-acf-field-link.php:161
+#: includes/fields/class-acf-field-link.php:165
 msgid "Link Array"
 msgstr "Bağlantı dizisi"
 
-#: includes/fields/class-acf-field-link.php:133
+#: includes/fields/class-acf-field-link.php:137
 msgid "Opens in a new window/tab"
 msgstr "Yeni pencerede/sekmede açılır"
 
-#: includes/fields/class-acf-field-link.php:128
+#: includes/fields/class-acf-field-link.php:132
 msgid "Select Link"
 msgstr "Bağlantı seç"
 
@@ -7807,36 +7855,36 @@ msgstr "Tuş grubu"
 
 #: includes/fields/class-acf-field-page_link.php:289
 #: includes/fields/class-acf-field-post_object.php:273
-#: includes/fields/class-acf-field-taxonomy.php:890
+#: includes/fields/class-acf-field-taxonomy.php:1125
 msgid "Parent"
 msgstr "Ana"
 
-#: includes/fields/class-acf-field-wysiwyg.php:376
+#: includes/fields/class-acf-field-wysiwyg.php:372
 msgid "TinyMCE will not be initialized until field is clicked"
 msgstr "Alan tıklanana kadar TinyMCE hazırlanmayacaktır"
 
-#: includes/fields/class-acf-field-wysiwyg.php:348
+#: includes/fields/class-acf-field-wysiwyg.php:344
 msgid "Toolbar"
 msgstr "Araç çubuğu"
 
-#: includes/fields/class-acf-field-wysiwyg.php:339
+#: includes/fields/class-acf-field-wysiwyg.php:335
 msgid "Visual Only"
 msgstr "Sadece görsel"
 
-#: includes/fields/class-acf-field-wysiwyg.php:338
+#: includes/fields/class-acf-field-wysiwyg.php:334
 msgid "Visual & Text"
 msgstr "Görsel ve metin"
 
-#: includes/fields/class-acf-field-wysiwyg.php:277
+#: includes/fields/class-acf-field-wysiwyg.php:273
 msgid "Click to initialize TinyMCE"
 msgstr "TinyMCE hazırlamak için tıklayın"
 
-#: includes/fields/class-acf-field-wysiwyg.php:271
+#: includes/fields/class-acf-field-wysiwyg.php:267
 msgctxt "Name for the Text editor tab (formerly HTML)"
 msgid "Text"
 msgstr "Metin"
 
-#: includes/fields/class-acf-field-wysiwyg.php:270
+#: includes/fields/class-acf-field-wysiwyg.php:266
 msgid "Visual"
 msgstr "Görsel"
 
@@ -7857,7 +7905,7 @@ msgstr "Karakter limiti"
 
 #: includes/fields/class-acf-field-email.php:153
 #: includes/fields/class-acf-field-number.php:203
-#: includes/fields/class-acf-field-password.php:104
+#: includes/fields/class-acf-field-password.php:106
 #: includes/fields/class-acf-field-range.php:237
 #: includes/fields/class-acf-field-text.php:165
 msgid "Appears after the input"
@@ -7865,7 +7913,7 @@ msgstr "Girdi alanından sonra görünür"
 
 #: includes/fields/class-acf-field-email.php:152
 #: includes/fields/class-acf-field-number.php:202
-#: includes/fields/class-acf-field-password.php:103
+#: includes/fields/class-acf-field-password.php:105
 #: includes/fields/class-acf-field-range.php:236
 #: includes/fields/class-acf-field-text.php:164
 msgid "Append"
@@ -7873,7 +7921,7 @@ msgstr "Sonuna ekle"
 
 #: includes/fields/class-acf-field-email.php:143
 #: includes/fields/class-acf-field-number.php:193
-#: includes/fields/class-acf-field-password.php:94
+#: includes/fields/class-acf-field-password.php:96
 #: includes/fields/class-acf-field-range.php:227
 #: includes/fields/class-acf-field-text.php:155
 msgid "Appears before the input"
@@ -7881,7 +7929,7 @@ msgstr "Girdi alanından önce görünür"
 
 #: includes/fields/class-acf-field-email.php:142
 #: includes/fields/class-acf-field-number.php:192
-#: includes/fields/class-acf-field-password.php:93
+#: includes/fields/class-acf-field-password.php:95
 #: includes/fields/class-acf-field-range.php:226
 #: includes/fields/class-acf-field-text.php:154
 msgid "Prepend"
@@ -7889,7 +7937,7 @@ msgstr "Önüne ekle"
 
 #: includes/fields/class-acf-field-email.php:133
 #: includes/fields/class-acf-field-number.php:173
-#: includes/fields/class-acf-field-password.php:84
+#: includes/fields/class-acf-field-password.php:86
 #: includes/fields/class-acf-field-text.php:145
 #: includes/fields/class-acf-field-textarea.php:155
 #: includes/fields/class-acf-field-url.php:114
@@ -7898,7 +7946,7 @@ msgstr "Girdi alanının içinde görünür"
 
 #: includes/fields/class-acf-field-email.php:132
 #: includes/fields/class-acf-field-number.php:172
-#: includes/fields/class-acf-field-password.php:83
+#: includes/fields/class-acf-field-password.php:85
 #: includes/fields/class-acf-field-text.php:144
 #: includes/fields/class-acf-field-textarea.php:154
 #: includes/fields/class-acf-field-url.php:113
@@ -7913,7 +7961,7 @@ msgstr "Yer tutucu metin"
 #: includes/fields/class-acf-field-text.php:105
 #: includes/fields/class-acf-field-textarea.php:103
 #: includes/fields/class-acf-field-url.php:94
-#: includes/fields/class-acf-field-wysiwyg.php:301
+#: includes/fields/class-acf-field-wysiwyg.php:297
 msgid "Appears when creating a new post"
 msgstr "Yeni bir yazı oluştururken görünür"
 
@@ -7922,88 +7970,88 @@ msgid "Text"
 msgstr "Metin"
 
 #: includes/fields/class-acf-field-post_object.php:424
-#: includes/fields/class-acf-field-relationship.php:665
+#: includes/fields/class-acf-field-relationship.php:670
 msgid "Post ID"
 msgstr "Yazı ID"
 
 #: includes/fields/class-acf-field-post_object.php:24
 #: includes/fields/class-acf-field-post_object.php:423
-#: includes/fields/class-acf-field-relationship.php:664
+#: includes/fields/class-acf-field-relationship.php:669
 msgid "Post Object"
 msgstr "Yazı nesnesi"
 
-#: includes/fields/class-acf-field-relationship.php:697
+#: includes/fields/class-acf-field-relationship.php:702
 msgid "Maximum Posts"
 msgstr "En fazla yazı"
 
-#: includes/fields/class-acf-field-relationship.php:687
+#: includes/fields/class-acf-field-relationship.php:692
 msgid "Minimum Posts"
 msgstr "En az gönderi"
 
 #: includes/admin/views/acf-field-group/options.php:196
 #: includes/admin/views/acf-post-type/advanced-settings.php:36
-#: includes/fields/class-acf-field-relationship.php:722
+#: includes/fields/class-acf-field-relationship.php:727
 msgid "Featured Image"
 msgstr "Öne çıkan görsel"
 
-#: includes/fields/class-acf-field-relationship.php:718
+#: includes/fields/class-acf-field-relationship.php:723
 msgid "Selected elements will be displayed in each result"
 msgstr "Her sonuç içinde seçilmiş elemanlar görüntülenir"
 
-#: includes/fields/class-acf-field-relationship.php:717
+#: includes/fields/class-acf-field-relationship.php:722
 msgid "Elements"
 msgstr "Elemanlar"
 
-#: includes/fields/class-acf-field-relationship.php:651
+#: includes/fields/class-acf-field-relationship.php:656
 #: includes/fields/class-acf-field-taxonomy.php:29
-#: includes/fields/class-acf-field-taxonomy.php:646
+#: includes/fields/class-acf-field-taxonomy.php:881
 #: includes/locations/class-acf-location-taxonomy.php:31
 msgid "Taxonomy"
 msgstr "Etiketleme"
 
-#: includes/fields/class-acf-field-relationship.php:650
+#: includes/fields/class-acf-field-relationship.php:655
 #: includes/locations/class-acf-location-post-type.php:31
 #: includes/post-types/class-acf-post-type.php:101
 msgid "Post Type"
 msgstr "Yazı tipi"
 
-#: includes/fields/class-acf-field-relationship.php:644
+#: includes/fields/class-acf-field-relationship.php:649
 msgid "Filters"
 msgstr "Filtreler"
 
 #: includes/fields/class-acf-field-page_link.php:499
 #: includes/fields/class-acf-field-post_object.php:411
-#: includes/fields/class-acf-field-relationship.php:637
+#: includes/fields/class-acf-field-relationship.php:642
 msgid "All taxonomies"
 msgstr "Tüm taksonomiler"
 
 #: includes/fields/class-acf-field-page_link.php:491
 #: includes/fields/class-acf-field-post_object.php:403
-#: includes/fields/class-acf-field-relationship.php:629
+#: includes/fields/class-acf-field-relationship.php:634
 msgid "Filter by Taxonomy"
 msgstr "Taksonomiye göre filtre"
 
 #: includes/fields/class-acf-field-page_link.php:469
 #: includes/fields/class-acf-field-post_object.php:381
-#: includes/fields/class-acf-field-relationship.php:607
+#: includes/fields/class-acf-field-relationship.php:612
 msgid "All post types"
 msgstr "Tüm yazı tipleri"
 
 #: includes/fields/class-acf-field-page_link.php:461
 #: includes/fields/class-acf-field-post_object.php:373
-#: includes/fields/class-acf-field-relationship.php:599
+#: includes/fields/class-acf-field-relationship.php:604
 msgid "Filter by Post Type"
 msgstr "Yazı tipine göre filtre"
 
-#: includes/fields/class-acf-field-relationship.php:499
+#: includes/fields/class-acf-field-relationship.php:504
 msgid "Search..."
 msgstr "Ara..."
 
-#: includes/fields/class-acf-field-relationship.php:429
+#: includes/fields/class-acf-field-relationship.php:434
 msgid "Select taxonomy"
 msgstr "Taksonomi seç"
 
-#: includes/fields/class-acf-field-relationship.php:421
+#: includes/fields/class-acf-field-relationship.php:426
 msgid "Select post type"
 msgstr "Yazı tipi seç"
 
@@ -8094,7 +8142,7 @@ msgstr "Görsel dizisi"
 #: includes/fields/class-acf-field-button-group.php:185
 #: includes/fields/class-acf-field-checkbox.php:371
 #: includes/fields/class-acf-field-file.php:213
-#: includes/fields/class-acf-field-link.php:156
+#: includes/fields/class-acf-field-link.php:160
 #: includes/fields/class-acf-field-radio.php:218
 msgid "Specify the returned value on front end"
 msgstr "Ön yüzden dönecek değeri belirleyin"
@@ -8102,9 +8150,9 @@ msgstr "Ön yüzden dönecek değeri belirleyin"
 #: includes/fields/class-acf-field-button-group.php:184
 #: includes/fields/class-acf-field-checkbox.php:370
 #: includes/fields/class-acf-field-file.php:212
-#: includes/fields/class-acf-field-link.php:155
+#: includes/fields/class-acf-field-link.php:159
 #: includes/fields/class-acf-field-radio.php:217
-#: includes/fields/class-acf-field-taxonomy.php:690
+#: includes/fields/class-acf-field-taxonomy.php:925
 msgid "Return Value"
 msgstr "Dönüş değeri"
 
@@ -8118,7 +8166,7 @@ msgstr "Resim seçilmedi"
 
 #: includes/assets.php:358 includes/fields/class-acf-field-file.php:161
 #: includes/fields/class-acf-field-image.php:154
-#: includes/fields/class-acf-field-link.php:133
+#: includes/fields/class-acf-field-link.php:137
 msgid "Remove"
 msgstr "Kaldır"
 
@@ -8264,7 +8312,7 @@ msgstr "Stilize edilmiş kullanıcı arabirimi"
 #: includes/fields/class-acf-field-textarea.php:102
 #: includes/fields/class-acf-field-true_false.php:144
 #: includes/fields/class-acf-field-url.php:93
-#: includes/fields/class-acf-field-wysiwyg.php:300
+#: includes/fields/class-acf-field-wysiwyg.php:296
 msgid "Default Value"
 msgstr "Varsayılan değer"
 
@@ -8375,7 +8423,7 @@ msgstr "Tema işlevlerinden dönen biçim"
 #: includes/fields/class-acf-field-icon_picker.php:298
 #: includes/fields/class-acf-field-image.php:210
 #: includes/fields/class-acf-field-post_object.php:418
-#: includes/fields/class-acf-field-relationship.php:659
+#: includes/fields/class-acf-field-relationship.php:664
 #: includes/fields/class-acf-field-select.php:371
 #: includes/fields/class-acf-field-time_picker.php:130
 #: includes/fields/class-acf-field-user.php:104
@@ -8407,77 +8455,77 @@ msgstr "Gösterim biçimi"
 msgid "Time Picker"
 msgstr "Zaman seçici"
 
-#: acf.php:553
+#: acf.php:565
 msgid "No Fields found in Trash"
 msgstr "Çöpte alan bulunamadı"
 
-#: acf.php:552
+#: acf.php:564
 msgid "No Fields found"
 msgstr "Hiç alan bulunamadı"
 
-#: acf.php:551
+#: acf.php:563
 msgid "Search Fields"
 msgstr "Alanlarda ara"
 
-#: acf.php:550
+#: acf.php:562
 msgid "View Field"
 msgstr "Alanı görüntüle"
 
-#: acf.php:549 includes/admin/views/acf-field-group/fields.php:124
+#: acf.php:561 includes/admin/views/acf-field-group/fields.php:124
 msgid "New Field"
 msgstr "Yeni alan"
 
-#: acf.php:548
+#: acf.php:560
 msgid "Edit Field"
 msgstr "Alanı düzenle"
 
-#: acf.php:547
+#: acf.php:559
 msgid "Add New Field"
 msgstr "Yeni elan ekle"
 
-#: acf.php:545
+#: acf.php:557
 msgid "Field"
 msgstr "Alan"
 
-#: acf.php:544 includes/admin/post-types/admin-field-group.php:179
+#: acf.php:556 includes/admin/post-types/admin-field-group.php:179
 #: includes/admin/post-types/admin-field-groups.php:98
 #: includes/admin/views/acf-field-group/fields.php:42
 msgid "Fields"
 msgstr "Alanlar"
 
-#: acf.php:519
+#: acf.php:531
 msgid "No Field Groups found in Trash"
 msgstr "Çöpte alan grubu bulunamadı"
 
-#: acf.php:518
+#: acf.php:530
 msgid "No Field Groups found"
 msgstr "Hiç alan grubu bulunamadı"
 
-#: acf.php:517
+#: acf.php:529
 msgid "Search Field Groups"
 msgstr "Alan gruplarında ara"
 
-#: acf.php:516
+#: acf.php:528
 msgid "View Field Group"
 msgstr "Alan grubunu görüntüle"
 
-#: acf.php:515
+#: acf.php:527
 msgid "New Field Group"
 msgstr "Yeni alan grubu"
 
-#: acf.php:514
+#: acf.php:526
 msgid "Edit Field Group"
 msgstr "Alan grubunu düzenle"
 
-#: acf.php:513
+#: acf.php:525
 msgid "Add New Field Group"
 msgstr "Yeni alan grubu ekle"
 
-#: acf.php:511
+#: acf.php:523
 msgid "Field Group"
 msgstr "Alan grubu"
 
-#: acf.php:510 includes/admin/post-types/admin-field-groups.php:61
+#: acf.php:522 includes/admin/post-types/admin-field-groups.php:61
 #: includes/admin/post-types/admin-post-types.php:118
 #: includes/admin/post-types/admin-taxonomies.php:117
 #: src/Settings_Page/Settings_Page.php:512
@@ -8531,7 +8579,7 @@ msgstr "Alanı düzenle"
 msgid "Page"
 msgstr "Sayfa"
 
-#: includes/fields.php:336 includes/forms/form-front.php:70
+#: includes/fields.php:336 includes/forms/form-front.php:74
 msgid "Content"
 msgstr "İçerik"
 
@@ -8548,7 +8596,7 @@ msgstr "Emin misiniz?"
 #: includes/admin/views/acf-field-group/conditional-logic.php:191
 #: includes/admin/views/acf-field-group/location-group.php:14
 #: includes/admin/views/acf-field-group/locations.php:43
-#: includes/api/api-helpers.php:4332
+#: includes/api/api-helpers.php:4380
 msgid "or"
 msgstr "veya"
 
@@ -8568,7 +8616,7 @@ msgstr "Dosya boyutu"
 #: includes/admin/views/acf-field-group/field.php:99
 #: includes/fields/class-acf-field-file.php:159
 #: includes/fields/class-acf-field-image.php:152
-#: includes/fields/class-acf-field-link.php:133
+#: includes/fields/class-acf-field-link.php:137
 msgid "Edit"
 msgstr "Düzenle"
 
@@ -8579,22 +8627,22 @@ msgstr "Biçimlendirme yok"
 
 #: includes/assets.php:357 includes/fields/class-acf-field-true_false.php:88
 #: includes/fields/class-acf-field-true_false.php:184
-#: src/Site_Health/Site_Health.php:395 src/Site_Health/Site_Health.php:459
+#: src/Site_Health/Site_Health.php:397 src/Site_Health/Site_Health.php:461
 msgid "No"
 msgstr "Hayır"
 
 #: includes/assets.php:356 includes/fields/class-acf-field-true_false.php:85
 #: includes/fields/class-acf-field-true_false.php:168
-#: src/Site_Health/Site_Health.php:394 src/Site_Health/Site_Health.php:459
+#: src/Site_Health/Site_Health.php:396 src/Site_Health/Site_Health.php:461
 msgid "Yes"
 msgstr "Evet"
 
 #: includes/fields/class-acf-field-google-map.php:159
-#: includes/fields/class-acf-field-relationship.php:649
+#: includes/fields/class-acf-field-relationship.php:654
 msgid "Search"
 msgstr "Ara"
 
-#: acf.php:512 acf.php:546
+#: acf.php:524 acf.php:558
 #: includes/admin/views/acf-post-type/advanced-settings.php:244
 #: includes/post-types/class-acf-post-type.php:102
 #: includes/post-types/class-acf-taxonomy.php:101
@@ -8608,7 +8656,7 @@ msgstr[0] "Etkin <span class=\"count\">(%s)</span>"
 msgstr[1] "Etkin <span class=\"count\">(%s)</span>"
 
 #. translators: counts for inactive field groups
-#: acf.php:592
+#: acf.php:604
 msgid "Inactive <span class=\"count\">(%s)</span>"
 msgid_plural "Inactive <span class=\"count\">(%s)</span>"
 msgstr[0] "Devre dışı <span class=\"count\">(%s)</span>"
@@ -8635,23 +8683,23 @@ msgstr "Site %1$s sürümünden %2$s sürümüne veritabanı yükseltmesi gerekt
 msgid "The %1$s field can now be found in the %2$s field group"
 msgstr "%1$s alanı artık %2$s alan grubunda bulunabilir"
 
-#: includes/fields/class-acf-field-wysiwyg.php:340
+#: includes/fields/class-acf-field-wysiwyg.php:336
 msgid "Text Only"
 msgstr "Sadece Metin"
 
 #: includes/fields/class-acf-field-icon_picker.php:275
-#: includes/fields/class-acf-field-wysiwyg.php:333
+#: includes/fields/class-acf-field-wysiwyg.php:329
 msgid "Tabs"
 msgstr "Seklemeler"
 
-#: includes/fields/class-acf-field-relationship.php:803
+#: includes/fields/class-acf-field-relationship.php:808
 msgid "%1$s requires at least %2$s selection"
 msgid_plural "%1$s requires at least %2$s selections"
 msgstr[0] "%1$s en az %2$s seçim gerektirir"
 msgstr[1] "%1$s en az %2$s seçim gerektirir"
 
 #: includes/admin/views/acf-post-type/advanced-settings.php:33
-#: includes/forms/form-front.php:61
+#: includes/forms/form-front.php:65
 msgid "Title"
 msgstr "Başlık"
 
@@ -8663,11 +8711,11 @@ msgstr "Çoğaltma alanı"
 msgid "User Role"
 msgstr "Kullanıcı rolü"
 
-#: includes/fields/class-acf-field-wysiwyg.php:375
+#: includes/fields/class-acf-field-wysiwyg.php:371
 msgid "Delay Initialization"
 msgstr "Hazırlık geciktirme"
 
-#: includes/fields/class-acf-field-wysiwyg.php:364
+#: includes/fields/class-acf-field-wysiwyg.php:360
 msgid "Show Media Upload Buttons"
 msgstr "Ortam yükleme tuşları gösterilsin"
 
@@ -8680,7 +8728,7 @@ msgstr "Role göre filtrele"
 #: includes/fields/class-acf-field-post_object.php:454
 #: includes/fields/class-acf-field-radio.php:243
 #: includes/fields/class-acf-field-select.php:408
-#: includes/fields/class-acf-field-taxonomy.php:726
+#: includes/fields/class-acf-field-taxonomy.php:961
 #: includes/fields/class-acf-field-user.php:141
 msgid "Allow Null"
 msgstr "Null değere izin ver"
@@ -8717,7 +8765,7 @@ msgid "Value must be equal to or higher than %s"
 msgstr "Değer, %s değerine eşit ya da daha büyük olmalıdır"
 
 #. Plugin Name of the plugin
-#: acf.php acf.php:353
+#: acf.php acf.php:365
 msgid "Advanced Custom Fields"
 msgstr "Advanced Custom Fields"
 

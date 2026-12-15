@@ -405,7 +405,7 @@ if ( ! class_exists( 'acf_form_front' ) ) :
 
 			// Run kses on all $_POST data.
 			if ( $form['kses'] && isset( $_POST['acf'] ) ) {
-				$_POST['acf'] = acf_kses_post_deep( $_POST['acf'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Unslashed downstream by update handlers.
+				$_POST['acf'] = _acf_kses_post_deep_slashed( $_POST['acf'] );
 			}
 
 			// Prune to the rendered form's keys BEFORE validators run so a nonce-bearing

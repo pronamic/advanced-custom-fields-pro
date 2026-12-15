@@ -12,7 +12,7 @@
 # This file is distributed under the same license as Advanced Custom Fields.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-09T18:41:37+00:00\n"
+"PO-Revision-Date: 2026-12-14T18:45:29+00:00\n"
 "Report-Msgid-Bugs-To: http://support.advancedcustomfields.com\n"
 "Language: sr_RS\n"
 "MIME-Version: 1.0\n"
@@ -23,19 +23,403 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % "
 "10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
 
-#: includes/api/api-helpers.php:1949
+#: src/Site_Health/Site_Health.php:1055
+msgid "Settings Managed via Code"
+msgstr "Подешавања којима се управља путем кôда"
+
+#: src/Site_Health/Site_Health.php:1041
+msgid "Settings Page Enabled"
+msgstr "Страница Подешавања омогућена"
+
+#: src/Site_Health/Site_Health.php:1050 src/Site_Health/Site_Health.php:1056
+msgid "None"
+msgstr "Ниједно"
+
+#: includes/forms/form-front.php:879
+msgid "Invalid form submission. Please refresh the page and try again."
+msgstr "Неисправно слање обрасца. Освежите страницу и покушајте поново."
+
+#: includes/api/api-template.php:1211
+msgid "The ACF shortcode cannot display a field inside its own value."
+msgstr "ACF кратки кôд не може приказати поље унутар сопствене вредности."
+
+#: src/Site_Health/Site_Health.php:1049
+msgid "Settings Changed in the Settings Page"
+msgstr "Подешавања измењена на страници Подешавања"
+
+#: includes/api/api-template.php:1195
+msgid ""
+"The ACF shortcode cannot display this field inside another field's value."
+msgstr ""
+"ACF кратки кôд не може приказати ово поље унутар вредности другог поља."
+
+#: includes/api/api-template.php:1171
+msgid ""
+"The author of this content is not allowed to display this field with the ACF "
+"shortcode."
+msgstr ""
+"Аутору овог садржаја није дозвољено да прикаже ово поље помоћу ACF кратког "
+"кôда."
+
+#. translators: %d: the maximum number of fields that can be validated in one
+#. request
+#: includes/validation.php:174
+msgid ""
+"ACF was unable to perform validation because too many fields were submitted. "
+"The limit is %d."
+msgstr ""
+"ACF није могао да изврши проверу јер је послато превише поља. Ограничење је "
+"%d."
+
+#: src/Site_Health/Site_Health.php:952
+msgid "Abilities API Support"
+msgstr "Подршка за Abilities API"
+
+#: src/Settings_Page/Settings_Page.php:1120
+msgid "Settings saved."
+msgstr "Подешавања су сачувана."
+
+#: src/Settings_Page/Settings_Page.php:1063
+msgid "Invalid settings format."
+msgstr "Неисправан облик подешавања."
+
+#: src/Settings_Page/Settings_Page.php:1057
+msgid "No settings provided."
+msgstr "Нису достављена подешавања."
+
+#. translators: 1: the tab key as registered, 2: the tab key it was changed to
+#: src/Settings_Page/Settings_Page.php:784
+msgid ""
+"Settings page tab keys should be lowercase alphanumeric characters, dashes "
+"and underscores. \"%1$s\" has been changed to \"%2$s\"."
+msgstr ""
+"Кључеви картица странице подешавања треба да буду мала алфанумеричка слова, "
+"цртице и доње црте. „%1$s“ је промењено у „%2$s“."
+
+#: src/Settings_Page/Settings_Page.php:1126
+msgid "Something went wrong"
+msgstr "Нешто није у реду"
+
+#: src/Settings_Page/Settings_Page.php:756
+msgid ""
+"Settings page tabs need a \"key\" of lowercase alphanumeric characters, "
+"dashes and underscores. The tab has not been added."
+msgstr ""
+"Картице странице подешавања захтевају „key“ од малих алфанумеричких слова, "
+"цртица и доњих црта. Картица није додата."
+
+#. translators: %s: the reserved tab key
+#: src/Settings_Page/Settings_Page.php:770
+msgid ""
+"The settings page tab key \"%s\" is reserved for ACF. The tab has not been "
+"added."
+msgstr ""
+"Кључ картице странице подешавања „%s“ је резервисан за ACF. Картица није "
+"додата."
+
+#: src/Settings_Page/Settings_Page.php:708
+msgid "For legacy Google Maps Premium Plan accounts only."
+msgstr "Само за застареле налоге Google Maps Premium Plan."
+
+#: src/Settings_Page/Settings_Page.php:742
+msgid "The \"acf/settings_page/tabs\" filter must return an array of tabs."
+msgstr "Филтер „acf/settings_page/tabs“ мора вратити низ картица."
+
+#: src/Settings_Page/Settings_Page.php:701
+msgid ""
+"Google Maps fields require an API key with the Maps JavaScript, Geocoding "
+"and Places APIs enabled."
+msgstr ""
+"Поља Google Maps захтевају API кључ са омогућеним Maps JavaScript, Geocoding "
+"и Places API-јима."
+
+#. translators: %s: the settings field key
+#: src/Settings_Page/Settings_Page.php:967
+msgid ""
+"Settings page field keys must be lowercase alphanumeric characters, dashes "
+"and underscores. The field \"%s\" has not been rendered."
+msgstr ""
+"Кључеви поља странице подешавања морају бити мала алфанумеричка слова, "
+"цртице и доње црте. Поље „%s“ није приказано."
+
+#: src/Settings_Page/Settings_Page.php:694
+msgid "Field Specific Settings"
+msgstr "Подешавања специфична за поља"
+
+#: src/Settings_Page/Settings_Page.php:706
+msgid "Google Maps API Client"
+msgstr "Google Maps API клијент"
+
+#: src/Settings_Page/Settings_Page.php:685
+msgid "JSON-LD Schema Support"
+msgstr "Подршка за JSON-LD шему"
+
+#: src/Settings_Page/Settings_Page.php:686
+msgid "Output fields as schema.org structured data."
+msgstr "Испиши поља као schema.org структуриране податке."
+
+#: src/Settings_Page/Settings_Page.php:678
+msgid "Let AI tools manage ACF data via the Abilities API."
+msgstr "Дозволи ВИ алатима да управљају ACF подацима преко Abilities API-ја."
+
+#: src/Settings_Page/Settings_Page.php:670
+msgid "AI & GEO"
+msgstr "ВИ и GEO"
+
+#: src/Settings_Page/Settings_Page.php:644
+msgid "Include field values in REST API responses."
+msgstr "Укључи вредности поља у REST API одговоре."
+
+#: src/Settings_Page/Settings_Page.php:643
+msgid "ACF REST API"
+msgstr "ACF REST API"
+
+#: src/Settings_Page/Settings_Page.php:699
+msgid "Google Maps API Key"
+msgstr "Google Maps API кључ"
+
+#: src/Settings_Page/Settings_Page.php:636
+msgid ""
+"Display field values with the [acf] shortcode. Off by default for security."
+msgstr ""
+"Прикажи вредности поља помоћу кратког кôда [acf]. Подразумевано искључено "
+"ради безбедности."
+
+#: src/Settings_Page/Settings_Page.php:635
+msgid "ACF Shortcode"
+msgstr "ACF кратки кôд"
+
+#: src/Settings_Page/Settings_Page.php:628
+msgid "API & Scripts"
+msgstr "API и скрипте"
+
+#: src/Settings_Page/Settings_Page.php:621
+msgid "Hide the WordPress Custom Fields panel on edit screens."
+msgstr "Сакриј таблу Вордпрес прилагођених поља на екранима за уређивање."
+
+#: src/Settings_Page/Settings_Page.php:620
+msgid "Remove WP Meta Box"
+msgstr "Уклони WP мета оквир"
+
+#: src/Settings_Page/Settings_Page.php:612
+msgid "Post Types & Taxonomies UI"
+msgstr "Кориснички интерфејс врста чланака и таксономија"
+
+#: src/Settings_Page/Settings_Page.php:605
+msgid "Interface"
+msgstr "Интерфејс"
+
+#: src/Settings_Page/Settings_Page.php:597
+msgid "Features"
+msgstr "Могућности"
+
+#: src/Settings_Page/Settings_Page.php:613
+msgid "Create and manage custom post types and taxonomies in ACF."
+msgstr ""
+"Правите и управљајте прилагођеним врстама чланака и таксономијама у ACF-у."
+
+#: src/Settings_Page/Settings_Page.php:529
+msgid "Something went wrong while saving your settings. Please try again."
+msgstr "Дошло је до грешке при чувању ваших подешавања. Покушајте поново."
+
+#: src/Settings_Page/Settings_Page.php:528
+msgid "Your changes have been saved successfully."
+msgstr "Ваше измене су успешно сачуване."
+
+#: src/Settings_Page/Settings_Page.php:527
+msgid "License expired"
+msgstr "Лиценца је истекла"
+
+#: src/Settings_Page/Settings_Page.php:523
+msgid "Managed via code"
+msgstr "Управљано путем кôда"
+
+#. translators: %s: the setting label
+#: src/Settings_Page/Settings_Page.php:522
+msgid "Learn more about %s"
+msgstr "Сазнај више о %s"
+
+#. translators: %s: comma-separated list of setting keys
+#: src/Settings_Page/Settings_Page.php:531
+#: src/Settings_Page/Settings_Page.php:1108
+msgid "These settings could not be saved: %s."
+msgstr "Ова подешавања нису могла бити сачувана: %s."
+
+#: src/Settings_Page/Settings_Page.php:519
+msgid "Opens in a new tab"
+msgstr "Отвара се у новој картици"
+
+#: src/Settings_Page/Settings_Page.php:518
+msgid "Saving..."
+msgstr "Чување..."
+
+#: src/Settings_Page/Settings_Page.php:524
+msgid ""
+"This setting cannot be changed via the UI as it is set in your codebase."
+msgstr ""
+"Ово подешавање се не може изменити преко интерфејса јер је постављено у "
+"вашем кôду."
+
+#: src/Settings_Page/Settings_Page.php:516
+msgid "Settings sections"
+msgstr "Одељци подешавања"
+
+#: src/Settings_Page/Settings_Page.php:397
+msgid "The settings page has been disabled."
+msgstr "Страница подешавања је онемогућена."
+
+#: src/Settings_Page/Settings_Page.php:350
+msgid "Invalid tab."
+msgstr "Неисправна картица."
+
+#: src/Settings_Page/Settings_Page.php:517
+msgid "Save"
+msgstr "Сачувај"
+
+#: src/AI/AI.php:154
+msgid "Enable Abilities for Field Data"
+msgstr "Омогући способности за податке поља"
+
+#: src/AI/AI.php:148
+msgid ""
+"Let AI tools and other integrations access and manage terms in this taxonomy "
+"through the WordPress Abilities API."
+msgstr ""
+"Дозволите ВИ алатима и другим повезивањима приступ и управљање појмовима у "
+"овој таксономији преко Вордпрес Abilities API-ја."
+
+#: src/AI/AI.php:155
+msgid ""
+"Let AI tools and other integrations access and manage the fields in this "
+"group through the WordPress Abilities API."
+msgstr ""
+"Дозволите ВИ алатима и другим повезивањима приступ и управљање пољима у овој "
+"групи преко Вордпрес Abilities API-ја."
+
+#: src/AI/AI.php:140
+msgid "Enable Abilities for Posts"
+msgstr "Омогући способности за чланке"
+
+#: src/AI/AI.php:147
+msgid "Enable Abilities for Terms"
+msgstr "Омогући способности за појмове"
+
+#: src/AI/AI.php:134
+msgid "Enable Abilities"
+msgstr "Омогући способности"
+
+#: src/AI/AI.php:141
+msgid ""
+"Let AI tools and other integrations access and manage posts of this type "
+"through the WordPress Abilities API."
+msgstr ""
+"Дозволите ВИ алатима и другим повезивањима приступ и управљање чланцима ове "
+"врсте преко Вордпрес Abilities API-ја."
+
+#. translators: 1: The taxonomy key, 2: The REST base, 3: The post type key.
+#: src/AI/Abilities/Taxonomy.php:218
+msgid ""
+"Abilities for the \"%1$s\" taxonomy were not registered because its REST "
+"base \"%2$s\" is also used by the \"%3$s\" post type. Give the taxonomy a "
+"different REST base to enable them."
+msgstr ""
+"Способности за таксономију „%1$s“ нису регистроване јер њену REST основу "
+"„%2$s“ користи и врста чланка „%3$s“. Доделите таксономији другу REST основу "
+"да бисте их омогућили."
+
+#: src/AI/AI.php:135
+msgid ""
+"Let AI tools and other integrations access and manage this content through "
+"the WordPress Abilities API."
+msgstr ""
+"Дозволите ВИ алатима и другим повезивањима приступ и управљање овим "
+"садржајем преко Вордпрес Abilities API-ја."
+
+#. translators: %s The singular label for the custom post type.
+#: src/AI/Abilities/PostType.php:444
+msgid "Move a %s to the trash by its ID."
+msgstr "Преместите %s у отпад по његовом ИБ-у."
+
+#. translators: 1: The post type key, 2: The other post type key, 3: The name
+#. both keys become in ability IDs.
+#: src/AI/Abilities/PostType.php:243
+msgid ""
+"Abilities for the \"%1$s\" post type were not registered because it and the "
+"\"%2$s\" post type both become \"%3$s\" in ability IDs. Change one of the "
+"keys to enable them."
+msgstr ""
+"Способности за врсту чланка „%1$s“ нису регистроване јер и она и врста "
+"чланка „%2$s“ постају „%3$s“ у ИБ-овима способности. Промените један од "
+"кључева да бисте их омогућили."
+
+#: src/AI/Abilities/FieldGroup.php:43
+msgid ""
+"Get all ACF field groups with abilities enabled, including their field "
+"definitions. Field values can only be read or written through post and term "
+"abilities when the field group also has \"Show in REST API\" enabled."
+msgstr ""
+"Преузмите све ACF групе поља са омогућеним способностима, укључујући "
+"дефиниције њихових поља. Вредности поља могу се читати или уписивати преко "
+"способности чланака и појмова само када група поља има омогућено и „Прикажи "
+"у REST API-ју“."
+
+#. translators: 1: The taxonomy key, 2: The other taxonomy key, 3: The name
+#. both keys become in ability IDs.
+#: src/AI/Abilities/Taxonomy.php:234
+msgid ""
+"Abilities for the \"%1$s\" taxonomy were not registered because it and the "
+"\"%2$s\" taxonomy both become \"%3$s\" in ability IDs. Change one of the "
+"keys to enable them."
+msgstr ""
+"Способности за таксономију „%1$s“ нису регистроване јер и она и таксономија "
+"„%2$s“ постају „%3$s“ у ИБ-овима способности. Промените један од кључева да "
+"бисте их омогућили."
+
+#. translators: %s: the array key used for the setting
+#: includes/api/api-helpers.php:5622
+msgid ""
+"Settings registered with the \"acf/settings/allowed_db_settings\" filter "
+"must be keyed by their name. The setting keyed \"%s\" can't be saved to the "
+"database."
+msgstr ""
+"Подешавања регистрована филтером „acf/settings/allowed_db_settings“ морају "
+"бити индексирана својим именом. Подешавање са кључем „%s“ не може бити "
+"сачувано у базу података."
+
+#: includes/api/api-helpers.php:5618
+msgid ""
+"The \"acf/settings/allowed_db_settings\" filter must return an array of "
+"settings."
+msgstr "Филтер „acf/settings/allowed_db_settings“ мора вратити низ подешавања."
+
+#: includes/api/api-helpers.php:95
+msgid "Failed to save setting to database."
+msgstr "Чување подешавања у базу података није успело."
+
+#. translators: %s: the setting name
+#: includes/api/api-helpers.php:5628
+msgid ""
+"The \"%s\" setting registered with the \"acf/settings/allowed_db_settings\" "
+"filter needs a callable \"sanitize_callback\". It can't be saved to the "
+"database."
+msgstr ""
+"Подешавање „%s“ регистровано филтером „acf/settings/allowed_db_settings“ "
+"захтева позивну функцију „sanitize_callback“. Не може бити сачувано у базу "
+"података."
+
+#: includes/api/api-helpers.php:1950
 msgid "(Restricted item)"
 msgstr "(Ограничена ставка)"
 
-#: includes/api/api-helpers.php:3346
+#: includes/api/api-helpers.php:3381
 msgid "Sorry, this file could not be uploaded."
 msgstr "Нажалост, ова датотека није могла да се отпреми."
 
-#: src/Site_Health/Site_Health.php:623
+#: src/Site_Health/Site_Health.php:625
 msgid "Field Groups by Post Type"
 msgstr "Групе поља по врсти чланка"
 
-#: includes/api/api-helpers.php:4168
+#: includes/api/api-helpers.php:4216
 #: includes/fields/class-acf-field-image.php:468
 msgid "File must be a valid image."
 msgstr "Датотека мора бити исправна слика."
@@ -96,7 +480,7 @@ msgstr "Е-адреса је обавезна."
 msgid "Please enter a valid email address."
 msgstr "Унесите исправну адресу е-поште."
 
-#: src/Site_Health/Site_Health.php:1030
+#: src/Site_Health/Site_Health.php:1032
 msgid "Datastore Enabled"
 msgstr "Складиште података је омогућено"
 
@@ -114,52 +498,52 @@ msgid "Invalid site ID."
 msgstr "Неисправан ID сајта."
 
 #. translators: 1: number of post types, 2: number of blocks using ACF schema
-#: src/Site_Health/Site_Health.php:1020
+#: src/Site_Health/Site_Health.php:1022
 msgid "%1$d Post Types, %2$d Blocks"
 msgstr "%1$d врста чланака, %2$d блокова"
 
-#: src/Site_Health/Site_Health.php:996
+#: src/Site_Health/Site_Health.php:998
 msgid "AI Execution Errors"
 msgstr "Грешке при извршавању ВИ-ја"
 
-#: src/Site_Health/Site_Health.php:1005
+#: src/Site_Health/Site_Health.php:1007
 msgid "Schema Support"
 msgstr "Подршка за шему"
 
-#: src/Site_Health/Site_Health.php:1017
+#: src/Site_Health/Site_Health.php:1019
 msgid "Objects with Schema Support"
 msgstr "Објекти са подршком за шему"
 
-#: src/Site_Health/Site_Health.php:989
+#: src/Site_Health/Site_Health.php:991
 msgid "AI Actions Executed"
 msgstr "Извршене ВИ радње"
 
 #. translators: 1: field group count, 2: post type count, 3: taxonomy count
-#: src/Site_Health/Site_Health.php:974
+#: src/Site_Health/Site_Health.php:976
 msgid "%1$d Field Groups, %2$d Custom Post Types, %3$d Taxonomies"
 msgstr "%1$d група поља, %2$d произвољних врста чланака, %3$d таксономија"
 
 #. translators: %s - number of successful tasks performed
-#: src/Site_Health/Site_Health.php:984
+#: src/Site_Health/Site_Health.php:986
 msgid "%s (Successful task performed)"
 msgid_plural "%s (Successful tasks performed)"
 msgstr[0] "%s (извршен успешан задатак)"
 msgstr[1] "%s (извршена успешна задатка)"
 msgstr[2] "%s (извршено успешних задатака)"
 
-#: src/Site_Health/Site_Health.php:971
+#: src/Site_Health/Site_Health.php:973
 msgid "AI-Ready Objects"
 msgstr "Објекти спремни за ВИ"
 
-#: src/Site_Health/Site_Health.php:961
+#: src/Site_Health/Site_Health.php:963
 msgid "Not available (requires WordPress 6.9+)"
 msgstr "Није доступно (захтева Вордпрес 6.9+)"
 
-#: src/Settings_Page/Settings_Page.php:677 src/Site_Health/Site_Health.php:960
+#: src/Settings_Page/Settings_Page.php:677 src/Site_Health/Site_Health.php:962
 msgid "Abilities API"
 msgstr "Abilities API"
 
-#: src/Site_Health/Site_Health.php:397
+#: src/Site_Health/Site_Health.php:399
 msgid "Disabled"
 msgstr "Онемогућено"
 
@@ -171,7 +555,7 @@ msgstr "Уобичајене врсте"
 msgid "All Types"
 msgstr "Све врсте"
 
-#: src/Site_Health/Site_Health.php:396
+#: src/Site_Health/Site_Health.php:398
 msgid "Enabled"
 msgstr "Омогућено"
 
@@ -523,7 +907,7 @@ msgstr ""
 msgid "Field group \"%s\" created successfully."
 msgstr "Група поља „%s“ је успешно направљена."
 
-#: src/Site_Health/Site_Health.php:881
+#: src/Site_Health/Site_Health.php:883
 msgid "Blocks Using Auto Inline Editing"
 msgstr "Блокови који користе аутоматско уређивање у реду"
 
@@ -672,19 +1056,19 @@ msgstr ""
 "Сачувај направљене могућности назад у подешавање „Изборне ставке“ у "
 "дефиницији поља."
 
-#: src/Site_Health/Site_Health.php:659
+#: src/Site_Health/Site_Health.php:661
 msgid "Number of Field Groups with Multiple Block Locations"
 msgstr "Број група поља са више локација блокова"
 
-#: src/Site_Health/Site_Health.php:664
+#: src/Site_Health/Site_Health.php:666
 msgid "Number of Field Groups with Blocks and Other Locations"
 msgstr "Број група поља са блоковима и другим локацијама"
 
-#: src/Site_Health/Site_Health.php:654
+#: src/Site_Health/Site_Health.php:656
 msgid "Number of Field Groups with a Single Block Location"
 msgstr "Број група поља са једном локацијом блока"
 
-#: src/Site_Health/Site_Health.php:610
+#: src/Site_Health/Site_Health.php:612
 msgid "All Location Rules"
 msgstr "Сва правила локације"
 
@@ -711,7 +1095,7 @@ msgstr "ACF није могао да изврши проверу јер серв
 msgid "are developed and maintained by"
 msgstr "развија и одржава"
 
-#: src/Site_Health/Site_Health.php:411
+#: src/Site_Health/Site_Health.php:413
 msgid "Update Source"
 msgstr "Извор ажурирања"
 
@@ -752,7 +1136,7 @@ msgstr ""
 "контексту без приступа суперглобалним променљивама као што су $_POST или "
 "$_GET."
 
-#: src/Site_Health/Site_Health.php:412
+#: src/Site_Health/Site_Health.php:414
 msgid "wordpress.org"
 msgstr "wordpress.org"
 
@@ -770,21 +1154,21 @@ msgstr ""
 "Омогућите уређивачима садржаја да приступе и прикажу вредност поља у "
 "корисничком интерфејсу уређивача користећи блок везе или ACF кратки кôд. %s"
 
-#: src/Blocks/Bindings.php:77
+#: src/Blocks/Bindings.php:78
 msgid ""
 "The requested ACF field type does not support output in Block Bindings or "
 "the ACF shortcode."
 msgstr ""
 "Тражени тип поља ACF не подржава излаз у блок везама или ACF кратком кôду."
 
-#: includes/api/api-template.php:1107 src/Blocks/Bindings.php:85
+#: includes/api/api-template.php:1153 src/Blocks/Bindings.php:94
 msgid ""
 "The requested ACF field is not allowed to be output in bindings or the ACF "
 "Shortcode."
 msgstr ""
 "Захтевано ACF поље није дозвољено за излаз у везама или ACF кратком кôду."
 
-#: includes/api/api-template.php:1099
+#: includes/api/api-template.php:1124
 msgid ""
 "The requested ACF field type does not support output in bindings or the ACF "
 "Shortcode."
@@ -794,7 +1178,7 @@ msgstr "Тражени тип ACF поља не подржава излаз у �
 msgid "Learn more."
 msgstr "Сазнајте више."
 
-#: includes/api/api-template.php:1076
+#: includes/api/api-template.php:1092
 msgid "[The ACF shortcode cannot display fields from non-public posts]"
 msgstr "[Кратки кôд ACF не може приказати поља из необјављених чланака]"
 
@@ -1488,7 +1872,7 @@ msgstr "Неисправни аргументи захтева."
 msgid "Sorry, you do not have permission to do that."
 msgstr "Жао нам је, немате дозволу да то урадите."
 
-#: src/Site_Health/Site_Health.php:876
+#: src/Site_Health/Site_Health.php:878
 msgid "Blocks Using Post Meta"
 msgstr "Блокови који користе пост мета"
 
@@ -2208,179 +2592,179 @@ msgstr "Dashicons"
 msgid "Icon Picker"
 msgstr "Бирач иконица"
 
-#: src/Site_Health/Site_Health.php:942
+#: src/Site_Health/Site_Health.php:944
 msgid "JSON Load Paths"
 msgstr "Путање учитавања JSON-а"
 
-#: src/Site_Health/Site_Health.php:936
+#: src/Site_Health/Site_Health.php:938
 msgid "JSON Save Paths"
 msgstr "Путање чувања JSON-а"
 
-#: src/Site_Health/Site_Health.php:927
+#: src/Site_Health/Site_Health.php:929
 msgid "Registered ACF Forms"
 msgstr "Регистровани ACF обрасци"
 
-#: src/Site_Health/Site_Health.php:921
+#: src/Site_Health/Site_Health.php:923
 msgid "Shortcode Enabled"
 msgstr "Кратки кôд је омогућен"
 
-#: src/Site_Health/Site_Health.php:913
+#: src/Site_Health/Site_Health.php:915
 msgid "Field Settings Tabs Enabled"
 msgstr "Језичци подешавања поља су омогућени"
 
-#: src/Site_Health/Site_Health.php:905
+#: src/Site_Health/Site_Health.php:907
 msgid "Field Type Modal Enabled"
 msgstr "Модални прозор врсте поља је омогућен"
 
-#: src/Site_Health/Site_Health.php:897
+#: src/Site_Health/Site_Health.php:899
 msgid "Admin UI Enabled"
 msgstr "Администраторско окружење је омогућено"
 
-#: src/Site_Health/Site_Health.php:888
+#: src/Site_Health/Site_Health.php:890
 msgid "Block Preloading Enabled"
 msgstr "Претходно учитавање блокова је омогућено"
 
-#: src/Site_Health/Site_Health.php:871
+#: src/Site_Health/Site_Health.php:873
 msgid "Blocks Per ACF Block Version"
 msgstr "Блокови по издању ACF блока"
 
-#: src/Site_Health/Site_Health.php:866
+#: src/Site_Health/Site_Health.php:868
 msgid "Blocks Per API Version"
 msgstr "Блокови по издању API-ја"
 
-#: src/Settings_Page/Settings_Page.php:655 src/Site_Health/Site_Health.php:819
+#: src/Settings_Page/Settings_Page.php:655 src/Site_Health/Site_Health.php:821
 msgid "Light"
 msgstr "Светло"
 
-#: src/Site_Health/Site_Health.php:830
+#: src/Site_Health/Site_Health.php:832
 msgid "Registered ACF Blocks"
 msgstr "Регистровани ACF блокови"
 
-#: src/Settings_Page/Settings_Page.php:660 src/Site_Health/Site_Health.php:819
+#: src/Settings_Page/Settings_Page.php:660 src/Site_Health/Site_Health.php:821
 msgid "Standard"
 msgstr "Уобичајен"
 
-#: src/Settings_Page/Settings_Page.php:651 src/Site_Health/Site_Health.php:818
+#: src/Settings_Page/Settings_Page.php:651 src/Site_Health/Site_Health.php:820
 msgid "REST API Format"
 msgstr "Облик REST API-ја"
 
-#: src/Site_Health/Site_Health.php:810
+#: src/Site_Health/Site_Health.php:812
 msgid "Registered Options Pages (PHP)"
 msgstr "Регистроване странице могућности (PHP)"
 
-#: src/Site_Health/Site_Health.php:791
+#: src/Site_Health/Site_Health.php:793
 msgid "Registered Options Pages (UI)"
 msgstr "Регистроване странице могућности (UI)"
 
-#: src/Site_Health/Site_Health.php:796
+#: src/Site_Health/Site_Health.php:798
 msgid "Registered Options Pages (JSON)"
 msgstr "Регистроване странице могућности (JSON)"
 
-#: src/Site_Health/Site_Health.php:753
+#: src/Site_Health/Site_Health.php:755
 msgid "Registered Taxonomies (JSON)"
 msgstr "Регистроване таксономије (JSON)"
 
-#: src/Site_Health/Site_Health.php:761
+#: src/Site_Health/Site_Health.php:763
 msgid "Options Pages UI Enabled"
 msgstr "Окружење страница могућности је омогућено"
 
-#: src/Site_Health/Site_Health.php:741
+#: src/Site_Health/Site_Health.php:743
 msgid "Registered Taxonomies (UI)"
 msgstr "Регистроване таксономије (UI)"
 
-#: src/Site_Health/Site_Health.php:729
+#: src/Site_Health/Site_Health.php:731
 msgid "Registered Post Types (JSON)"
 msgstr "Регистроване врсте чланака (JSON)"
 
-#: src/Site_Health/Site_Health.php:717
+#: src/Site_Health/Site_Health.php:719
 msgid "Registered Post Types (UI)"
 msgstr "Регистроване врсте чланака (UI)"
 
-#: src/Site_Health/Site_Health.php:704
+#: src/Site_Health/Site_Health.php:706
 msgid "Post Types and Taxonomies Enabled"
 msgstr "Врсте чланака и таксономије су омогућене"
 
-#: src/Site_Health/Site_Health.php:697
+#: src/Site_Health/Site_Health.php:699
 msgid "Number of Third Party Fields by Field Type"
 msgstr "Број поља трећих страна по врсти поља"
 
-#: src/Site_Health/Site_Health.php:692
+#: src/Site_Health/Site_Health.php:694
 msgid "Number of Fields by Field Type"
 msgstr "Број поља по врсти поља"
 
-#: src/Site_Health/Site_Health.php:565
+#: src/Site_Health/Site_Health.php:567
 msgid "Field Groups Enabled for GraphQL"
 msgstr "Групе поља омогућене за GraphQL"
 
-#: src/Site_Health/Site_Health.php:552
+#: src/Site_Health/Site_Health.php:554
 msgid "Field Groups Enabled for REST API"
 msgstr "Групе поља омогућене за REST API"
 
-#: src/Site_Health/Site_Health.php:528
+#: src/Site_Health/Site_Health.php:530
 msgid "Registered Field Groups (PHP)"
 msgstr "Регистроване групе поља (PHP)"
 
-#: src/Site_Health/Site_Health.php:516
+#: src/Site_Health/Site_Health.php:518
 msgid "Registered Field Groups (UI)"
 msgstr "Регистроване групе поља (UI)"
 
-#: src/Site_Health/Site_Health.php:540
+#: src/Site_Health/Site_Health.php:542
 msgid "Registered Field Groups (JSON)"
 msgstr "Регистроване групе поља (JSON)"
 
-#: src/Site_Health/Site_Health.php:504
+#: src/Site_Health/Site_Health.php:506
 msgid "Active Plugins"
 msgstr "Укључени додаци"
 
-#: src/Site_Health/Site_Health.php:467
+#: src/Site_Health/Site_Health.php:469
 msgid "Active Theme"
 msgstr "Укључена тема"
 
-#: src/Site_Health/Site_Health.php:458
+#: src/Site_Health/Site_Health.php:460
 msgid "Is Multisite"
 msgstr "Да ли је вишесајтна мрежа"
 
-#: src/Site_Health/Site_Health.php:453
+#: src/Site_Health/Site_Health.php:455
 msgid "MySQL Version"
 msgstr "Издање MySQL-а"
 
-#: src/Site_Health/Site_Health.php:448
+#: src/Site_Health/Site_Health.php:450
 msgid "WordPress Version"
 msgstr "Издање Вордпреса"
 
-#: src/Site_Health/Site_Health.php:441
+#: src/Site_Health/Site_Health.php:443
 msgid "Subscription Expiry Date"
 msgstr "Датум истека претплате"
 
-#: src/Site_Health/Site_Health.php:433
+#: src/Site_Health/Site_Health.php:435
 msgid "License Status"
 msgstr "Стање лиценце"
 
-#: src/Site_Health/Site_Health.php:428
+#: src/Site_Health/Site_Health.php:430
 msgid "License Type"
 msgstr "Врста лиценце"
 
-#: src/Site_Health/Site_Health.php:406
+#: src/Site_Health/Site_Health.php:408
 msgid "Free"
 msgstr "Бесплатно"
 
-#: src/Site_Health/Site_Health.php:423
+#: src/Site_Health/Site_Health.php:425
 msgid "Licensed URL"
 msgstr "Лиценцирани URL"
 
-#: src/Site_Health/Site_Health.php:417
+#: src/Site_Health/Site_Health.php:419
 msgid "License Activated"
 msgstr "Лиценца је покренута"
 
-#: src/Site_Health/Site_Health.php:400
+#: src/Site_Health/Site_Health.php:402
 msgid "Plugin Version"
 msgstr "Издање додатка"
 
-#: src/Site_Health/Site_Health.php:405
+#: src/Site_Health/Site_Health.php:407
 msgid "Plugin Type"
 msgstr "Врста додатка"
 
-#: src/Site_Health/Site_Health.php:369
+#: src/Site_Health/Site_Health.php:371
 msgid ""
 "This section contains debug information about your ACF configuration which "
 "can be useful to provide to support."
@@ -2556,7 +2940,7 @@ msgstr "Иконица видљивости"
 msgid "WordPress Icon"
 msgstr "Иконица Вордпреса"
 
-#: src/Site_Health/Site_Health.php:478
+#: src/Site_Health/Site_Health.php:480
 msgid "Parent Theme"
 msgstr "Матична тема"
 
@@ -2938,7 +3322,7 @@ msgstr "Нема врста чланака"
 
 #: includes/fields/class-acf-field-page_link.php:484
 #: includes/fields/class-acf-field-post_object.php:396
-#: includes/fields/class-acf-field-relationship.php:622
+#: includes/fields/class-acf-field-relationship.php:627
 msgid "Any post status"
 msgstr "Било које стање чланка"
 
@@ -3177,7 +3561,7 @@ msgstr "Поље за унос лозинке са скривеним знако
 
 #: includes/fields/class-acf-field-page_link.php:476
 #: includes/fields/class-acf-field-post_object.php:388
-#: includes/fields/class-acf-field-relationship.php:614
+#: includes/fields/class-acf-field-relationship.php:619
 msgid "Filter by Post Status"
 msgstr "Филтрирај по стању чланка"
 
@@ -3347,7 +3731,7 @@ msgid "Advanced"
 msgstr "Напредно"
 
 #: includes/admin/views/global/navigation.php:99 includes/fields.php:341
-#: src/Settings_Page/Settings_Page.php:525 src/Site_Health/Site_Health.php:406
+#: src/Settings_Page/Settings_Page.php:525 src/Site_Health/Site_Health.php:408
 msgid "PRO"
 msgstr "PRO"
 
@@ -4969,7 +5353,7 @@ msgstr "Праћења"
 msgid "Browse Fields"
 msgstr "Прегледај поља"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:293
+#: includes/admin/tools/class-acf-admin-tool-import.php:296
 msgid ". The Custom Post Type UI plugin can be deactivated."
 msgstr ". Додатак Custom Post Type UI може да се искључи."
 
@@ -4977,31 +5361,31 @@ msgstr ". Додатак Custom Post Type UI може да се искључи."
 msgid "Select existing taxonomies to classify items of the post type."
 msgstr "Изаберите постојеће таксономије за разврставање ставки врсте чланка."
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:298
+#: includes/admin/tools/class-acf-admin-tool-import.php:301
 msgid "Nothing to import"
 msgstr "Нема ничега за увоз"
 
 #. translators: %d - number of items imported from CPTUI
-#: includes/admin/tools/class-acf-admin-tool-import.php:284
+#: includes/admin/tools/class-acf-admin-tool-import.php:287
 msgid "Imported %d item from Custom Post Type UI -"
 msgid_plural "Imported %d items from Custom Post Type UI -"
 msgstr[0] "Увезена је %d ставка из Custom Post Type UI -"
 msgstr[1] "Увезене су %d ставке из Custom Post Type UI -"
 msgstr[2] "Увезено је %d ставки из Custom Post Type UI -"
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:268
+#: includes/admin/tools/class-acf-admin-tool-import.php:271
 msgid "Failed to import taxonomies."
 msgstr "Увоз таксономија није успео."
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:250
+#: includes/admin/tools/class-acf-admin-tool-import.php:253
 msgid "Failed to import post types."
 msgstr "Увоз врста чланака није успео."
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:239
+#: includes/admin/tools/class-acf-admin-tool-import.php:242
 msgid "Nothing from Custom Post Type UI plugin selected for import."
 msgstr "Ништа из додатка Custom Post Type UI није изабрано за увоз."
 
-#: includes/admin/tools/class-acf-admin-tool-import.php:215
+#: includes/admin/tools/class-acf-admin-tool-import.php:218
 msgid "Imported 1 item"
 msgid_plural "Imported %s items"
 msgstr[0] "Увезена је %s ставка"
@@ -5273,7 +5657,7 @@ msgstr ""
 "и управљајте њима помоћу ACF-а. <a href=\"%s\">Започните</a>."
 
 #: includes/admin/admin.php:56 includes/admin/admin.php:405
-#: src/Site_Health/Site_Health.php:368
+#: src/Site_Health/Site_Health.php:370
 msgid "ACF"
 msgstr "ACF"
 
@@ -5625,7 +6009,7 @@ msgstr "Укључи ову ставку"
 msgid "Move field group to trash?"
 msgstr "Да ли да се група поља помери у отпад?"
 
-#: acf.php:586 includes/admin/admin-internal-post-type-list.php:264
+#: acf.php:598 includes/admin/admin-internal-post-type-list.php:264
 #: includes/admin/post-types/admin-field-group.php:304
 #: includes/admin/post-types/admin-post-type.php:283
 #: includes/admin/post-types/admin-taxonomy.php:285
@@ -5638,7 +6022,7 @@ msgstr "Неактивно"
 msgid "WP Engine"
 msgstr "WP Engine"
 
-#: acf.php:644
+#: acf.php:656
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields PRO."
@@ -5646,7 +6030,7 @@ msgstr ""
 "Advanced Custom Fields и Advanced Custom Fields PRO не би требало да буду "
 "укључени у исто време. Аутоматски смо искључили Advanced Custom Fields PRO."
 
-#: acf.php:642
+#: acf.php:654
 msgid ""
 "Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
 "at the same time. We've automatically deactivated Advanced Custom Fields."
@@ -5956,7 +6340,7 @@ msgstr "Неважећи nonce."
 msgid "Error loading field."
 msgstr "Грешка при учитавању поља."
 
-#: includes/forms/form-user.php:404
+#: includes/forms/form-user.php:430
 msgid "<strong>Error</strong>: %s"
 msgstr "<strong>Грешка</strong>: %s"
 
@@ -5978,7 +6362,7 @@ msgstr "Документација"
 msgid "Menus"
 msgstr "Изборници"
 
-#: includes/forms/form-front.php:117
+#: includes/forms/form-front.php:121
 msgid "Update"
 msgstr "Ажурирај"
 
@@ -6039,7 +6423,7 @@ msgstr "Текст"
 msgid "Automatically add paragraphs"
 msgstr "Аутоматски додај пасусе"
 
-#: includes/fields/class-acf-field-wysiwyg.php:348
+#: includes/fields/class-acf-field-wysiwyg.php:344
 msgid "Toolbar"
 msgstr "Трака са алаткама"
 
@@ -6048,7 +6432,7 @@ msgid "Edit Image"
 msgstr "Уреди слику"
 
 #: includes/admin/views/acf-post-type/advanced-settings.php:33
-#: includes/forms/form-front.php:61
+#: includes/forms/form-front.php:65
 msgid "Title"
 msgstr "Наслов"
 
@@ -6065,7 +6449,7 @@ msgstr "Опис"
 
 #: includes/assets.php:358 includes/fields/class-acf-field-file.php:161
 #: includes/fields/class-acf-field-image.php:154
-#: includes/fields/class-acf-field-link.php:133
+#: includes/fields/class-acf-field-link.php:137
 msgid "Remove"
 msgstr "Уклони"
 
@@ -6094,7 +6478,7 @@ msgstr "ID корисника"
 msgid "User"
 msgstr "Корисник"
 
-#: includes/fields.php:336 includes/forms/form-front.php:70
+#: includes/fields.php:336 includes/forms/form-front.php:74
 msgid "Content"
 msgstr "Садржај"
 
@@ -6103,13 +6487,13 @@ msgstr "Садржај"
 msgid "Excerpt"
 msgstr "Одломак"
 
-#: includes/fields/class-acf-field-taxonomy.php:902
+#: includes/fields/class-acf-field-taxonomy.php:1137
 #: includes/locations/class-acf-location-user-form.php:81
 msgid "Add"
 msgstr "Додај"
 
 #: includes/admin/views/acf-field-group/fields.php:63
-#: includes/fields/class-acf-field-taxonomy.php:872
+#: includes/fields/class-acf-field-taxonomy.php:1107
 msgid "Name"
 msgstr "Име"
 
@@ -6117,7 +6501,7 @@ msgstr "Име"
 msgid "Copied"
 msgstr "Умножено"
 
-#: includes/fields/class-acf-field-wysiwyg.php:271
+#: includes/fields/class-acf-field-wysiwyg.php:267
 msgctxt "Name for the Text editor tab (formerly HTML)"
 msgid "Text"
 msgstr "Текст"
@@ -6146,7 +6530,7 @@ msgstr "Редови"
 #: includes/admin/views/acf-field-group/field.php:99
 #: includes/fields/class-acf-field-file.php:159
 #: includes/fields/class-acf-field-image.php:152
-#: includes/fields/class-acf-field-link.php:133
+#: includes/fields/class-acf-field-link.php:137
 msgid "Edit"
 msgstr "Уреди"
 
@@ -6157,19 +6541,19 @@ msgstr "Чланак"
 
 #: includes/assets.php:356 includes/fields/class-acf-field-true_false.php:85
 #: includes/fields/class-acf-field-true_false.php:168
-#: src/Site_Health/Site_Health.php:394 src/Site_Health/Site_Health.php:459
+#: src/Site_Health/Site_Health.php:396 src/Site_Health/Site_Health.php:461
 msgid "Yes"
 msgstr "Да"
 
 #: includes/assets.php:357 includes/fields/class-acf-field-true_false.php:88
 #: includes/fields/class-acf-field-true_false.php:184
-#: src/Site_Health/Site_Health.php:395 src/Site_Health/Site_Health.php:459
+#: src/Site_Health/Site_Health.php:397 src/Site_Health/Site_Health.php:461
 msgid "No"
 msgstr "Не"
 
 #: includes/admin/views/acf-field-group/options.php:196
 #: includes/admin/views/acf-post-type/advanced-settings.php:36
-#: includes/fields/class-acf-field-relationship.php:722
+#: includes/fields/class-acf-field-relationship.php:727
 msgid "Featured Image"
 msgstr "Издвојена слика"
 
@@ -6186,7 +6570,7 @@ msgstr "Блок"
 msgid "File"
 msgstr "Датотека"
 
-#: includes/fields/class-acf-field-link.php:162
+#: includes/fields/class-acf-field-link.php:166
 msgid "Link URL"
 msgstr "URL везе"
 
@@ -6194,14 +6578,14 @@ msgstr "URL везе"
 msgid "Table"
 msgstr "Табела"
 
-#: includes/fields/class-acf-field-relationship.php:651
+#: includes/fields/class-acf-field-relationship.php:656
 #: includes/fields/class-acf-field-taxonomy.php:29
-#: includes/fields/class-acf-field-taxonomy.php:646
+#: includes/fields/class-acf-field-taxonomy.php:881
 #: includes/locations/class-acf-location-taxonomy.php:31
 msgid "Taxonomy"
 msgstr "Таксономија"
 
-#: includes/fields/class-acf-field-taxonomy.php:705
+#: includes/fields/class-acf-field-taxonomy.php:940
 msgid "Appearance"
 msgstr "Изглед"
 
@@ -6223,7 +6607,7 @@ msgid "Front Page"
 msgstr "Почетна страница"
 
 #. translators: counts for inactive field groups
-#: acf.php:592
+#: acf.php:604
 msgid "Inactive <span class=\"count\">(%s)</span>"
 msgid_plural "Inactive <span class=\"count\">(%s)</span>"
 msgstr[0] "Искључени <span class=\"count\">(%s)</span>"
@@ -6297,7 +6681,7 @@ msgctxt "Date Time Picker JS timezoneText"
 msgid "Time Zone"
 msgstr "Временска зона"
 
-#: includes/fields/class-acf-field-relationship.php:644
+#: includes/fields/class-acf-field-relationship.php:649
 msgid "Filters"
 msgstr "Филтери"
 
@@ -6392,11 +6776,11 @@ msgstr "Прикажи ову групу поља ако"
 msgid "width"
 msgstr "ширина"
 
-#: acf.php:511
+#: acf.php:523
 msgid "Field Group"
 msgstr "Група поља"
 
-#: acf.php:510 includes/admin/post-types/admin-field-groups.php:61
+#: acf.php:522 includes/admin/post-types/admin-field-groups.php:61
 #: includes/admin/post-types/admin-post-types.php:118
 #: includes/admin/post-types/admin-taxonomies.php:117
 #: src/Settings_Page/Settings_Page.php:512
@@ -6408,11 +6792,11 @@ msgstr "Групе поља"
 msgid "https://www.advancedcustomfields.com"
 msgstr "https://www.advancedcustomfields.com"
 
-#: acf.php:545
+#: acf.php:557
 msgid "Field"
 msgstr "Поље"
 
-#: acf.php:544 includes/admin/post-types/admin-field-group.php:179
+#: acf.php:556 includes/admin/post-types/admin-field-group.php:179
 #: includes/admin/post-types/admin-field-groups.php:98
 #: includes/admin/views/acf-field-group/fields.php:42
 msgid "Fields"
@@ -6454,7 +6838,7 @@ msgstr "Тачно / Нетачно"
 #: includes/fields/class-acf-field-textarea.php:102
 #: includes/fields/class-acf-field-true_false.php:144
 #: includes/fields/class-acf-field-url.php:93
-#: includes/fields/class-acf-field-wysiwyg.php:300
+#: includes/fields/class-acf-field-wysiwyg.php:296
 msgid "Default Value"
 msgstr "Подразумевана вредност"
 
@@ -6492,33 +6876,33 @@ msgid "File size"
 msgstr "Величина датотеке"
 
 #: includes/fields/class-acf-field-post_object.php:424
-#: includes/fields/class-acf-field-relationship.php:665
+#: includes/fields/class-acf-field-relationship.php:670
 msgid "Post ID"
 msgstr "ID чланка"
 
 #: includes/fields/class-acf-field-post_object.php:24
 #: includes/fields/class-acf-field-post_object.php:423
-#: includes/fields/class-acf-field-relationship.php:664
+#: includes/fields/class-acf-field-relationship.php:669
 msgid "Post Object"
 msgstr "Објекат чланка"
 
-#: includes/fields/class-acf-field-relationship.php:717
+#: includes/fields/class-acf-field-relationship.php:722
 msgid "Elements"
 msgstr "Елементи"
 
 #: includes/fields/class-acf-field-page_link.php:499
 #: includes/fields/class-acf-field-post_object.php:411
-#: includes/fields/class-acf-field-relationship.php:637
+#: includes/fields/class-acf-field-relationship.php:642
 msgid "All taxonomies"
 msgstr "Све таксономије"
 
 #: includes/fields/class-acf-field-page_link.php:491
 #: includes/fields/class-acf-field-post_object.php:403
-#: includes/fields/class-acf-field-relationship.php:629
+#: includes/fields/class-acf-field-relationship.php:634
 msgid "Filter by Taxonomy"
 msgstr "Филтрирај по таксономији"
 
-#: includes/fields/class-acf-field-wysiwyg.php:340
+#: includes/fields/class-acf-field-wysiwyg.php:336
 msgid "Text Only"
 msgstr "Само текст"
 
@@ -6577,11 +6961,11 @@ msgstr "Да ли сте сигурни?"
 #: includes/admin/views/acf-field-group/conditional-logic.php:191
 #: includes/admin/views/acf-field-group/location-group.php:14
 #: includes/admin/views/acf-field-group/locations.php:43
-#: includes/api/api-helpers.php:4332
+#: includes/api/api-helpers.php:4380
 msgid "or"
 msgstr "или"
 
-#: includes/api/api-helpers.php:4308
+#: includes/api/api-helpers.php:4356
 msgid "File size must not exceed %s."
 msgstr "Величина датотеке не сме прећи %s."
 
@@ -6630,7 +7014,7 @@ msgstr "Страница са могућностима"
 msgid "Cancel"
 msgstr "Откажи"
 
-#: acf.php:512 acf.php:546
+#: acf.php:524 acf.php:558
 #: includes/admin/views/acf-post-type/advanced-settings.php:244
 #: includes/post-types/class-acf-post-type.php:102
 #: includes/post-types/class-acf-taxonomy.php:101
@@ -6645,7 +7029,7 @@ msgstr "Пошаљи праћења"
 msgid "Select File"
 msgstr "Изабери датотеку"
 
-#: includes/fields/class-acf-field-relationship.php:499
+#: includes/fields/class-acf-field-relationship.php:504
 msgid "Search..."
 msgstr "Претражи..."
 
@@ -6666,7 +7050,7 @@ msgstr "Отвори"
 msgid "Zoom"
 msgstr "Увеличај"
 
-#: includes/fields/class-acf-field-relationship.php:429
+#: includes/fields/class-acf-field-relationship.php:434
 msgid "Select taxonomy"
 msgstr "Изабери таксономију"
 
@@ -6674,7 +7058,7 @@ msgstr "Изабери таксономију"
 msgid "Selection is less than"
 msgstr "Избор је мањи од"
 
-#: includes/forms/form-front.php:118
+#: includes/forms/form-front.php:122
 msgid "Post updated"
 msgstr "Чланак је ажуриран"
 
@@ -6695,7 +7079,7 @@ msgstr "Ниједна Група поља није одабрана"
 msgid "Selection is greater than"
 msgstr "Избор је већи од"
 
-#: includes/fields/class-acf-field-relationship.php:421
+#: includes/fields/class-acf-field-relationship.php:426
 msgid "Select post type"
 msgstr "Изабери тип чланка"
 
@@ -6914,11 +7298,11 @@ msgstr "Група поља је ажурирана."
 msgid "Relational"
 msgstr "Релационо"
 
-#: includes/forms/form-front.php:235
+#: includes/forms/form-front.php:245
 msgid "Spam Detected"
 msgstr "Откривена је непожељна порука"
 
-#: includes/forms/form-front.php:78
+#: includes/forms/form-front.php:82
 msgid "Validate Email"
 msgstr "Провери е-адресу"
 
@@ -6930,8 +7314,8 @@ msgstr "1 поље захтева пажњу"
 msgid "Edit field group"
 msgstr "Уреди групу поља"
 
-#: includes/assets.php:376 includes/validation.php:269
-#: includes/validation.php:277
+#: includes/assets.php:376 includes/validation.php:377
+#: includes/validation.php:385
 msgid "Validation failed"
 msgstr "Провера није успела"
 
@@ -6947,15 +7331,15 @@ msgstr "Ограничено"
 msgid "The changes you made will be lost if you navigate away from this page"
 msgstr "Измене које сте направили биће изгубљене ако напустите ову страницу"
 
-#: includes/api/api-helpers.php:4287
+#: includes/api/api-helpers.php:4335
 msgid "Image height must be at least %dpx."
 msgstr "Висина слике мора бити најмање %dpx."
 
-#: includes/api/api-helpers.php:4275
+#: includes/api/api-helpers.php:4323
 msgid "Image width must not exceed %dpx."
 msgstr "Ширина слике не сме бити већа од %dpx."
 
-#: includes/api/api-helpers.php:4271
+#: includes/api/api-helpers.php:4319
 msgid "Image width must be at least %dpx."
 msgstr "Ширина слике мора бити најмање %dpx."
 
@@ -6987,72 +7371,72 @@ msgstr "Дозволи URL-ове архива"
 msgid "Page Link"
 msgstr "Веза странице"
 
-#: includes/fields/class-acf-field-taxonomy.php:821
+#: includes/fields/class-acf-field-taxonomy.php:1056
 msgid "%s already exists"
 msgstr "%s већ постоји"
 
-#: includes/fields/class-acf-field-taxonomy.php:809
+#: includes/fields/class-acf-field-taxonomy.php:1044
 msgid "User unable to add new %s"
 msgstr "Корисник не може да дода нови %s"
 
-#: includes/fields/class-acf-field-taxonomy.php:696
+#: includes/fields/class-acf-field-taxonomy.php:931
 msgid "Term ID"
 msgstr "ID појма"
 
-#: includes/fields/class-acf-field-taxonomy.php:680
+#: includes/fields/class-acf-field-taxonomy.php:915
 msgid "Load value from posts terms"
 msgstr "Учитај вредност из појмова чланка"
 
-#: includes/fields/class-acf-field-taxonomy.php:695
+#: includes/fields/class-acf-field-taxonomy.php:930
 msgid "Term Object"
 msgstr "Објекат појма"
 
-#: includes/fields/class-acf-field-taxonomy.php:679
+#: includes/fields/class-acf-field-taxonomy.php:914
 msgid "Load Terms"
 msgstr "Учитај појмове"
 
-#: includes/fields/class-acf-field-taxonomy.php:669
+#: includes/fields/class-acf-field-taxonomy.php:904
 msgid "Connect selected terms to the post"
 msgstr "Повежи изабране појмове са чланком"
 
-#: includes/fields/class-acf-field-taxonomy.php:668
+#: includes/fields/class-acf-field-taxonomy.php:903
 msgid "Save Terms"
 msgstr "Сачувај појмове"
 
-#: includes/fields/class-acf-field-taxonomy.php:658
+#: includes/fields/class-acf-field-taxonomy.php:893
 msgid "Allow new terms to be created whilst editing"
 msgstr "Дозволи прављење нових појмова током уређивања"
 
-#: includes/fields/class-acf-field-taxonomy.php:657
+#: includes/fields/class-acf-field-taxonomy.php:892
 msgid "Create Terms"
 msgstr "Прављење појмова"
 
-#: includes/fields/class-acf-field-taxonomy.php:716
+#: includes/fields/class-acf-field-taxonomy.php:951
 msgid "Radio Buttons"
 msgstr "Радио дугмад"
 
-#: includes/fields/class-acf-field-taxonomy.php:715
+#: includes/fields/class-acf-field-taxonomy.php:950
 msgid "Single Value"
 msgstr "Једна вредност"
 
-#: includes/fields/class-acf-field-taxonomy.php:713
+#: includes/fields/class-acf-field-taxonomy.php:948
 msgid "Multi Select"
 msgstr "Вишеструки избор"
 
-#: includes/fields/class-acf-field-taxonomy.php:711
+#: includes/fields/class-acf-field-taxonomy.php:946
 msgid "Multiple Values"
 msgstr "Више вредности"
 
-#: includes/fields/class-acf-field-taxonomy.php:706
+#: includes/fields/class-acf-field-taxonomy.php:941
 msgid "Select the appearance of this field"
 msgstr "Изаберите изглед овог поља"
 
-#: includes/fields/class-acf-field-taxonomy.php:602
+#: includes/fields/class-acf-field-taxonomy.php:837
 msgctxt "No Terms"
 msgid "No %s"
 msgstr "Нема %s"
 
-#: includes/fields/class-acf-field-taxonomy.php:647
+#: includes/fields/class-acf-field-taxonomy.php:882
 msgid "Select the taxonomy to be displayed"
 msgstr "Изаберите таксономију за приказ"
 
@@ -7268,15 +7652,15 @@ msgstr "Смештај"
 msgid "Value must be a valid URL"
 msgstr "Вредност мора бити исправан URL"
 
-#: includes/fields/class-acf-field-link.php:128
+#: includes/fields/class-acf-field-link.php:132
 msgid "Select Link"
 msgstr "Изабери везу"
 
-#: includes/fields/class-acf-field-link.php:133
+#: includes/fields/class-acf-field-link.php:137
 msgid "Opens in a new window/tab"
 msgstr "Отвара се у новом прозору/картици"
 
-#: includes/fields/class-acf-field-link.php:161
+#: includes/fields/class-acf-field-link.php:165
 msgid "Link Array"
 msgstr "Низ везе"
 
@@ -7311,24 +7695,24 @@ msgstr "Изборне ставке"
 #: includes/fields/class-acf-field-post_object.php:454
 #: includes/fields/class-acf-field-radio.php:243
 #: includes/fields/class-acf-field-select.php:408
-#: includes/fields/class-acf-field-taxonomy.php:726
+#: includes/fields/class-acf-field-taxonomy.php:961
 #: includes/fields/class-acf-field-user.php:141
 msgid "Allow Null"
 msgstr "Дозволи празну вредност"
 
-#: includes/fields/class-acf-field-wysiwyg.php:376
+#: includes/fields/class-acf-field-wysiwyg.php:372
 msgid "TinyMCE will not be initialized until field is clicked"
 msgstr "TinyMCE неће бити покренут док се не притисне поље"
 
-#: includes/fields/class-acf-field-wysiwyg.php:375
+#: includes/fields/class-acf-field-wysiwyg.php:371
 msgid "Delay Initialization"
 msgstr "Одложи покретање"
 
-#: includes/fields/class-acf-field-wysiwyg.php:364
+#: includes/fields/class-acf-field-wysiwyg.php:360
 msgid "Show Media Upload Buttons"
 msgstr "Прикажи дугмад за отпремање медија"
 
-#: includes/fields/class-acf-field-wysiwyg.php:277
+#: includes/fields/class-acf-field-wysiwyg.php:273
 msgid "Click to initialize TinyMCE"
 msgstr "Притисните да бисте покренули TinyMCE"
 
@@ -7349,7 +7733,7 @@ msgstr "Ограничење знакова"
 
 #: includes/fields/class-acf-field-email.php:153
 #: includes/fields/class-acf-field-number.php:203
-#: includes/fields/class-acf-field-password.php:104
+#: includes/fields/class-acf-field-password.php:106
 #: includes/fields/class-acf-field-range.php:237
 #: includes/fields/class-acf-field-text.php:165
 msgid "Appears after the input"
@@ -7357,7 +7741,7 @@ msgstr "Појављује се после поља за унос"
 
 #: includes/fields/class-acf-field-email.php:143
 #: includes/fields/class-acf-field-number.php:193
-#: includes/fields/class-acf-field-password.php:94
+#: includes/fields/class-acf-field-password.php:96
 #: includes/fields/class-acf-field-range.php:227
 #: includes/fields/class-acf-field-text.php:155
 msgid "Appears before the input"
@@ -7365,7 +7749,7 @@ msgstr "Појављује се пре поља за унос"
 
 #: includes/fields/class-acf-field-email.php:152
 #: includes/fields/class-acf-field-number.php:202
-#: includes/fields/class-acf-field-password.php:103
+#: includes/fields/class-acf-field-password.php:105
 #: includes/fields/class-acf-field-range.php:236
 #: includes/fields/class-acf-field-text.php:164
 msgid "Append"
@@ -7373,7 +7757,7 @@ msgstr "Додај на крај"
 
 #: includes/fields/class-acf-field-email.php:142
 #: includes/fields/class-acf-field-number.php:192
-#: includes/fields/class-acf-field-password.php:93
+#: includes/fields/class-acf-field-password.php:95
 #: includes/fields/class-acf-field-range.php:226
 #: includes/fields/class-acf-field-text.php:154
 msgid "Prepend"
@@ -7381,7 +7765,7 @@ msgstr "Додај на почетак"
 
 #: includes/fields/class-acf-field-email.php:133
 #: includes/fields/class-acf-field-number.php:173
-#: includes/fields/class-acf-field-password.php:84
+#: includes/fields/class-acf-field-password.php:86
 #: includes/fields/class-acf-field-text.php:145
 #: includes/fields/class-acf-field-textarea.php:155
 #: includes/fields/class-acf-field-url.php:114
@@ -7390,7 +7774,7 @@ msgstr "Појављује се унутар поља за унос"
 
 #: includes/fields/class-acf-field-email.php:132
 #: includes/fields/class-acf-field-number.php:172
-#: includes/fields/class-acf-field-password.php:83
+#: includes/fields/class-acf-field-password.php:85
 #: includes/fields/class-acf-field-text.php:144
 #: includes/fields/class-acf-field-textarea.php:154
 #: includes/fields/class-acf-field-url.php:113
@@ -7405,26 +7789,26 @@ msgstr "Текст чувара места"
 #: includes/fields/class-acf-field-text.php:105
 #: includes/fields/class-acf-field-textarea.php:103
 #: includes/fields/class-acf-field-url.php:94
-#: includes/fields/class-acf-field-wysiwyg.php:301
+#: includes/fields/class-acf-field-wysiwyg.php:297
 msgid "Appears when creating a new post"
 msgstr "Појављује се при прављењу новог чланка"
 
-#: includes/fields/class-acf-field-relationship.php:803
+#: includes/fields/class-acf-field-relationship.php:808
 msgid "%1$s requires at least %2$s selection"
 msgid_plural "%1$s requires at least %2$s selections"
 msgstr[0] "%1$s захтева бар %2$s избор"
 msgstr[1] "%1$s захтева бар %2$s избора"
 msgstr[2] "%1$s захтева бар %2$s избора"
 
-#: includes/fields/class-acf-field-relationship.php:697
+#: includes/fields/class-acf-field-relationship.php:702
 msgid "Maximum Posts"
 msgstr "Највише чланака"
 
-#: includes/fields/class-acf-field-relationship.php:687
+#: includes/fields/class-acf-field-relationship.php:692
 msgid "Minimum Posts"
 msgstr "Најмање чланака"
 
-#: includes/fields/class-acf-field-relationship.php:718
+#: includes/fields/class-acf-field-relationship.php:723
 msgid "Selected elements will be displayed in each result"
 msgstr "Изабрани елементи биће приказани у сваком резултату"
 
@@ -7469,16 +7853,16 @@ msgstr "Ограничи избор из библиотеке медија"
 #: includes/fields/class-acf-field-button-group.php:184
 #: includes/fields/class-acf-field-checkbox.php:370
 #: includes/fields/class-acf-field-file.php:212
-#: includes/fields/class-acf-field-link.php:155
+#: includes/fields/class-acf-field-link.php:159
 #: includes/fields/class-acf-field-radio.php:217
-#: includes/fields/class-acf-field-taxonomy.php:690
+#: includes/fields/class-acf-field-taxonomy.php:925
 msgid "Return Value"
 msgstr "Повратна вредност"
 
 #: includes/fields/class-acf-field-button-group.php:185
 #: includes/fields/class-acf-field-checkbox.php:371
 #: includes/fields/class-acf-field-file.php:213
-#: includes/fields/class-acf-field-link.php:156
+#: includes/fields/class-acf-field-link.php:160
 #: includes/fields/class-acf-field-radio.php:218
 msgid "Specify the returned value on front end"
 msgstr "Наведите враћену вредност у јавном делу"
@@ -7624,13 +8008,13 @@ msgid "Local JSON"
 msgstr "Локални JSON"
 
 #: includes/fields/class-acf-field-checkbox.php:44
-#: includes/fields/class-acf-field-taxonomy.php:712
+#: includes/fields/class-acf-field-taxonomy.php:947
 msgid "Checkbox"
 msgstr "Поље за потврду"
 
 #: includes/admin/post-types/admin-field-group.php:97
 #: includes/class-acf-internal-post-type.php:745
-#: includes/post-types/class-acf-field-group.php:361
+#: includes/post-types/class-acf-field-group.php:366
 msgid "copy"
 msgstr "копирај"
 
@@ -7644,11 +8028,11 @@ msgstr "Етикета"
 
 #: includes/fields/class-acf-field-page_link.php:289
 #: includes/fields/class-acf-field-post_object.php:273
-#: includes/fields/class-acf-field-taxonomy.php:890
+#: includes/fields/class-acf-field-taxonomy.php:1125
 msgid "Parent"
 msgstr "Надређен"
 
-#: includes/fields/class-acf-field-relationship.php:650
+#: includes/fields/class-acf-field-relationship.php:655
 #: includes/locations/class-acf-location-post-type.php:31
 #: includes/post-types/class-acf-post-type.php:101
 msgid "Post Type"
@@ -7687,7 +8071,7 @@ msgstr "Уклони"
 msgid "Maximum"
 msgstr "Највећи"
 
-#: includes/validation.php:335
+#: includes/validation.php:443
 msgid "%s value is required"
 msgstr "Вредност %s је обавезна"
 
@@ -7788,20 +8172,20 @@ msgstr "Суперадминистратор"
 msgid "All %s formats"
 msgstr "Сви %s формати"
 
-#: includes/fields/class-acf-field-wysiwyg.php:339
+#: includes/fields/class-acf-field-wysiwyg.php:335
 msgid "Visual Only"
 msgstr "Само визуелно"
 
-#: includes/fields/class-acf-field-wysiwyg.php:338
+#: includes/fields/class-acf-field-wysiwyg.php:334
 msgid "Visual & Text"
 msgstr "Визуелно и текст"
 
 #: includes/fields/class-acf-field-icon_picker.php:275
-#: includes/fields/class-acf-field-wysiwyg.php:333
+#: includes/fields/class-acf-field-wysiwyg.php:329
 msgid "Tabs"
 msgstr "Картице"
 
-#: includes/fields/class-acf-field-wysiwyg.php:270
+#: includes/fields/class-acf-field-wysiwyg.php:266
 msgid "Visual"
 msgstr "Визуелно"
 
@@ -7813,7 +8197,7 @@ msgstr "Поставља висину поља за вишередни текс�
 msgid "Text Area"
 msgstr "Поље за вишередни текст"
 
-#: includes/fields/class-acf-field-taxonomy.php:857
+#: includes/fields/class-acf-field-taxonomy.php:1092
 msgid "%s added"
 msgstr "Додато је %s"
 
@@ -7822,7 +8206,7 @@ msgid "Separator"
 msgstr "Раздвајач"
 
 #: includes/fields/class-acf-field-select.php:25
-#: includes/fields/class-acf-field-taxonomy.php:717
+#: includes/fields/class-acf-field-taxonomy.php:952
 msgctxt "noun"
 msgid "Select"
 msgstr "Избор"
@@ -7841,13 +8225,13 @@ msgstr "Остало"
 
 #: includes/fields/class-acf-field-page_link.php:469
 #: includes/fields/class-acf-field-post_object.php:381
-#: includes/fields/class-acf-field-relationship.php:607
+#: includes/fields/class-acf-field-relationship.php:612
 msgid "All post types"
 msgstr "Све врсте садржаја"
 
 #: includes/fields/class-acf-field-page_link.php:461
 #: includes/fields/class-acf-field-post_object.php:373
-#: includes/fields/class-acf-field-relationship.php:599
+#: includes/fields/class-acf-field-relationship.php:604
 msgid "Filter by Post Type"
 msgstr "Филтрирај по врсти садржаја"
 
@@ -7914,7 +8298,7 @@ msgid "Clear location"
 msgstr "Очисти локацију"
 
 #: includes/fields/class-acf-field-google-map.php:159
-#: includes/fields/class-acf-field-relationship.php:649
+#: includes/fields/class-acf-field-relationship.php:654
 msgid "Search"
 msgstr "Претражи"
 
@@ -7974,7 +8358,7 @@ msgstr "Недеља почиње у"
 #: includes/fields/class-acf-field-icon_picker.php:298
 #: includes/fields/class-acf-field-image.php:210
 #: includes/fields/class-acf-field-post_object.php:418
-#: includes/fields/class-acf-field-relationship.php:659
+#: includes/fields/class-acf-field-relationship.php:664
 #: includes/fields/class-acf-field-select.php:371
 #: includes/fields/class-acf-field-time_picker.php:130
 #: includes/fields/class-acf-field-user.php:104
@@ -8043,19 +8427,19 @@ msgstr "Врста поља не постоји"
 msgid "%d fields require attention"
 msgstr "%d поља захтевају пажњу"
 
-#: includes/api/api-helpers.php:4335
+#: includes/api/api-helpers.php:4383
 msgid "File type must be %s."
 msgstr "Врста датотеке мора бити %s."
 
-#: includes/api/api-helpers.php:4304
+#: includes/api/api-helpers.php:4352
 msgid "File size must be at least %s."
 msgstr "Величина датотеке мора бити најмање %s."
 
-#: includes/api/api-helpers.php:4291
+#: includes/api/api-helpers.php:4339
 msgid "Image height must not exceed %dpx."
 msgstr "Висина слике не сме прећи %dpx."
 
-#: includes/api/api-helpers.php:1787 includes/api/api-term.php:149
+#: includes/api/api-helpers.php:1788 includes/api/api-term.php:149
 msgid "(no title)"
 msgstr "(без наслова)"
 
@@ -8282,59 +8666,59 @@ msgstr "Има било коју вредност"
 msgid "(no label)"
 msgstr "(без ознаке)"
 
-#: acf.php:553
+#: acf.php:565
 msgid "No Fields found in Trash"
 msgstr "Ниједно поље није пронађено у смећу"
 
-#: acf.php:552
+#: acf.php:564
 msgid "No Fields found"
 msgstr "Ниједно поље није пронађено"
 
-#: acf.php:551
+#: acf.php:563
 msgid "Search Fields"
 msgstr "Претражи поља"
 
-#: acf.php:550
+#: acf.php:562
 msgid "View Field"
 msgstr "Види поље"
 
-#: acf.php:549 includes/admin/views/acf-field-group/fields.php:124
+#: acf.php:561 includes/admin/views/acf-field-group/fields.php:124
 msgid "New Field"
 msgstr "Ново поље"
 
-#: acf.php:548
+#: acf.php:560
 msgid "Edit Field"
 msgstr "Уреди поље"
 
-#: acf.php:547
+#: acf.php:559
 msgid "Add New Field"
 msgstr "Додај ново поље"
 
-#: acf.php:519
+#: acf.php:531
 msgid "No Field Groups found in Trash"
 msgstr "Ниједна група поља није пронађена у смећу"
 
-#: acf.php:518
+#: acf.php:530
 msgid "No Field Groups found"
 msgstr "Ниједна група поља није пронађена"
 
-#: acf.php:517
+#: acf.php:529
 msgid "Search Field Groups"
 msgstr "Претражи групе поља"
 
-#: acf.php:516
+#: acf.php:528
 msgid "View Field Group"
 msgstr "Види групу поља"
 
-#: acf.php:515
+#: acf.php:527
 msgid "New Field Group"
 msgstr "Нова група поља"
 
-#: acf.php:514
+#: acf.php:526
 msgid "Edit Field Group"
 msgstr "Уреди групу поља"
 
-#: acf.php:513
+#: acf.php:525
 msgid "Add New Field Group"
 msgstr "Додај нову групу поља"
 
@@ -8357,6 +8741,6 @@ msgid "Value must be equal to or higher than %s"
 msgstr "Вредност мора бити једнака или већа од %s"
 
 #. Plugin Name of the plugin
-#: acf.php acf.php:353
+#: acf.php acf.php:365
 msgid "Advanced Custom Fields"
 msgstr "Advanced Custom Fields"
